@@ -1,0 +1,20 @@
+name: מחקר זמני
+on:
+  push:
+    branches: [water-search]
+    paths: ['search/ids.txt','search/research.txt']
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install requests
+      - env: {ALI_APP_SECRET: '${{ secrets.ALI_APP_SECRET }}'}
+        run: python scripts/tmp_research.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add search/research.json; git commit -m "תוצאות מחקר זמני" || exit 0; git pull --rebase; git push
