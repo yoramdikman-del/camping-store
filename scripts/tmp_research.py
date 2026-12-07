@@ -16,6 +16,16 @@ def rec(x,q=None):
             'rating':x.get('evaluate_rate'),'sold':x.get('lastest_volume'),'img':x.get('product_main_image_url'),'q':q}
 out={'details':[], 'search':{} ,'errors':[]}
 ids=[l.strip() for l in open('search/ids.txt') if l.strip() and not l.startswith('#')]
+import re as _re
+out['resolved']={}
+for u in [l.strip() for l in open('search/links.txt') if l.strip()]:
+    try:
+        h=requests.get(u,allow_redirects=True,timeout=30,headers={'User-Agent':'Mozilla/5.0'})
+        chain=[x.headers.get('location','') for x in h.history]+[h.url]
+        m=_re.search(r'/item/(\d+)\.html',' '.join(chain)) or _re.search(r'productIds?=(\d+)',' '.join(chain))
+        out['resolved'][u]={'chain':chain[:6],'id':m.group(1) if m else None}
+        if m: ids.append(m.group(1))
+    except Exception as e: out['resolved'][u]={'err':str(e)}
 r=call('aliexpress.affiliate.productdetail.get',product_ids=','.join(ids),target_currency='USD',target_language='EN',country='IL',tracking_id='campsite')
 root=r.get('aliexpress_affiliate_productdetail_get_response',{}).get('resp_result',{})
 for x in ((root.get('result') or {}).get('products') or {}).get('product',[]): out['details'].append(rec(x))
