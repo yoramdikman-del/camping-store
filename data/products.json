@@ -2592,6 +2592,153 @@
    "acts": [
     "camp"
    ]
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005010126504513",
+   "brand": "KOETSU",
+   "title": "שרוול ציפה למשוט",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשוט צף ולא שוקע אם הוא נופל למים",
+   "price": 4.85,
+   "rating": 96.8,
+   "sold": 1844,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf84dacc68c9f4b9d8b239e0c410e7219c.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005009417254313",
+   "brand": "",
+   "title": "רצועה צפה למשקפיים",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשקפיים נשארים צמודים, וצפים אם נופלים",
+   "price": 3.26,
+   "rating": 96.3,
+   "sold": 1435,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sdc674851c4034877b87be8bd6d0863efO.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005007708170561",
+   "brand": "",
+   "title": "תיק רשת לחוף שמנער את החול",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "החול נשאר בחוף ולא מגיע לרכב",
+   "price": 3.85,
+   "rating": 95.3,
+   "sold": 618,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Saa0e70cbb3b047dca5060f19ba8d008bf.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005008503751464",
+   "brand": "POLVCDG",
+   "title": "אוזניות עצם לשחייה, עם נגן מובנה",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "IPX8, נגן מובנה, לפי היצרן",
+   "price": 31.59,
+   "rating": 94.5,
+   "sold": 4527,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S768bedc3fe6742faaec5bedbca74394bE.png",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005006044881371",
+   "brand": "OutAir",
+   "title": "אטמי אוזניים לשחייה",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "",
+   "price": 11.99,
+   "rating": 94.9,
+   "sold": 517,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S7e9929465093424ebace9239c2389dd5w.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005007149437577",
+   "brand": "Sofirn",
+   "title": "פנס צלילה נטען",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "",
+   "price": 43.01,
+   "rating": 94.9,
+   "sold": 439,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S891ad53e00d94c26babf910a7cac82d0B.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005002409199026",
+   "brand": "",
+   "title": "דגל בטיחות לסאפ ולקיאק",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "רואים אותך מרחוק",
+   "price": 12.75,
+   "rating": 94.6,
+   "sold": 178,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S76e2d68f7f03469eb0e63a2d0e82fb57n.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
   }
  ],
  "activities": [
