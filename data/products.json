@@ -79,6 +79,13 @@
    "groups": []
   },
   {
+   "id": "watertrips",
+   "name": "טיולי מים וסאפ",
+   "title": "נחלים, ים וסאפ – בלי טלפון רטוב",
+   "intro": "ציוד לטיולי מים, לחוף ולסאפ: נרתיק טלפון שצף, נעלי מים, תיק קירור לסיפון ומשוט מתכוונן. מוצר עם התג הצהוב הוזמן ונוסה בהצלחה.",
+   "groups": []
+  },
+  {
    "id": "wear",
    "name": "ביגוד שטח",
    "title": "ביגוד שטח קל: כובעים וכפפות",
@@ -2142,7 +2149,7 @@
    ]
   },
   {
-   "collection": "water",
+   "collection": "watertrips",
    "group": "",
    "id": "4000833574010",
    "brand": "Naturehike",
@@ -2160,11 +2167,10 @@
    "acts": [
     "camp"
    ],
-   "status": "pending",
    "tested": true
   },
   {
-   "collection": "water",
+   "collection": "watertrips",
    "group": "",
    "id": "1005008754859735",
    "brand": "KOETSU",
@@ -2182,10 +2188,10 @@
    "acts": [
     "camp"
    ],
-   "status": "pending"
+   "tested": true
   },
   {
-   "collection": "water",
+   "collection": "watertrips",
    "group": "",
    "id": "1005008912456540",
    "brand": "KOETSU",
@@ -2202,11 +2208,10 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
-   "collection": "water",
+   "collection": "watertrips",
    "group": "",
    "id": "1005008892307120",
    "brand": "Naturehike",
@@ -2224,7 +2229,7 @@
    "acts": [
     "camp"
    ],
-   "status": "pending"
+   "tested": true
   },
   {
    "collection": "cook",
@@ -2245,7 +2250,6 @@
    "acts": [
     "camp"
    ],
-   "status": "pending",
    "tested": true
   },
   {
@@ -2267,7 +2271,6 @@
    "acts": [
     "camp"
    ],
-   "status": "pending",
    "tested": true
   },
   {
@@ -2288,8 +2291,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "wear",
@@ -2309,8 +2311,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   }
  ],
  "activities": [
