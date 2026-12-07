@@ -2,7 +2,7 @@ name: קישורי שותפים למוצרים חדשים (ממתינים לאי
 
 on:
   push:
-    branches: [main]
+    branches: [main, water-trips]
     paths: ['links.request']
   workflow_dispatch: {}
 
