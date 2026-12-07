@@ -2312,6 +2312,27 @@
    "acts": [
     "camp"
    ]
+  },
+  {
+   "collection": "watertrips",
+   "group": "",
+   "id": "1005012442229169",
+   "brand": "FLEXTAIL",
+   "title": "משאבה חשמלית אלחוטית לסאפ ולקיאק, עד 45PSI",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "סוללה נטענת, בלי כבל למצבר. מנפחת ומרוקנת",
+   "price": 74.89,
+   "rating": 97.1,
+   "sold": 63,
+   "link": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sa50b229ff3be4282ad43fa1d136f2e3eB.png",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ],
+   "status": "pending"
   }
  ],
  "activities": [
