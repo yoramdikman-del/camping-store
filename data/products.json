@@ -2611,8 +2611,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2632,8 +2631,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2653,8 +2651,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2674,8 +2671,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2695,8 +2691,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2716,8 +2711,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "watertrips",
@@ -2737,8 +2731,7 @@
    "tid": "campsite",
    "acts": [
     "camp"
-   ],
-   "status": "pending"
+   ]
   }
  ],
  "activities": [
