@@ -411,6 +411,15 @@ function trackView(title){
   const where = location.hash || '#home';
   if (where === lastView) return; lastView = where;
   track('page_view', {page_location: location.href, page_path: '/' + where, page_title: title || document.title});
+  // Meta: ViewContent רק במעבר לאוסף (לא בדף הבית). משתמש באותה בדיקת lastView של GA
+  try {
+    const cid = where.slice(1);
+    if (window.fbq && cid && DB && DB.collections.some(c => c.id === cid)) fbq('track', 'ViewContent', {
+      content_category: STORE,
+      content_name: cid,
+      content_type: 'product_group'
+    });
+  } catch (e) {}
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
