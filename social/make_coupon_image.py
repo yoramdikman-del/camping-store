@@ -11,7 +11,7 @@ m=Image.new('L',logo.size,0);ImageDraw.Draw(m).ellipse((0,0)+logo.size,fill=255)
 im.paste(logo,((W-logo.size[0])//2,40),m)
 def c(t,y,s,col=tx):
     w=d.textlength(t,font=f(s),direction='rtl');d.text(((W-w)/2,y),t,font=f(s),fill=col,direction='rtl')
-c('מבצע 11.11 באלי אקספרס',210,62,ac)
+c('מבצע 11.11',210,62,ac)
 c('קודי ההנחה לישראל, עד 18.11 בשעה 22:59',295,36)
 codes=[('ILAFF02',2,15),('ILAFF05',5,29),('ILAFF08',8,45),('ILAFF12',12,65),('ILAFF16',16,85),('ILAFF20',20,119),('ILAFF37',37,215),('ILAFF60',60,349)]
 y=380
