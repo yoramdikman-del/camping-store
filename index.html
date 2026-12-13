@@ -446,7 +446,7 @@ function card(p){
       ${p.fits ? `<div class="fits">מתאים ל: <bdi dir="ltr">${esc(p.fits)}</bdi></div>` : ''}
       <div class="meta">${p.rating ? `<span class="rate">${p.rating}% חיובי</span>` : ''}${p.sold > 0 ? `<span>${Number(p.sold).toLocaleString('he-IL')} נמכרו</span>` : ''}<span title="${p.variant ? 'מחיר הגרסה המומלצת בתאריך הבדיקה' : 'המחיר הנמוך ביותר בדף המוצר. בחלק מהמוצרים הוא של גרסה חלקית, לכן כדאי לבדוק מה כלול בגרסה שבוחרים'}">${price}</span></div>
       ${p.tested ? '<span class="tested-badge">✔ הוזמן ונוסה בהצלחה</span>' : ''}${p.isNew ? '<span class="new-badge">חדש, עוד מעט ביקורות</span>' : ''}${p.variant ? `<span class="note variant">הגרסה המומלצת: ${esc(p.variant)}</span>` : ''}${p.note ? `<span class="note">${esc(p.note)}</span>` : ''}
-      <a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" data-id="${esc(p.id)}" data-brand="${esc(p.brand)}" data-coll="${esc(p.collection)}" data-title="${esc(p.title)}">לרכישה באתר המוכר ←</a>
+      <a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" data-id="${esc(p.id)}" data-brand="${esc(p.brand)}" data-coll="${esc(p.collection)}" data-title="${esc(p.title)}">לקנייה ←</a>
     </div></article>`;
 }
 
