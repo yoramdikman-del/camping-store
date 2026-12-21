@@ -1,0 +1,9 @@
+{"src": "/home/claude/reels/widesea-table/supplier.mp4", "kit_dir": "/home/claude/brand/camping", "workdir": "/home/claude/out/w_widesea",
+ "out": "/home/claude/out/widesea_table.mp4", "keyword": "תאנה", "layout": "square",
+ "music_style": "drive", "music_prog": "Am-F-C-G", "music_bpm": 116, "music_transpose": 0,
+ "segments": [
+  {"t": [2.0, 5.0], "hook": ["אוכלים בפיקניק", "עם הצלחת על הברכיים?"]},
+  {"t": [5.5, 7.5], "cap": "נכנס לתיק קטן"},
+  {"t": [8.0, 23.0], "speed": 2.0, "cap": "נפתח לשולחן תוך שניות"},
+  {"t": [23.0, 26.8], "cap": "לפיקניק, לקמפינג ולטיולי ג'יפים"}
+ ]}

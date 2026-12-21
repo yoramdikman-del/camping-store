@@ -1,0 +1,61 @@
+{
+ "src": "/home/claude/reels/new5/supplier.mp4",
+ "kit_dir": "/home/claude/brand/camping",
+ "workdir": "/home/claude/out/w_nhmat",
+ "out": "/home/claude/out/naturehike_mattress.mp4",
+ "keyword": "זית",
+ "layout": "square",
+ "music_style": "electro",
+ "music_prog": "Dm-Bb-C-Am",
+ "music_bpm": 122,
+ "music_transpose": 1,
+ "segments": [
+  {
+   "t": [
+    3.0,
+    6.0
+   ],
+   "hook": [
+    "קמים בבוקר",
+    "עם כאב גב מהקרקע?"
+   ]
+  },
+  {
+   "t": [
+    18.0,
+    24.0
+   ],
+   "speed": 2.0,
+   "cap": "השק שלו משמש גם לניפוח"
+  },
+  {
+   "t": [
+    35.15,
+    36.6
+   ],
+   "cap": "עובי עד 6.6 ס\"מ, לפי היצרן"
+  },
+  {
+   "t": [
+    32.4,
+    34.7
+   ],
+   "cap": "המים לא נספגים"
+  },
+  {
+   "t": [
+    48.0,
+    53.0
+   ],
+   "speed": 1.6,
+   "cap": "מתגלגל בקלות"
+  },
+  {
+   "t": [
+    55.5,
+    58.0
+   ],
+   "cap": "נכנס לשק קטן"
+  }
+ ]
+}

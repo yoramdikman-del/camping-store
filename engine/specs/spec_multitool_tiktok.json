@@ -1,0 +1,77 @@
+{
+ "src": "/home/claude/reels/new9/supplier.mp4",
+ "kit_dir": "/home/claude/brand/camping",
+ "workdir": "/home/claude/out/w_multi_tt",
+ "out": "/home/claude/out/nextool_f12_tiktok.mp4",
+ "keyword": "גזר",
+ "layout": "frame",
+ "music_style": "electro",
+ "music_prog": "Am-Dm-E-Am",
+ "music_bpm": 128,
+ "music_transpose": -2,
+ "segments": [
+  {
+   "t": [
+    1.6,
+    4.6
+   ],
+   "hook": [
+    "משהו נשבר בשטח",
+    "ואין כלי ביד?"
+   ]
+  },
+  {
+   "t": [
+    5.1,
+    7.2
+   ],
+   "cap": "15 כלים במכשיר אחד, לפי היצרן"
+  },
+  {
+   "t": [
+    16.1,
+    18.6
+   ],
+   "cap": "מספריים לחבלים ורצועות"
+  },
+  {
+   "t": [
+    19.6,
+    21.2
+   ],
+   "cap": "צבת לתיקונים"
+  },
+  {
+   "t": [
+    21.6,
+    23.2
+   ],
+   "cap": "צבת לתיקונים",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    42.2,
+    44.8
+   ],
+   "cap": "מברג לברגים שהשתחררו"
+  },
+  {
+   "t": [
+    48.6,
+    50.8
+   ],
+   "cap": "מוצאים אותו גם בחושך"
+  },
+  {
+   "t": [
+    52.0,
+    53.3
+   ],
+   "cap": "נתלה על החגורה"
+  }
+ ],
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store",
+ "music_seed": 1119330476
+}

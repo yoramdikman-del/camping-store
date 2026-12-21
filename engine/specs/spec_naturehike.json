@@ -1,0 +1,67 @@
+{
+ "src": "/home/claude/reels/naturehike-liner/supplier.mp4",
+ "kit_dir": "/home/claude/brand/camping",
+ "workdir": "/home/claude/out/w_naturehike",
+ "out": "/home/claude/out/naturehike_liner.mp4",
+ "keyword": "חם",
+ "music_style": "pluck",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 104,
+ "music_transpose": -2,
+ "segments": [
+  {
+   "t": [
+    13.75,
+    16.05
+   ],
+   "cx": 560,
+   "hook": [
+    "רועדים מקור",
+    "באמצע הלילה בשטח?"
+   ]
+  },
+  {
+   "t": [
+    0.3,
+    2.5
+   ],
+   "cx": 640,
+   "cap": "שק פנימי שנכנס לתוך שק השינה"
+  },
+  {
+   "t": [
+    18.3,
+    20.3
+   ],
+   "cx": 640,
+   "cap": "נמתח עם הגוף לכל כיוון"
+  },
+  {
+   "t": [
+    23.0,
+    26.0
+   ],
+   "cx": 560,
+   "cap": "זזים בחופשיות, לא צפוף"
+  },
+  {
+   "t": [
+    26.0,
+    28.6
+   ],
+   "cx": 760,
+   "cap": "זזים בחופשיות, לא צפוף",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    9.0,
+    10.2
+   ],
+   "cx": 820,
+   "cap": "עוד שכבה בתוך שק השינה"
+  }
+ ],
+ "card_bg_t": 24.5,
+ "card_bg_cx": 560
+}

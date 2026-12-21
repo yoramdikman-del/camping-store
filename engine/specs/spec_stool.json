@@ -1,0 +1,66 @@
+{
+ "src": "/home/claude/reels/new8/supplier.mp4",
+ "kit_dir": "/home/claude/brand/camping",
+ "workdir": "/home/claude/out/w_stool",
+ "out": "/home/claude/out/naturehike_stool.mp4",
+ "keyword": "ענב",
+ "music_style": "chill",
+ "music_prog": "C-G-Am-F",
+ "music_bpm": 96,
+ "music_transpose": 2,
+ "segments": [
+  {
+   "t": [
+    0.2,
+    2.8
+   ],
+   "hook": [
+    "יושבים על האדמה",
+    "והגב כואב?"
+   ]
+  },
+  {
+   "t": [
+    3.6,
+    4.5
+   ],
+   "cap": "שרפרף שנכנס לתיק"
+  },
+  {
+   "t": [
+    5.0,
+    5.5
+   ],
+   "cap": "שרפרף שנכנס לתיק",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    6.1,
+    7.9
+   ],
+   "cap": "נפתח בשנייה"
+  },
+  {
+   "t": [
+    8.6,
+    10.4
+   ],
+   "cap": "מציבים איפה שרוצים"
+  },
+  {
+   "t": [
+    12.6,
+    15.7
+   ],
+   "cap": "ישיבה נוחה ליד השולחן"
+  },
+  {
+   "t": [
+    22.1,
+    24.5
+   ],
+   "cap": "קטן וקל לסחיבה"
+  }
+ ]
+}

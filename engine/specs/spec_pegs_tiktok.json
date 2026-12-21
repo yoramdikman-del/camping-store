@@ -1,0 +1,63 @@
+{
+ "src": "/home/claude/reels/new7/supplier.mp4",
+ "kit_dir": "/home/claude/brand/camping",
+ "workdir": "/home/claude/out/w_pegs_tt",
+ "out": "/home/claude/out/titanium_pegs_tiktok.mp4",
+ "keyword": "אגוז",
+ "music_style": "bounce",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 126,
+ "music_transpose": -3,
+ "segments": [
+  {
+   "t": [
+    15.2,
+    17.9
+   ],
+   "cx": 700,
+   "zoom": 1.1,
+   "hook": [
+    "היתדות נכפפות",
+    "באדמה הקשה?"
+   ]
+  },
+  {
+   "t": [
+    22.2,
+    24.4
+   ],
+   "cx": 700,
+   "zoom": 1.1,
+   "cap": "חודרות לאדמה קשה, לפי היצרן"
+  },
+  {
+   "t": [
+    29.7,
+    32.2
+   ],
+   "cx": 640,
+   "zoom": 1.1,
+   "cap": "יוצאות בקלות בסוף הטיול"
+  },
+  {
+   "t": [
+    35.7,
+    38.4
+   ],
+   "cx": 450,
+   "zoom": 1.1,
+   "cap": "לא חוששות מגשם ומחלודה, לפי היצרן"
+  },
+  {
+   "t": [
+    40.6,
+    42.8
+   ],
+   "cx": 640,
+   "cap": "יתדות טיטניום קלות, נכנסות לכל תיק"
+  }
+ ],
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store",
+ "music_seed": 192170763
+}
