@@ -16,9 +16,11 @@ SW, SH = map(int, subprocess.check_output(['ffprobe','-v','error','-select_strea
 VH = int(W * SH / SW) // 2 * 2
 if LAYOUT in ('square', 'frame'):  # פריסה ב: הסרטון ברוחב מלא במרכז
     SQ_Y = 560 if VH >= 1000 else 680
-    HOOK_Y = SQ_Y - 330; CAP_Y = SQ_Y + VH + 60
+    SQ_Y = spec.get('sq_y', SQ_Y)
+    HOOK_Y = spec.get('hook_y', SQ_Y - 330); CAP_Y = SQ_Y + VH + spec.get('cap_gap', 60)
 else:
     SQ_Y = 0; HOOK_Y = 300; CAP_Y = 1560
+ACC = '0x%02X%02X%02X' % KIT['fire']  # צבע המבטא של החנות
 def run(c): subprocess.run(c, shell=True, check=True)
 
 # ---------- שכבות טקסט ----------
@@ -48,9 +50,10 @@ for i, s in enumerate(spec['segments']):
     pts = f"setpts=PTS/{sp}," if sp != 1.0 else ""
     if LAYOUT in ('square', 'frame'):  # פריסה ב: וידאו מרובע במרכז, רקע מטושטש, קווים כתומים
         vy = SQ_Y
-        vf = (f"[0:v]{pts}split[a][b];[a]scale={H}:{H},crop={W}:{H},boxblur=40:2,eq=brightness=-0.35,setsar=1[bg];"
+        crop = f"crop={s['crop']}," if s.get('crop') else ""  # חיתוך להסתרת כתוביות ספק (w:h:x:y)
+        vf = (f"[0:v]{pts}{crop}split[a][b];[a]scale={H}:{H},crop={W}:{H},boxblur=40:2,eq=brightness=-0.35,setsar=1[bg];"
               f"[b]scale={W}:{VH}:flags=lanczos,unsharp=5:5:0.6,eq=contrast=1.06:saturation=1.12,setsar=1[fg];"
-              f"[bg][fg]overlay=0:{vy},drawbox=x=0:y={vy-6}:w=iw:h=6:color=0xFF8A1F:t=fill,drawbox=x=0:y={vy+VH}:w=iw:h=6:color=0xFF8A1F:t=fill,fps={FPS}[v1]")
+              f"[bg][fg]overlay=0:{vy},drawbox=x=0:y={vy-6}:w=iw:h=6:color={ACC}:t=fill,drawbox=x=0:y={vy+VH}:w=iw:h=6:color={ACC}:t=fill,fps={FPS}[v1]")
         ins = f'-ss {a} -t {srcd} -i "{spec["src"]}"'; fc = vf; last = 'v1'; k = 1
     else:
         z = s.get('zoom', 1.0); ch = int(SH / z) // 2 * 2; cw = int(ch * 9 / 16) // 2 * 2
@@ -105,8 +108,8 @@ with open(f'{WD}/list.txt', 'w') as f:
     for p in parts: f.write(f"file '{p}'\n")
 total = sum(durs); brand = png(layer_brand(), 'brand')
 run(f'ffmpeg -v error -y -f concat -safe 0 -i {WD}/list.txt -loop 1 -t {total} -i {brand} -filter_complex '
-    f'"[0:v][1:v]overlay=0:0,drawbox=x=0:y=0:w=iw:h=10:color=white@0.25:t=fill,'
-    f'drawbox=x=\'iw-iw*t/{total}\':y=0:w=\'iw*t/{total}\':h=10:color=0xFF8A1F:t=fill[v]" -map "[v]" -t {total} -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p {WD}/silent.mp4')
+    f'"color=c={ACC}:s={W}x10:r={FPS}[bar];[0:v][1:v]overlay=0:0,drawbox=x=0:y=0:w=iw:h=10:color=white@0.25:t=fill[b];'
+    f'[b][bar]overlay=x=\'W-W*t/{total}\':y=0:shortest=1[v]" -map "[v]" -t {total} -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p {WD}/silent.mp4')
 
 # ---------- מוזיקה מקורית (מהסקיל supplier-image-reel), שונה בכל סרטון ----------
 dur = total; seed = spec.get('music_seed', zlib.crc32(spec['out'].encode())); r0 = np.random.default_rng(seed)
@@ -147,7 +150,12 @@ if ST.get("pump"):
 out += drum; fi, fo = int(.05*sr), int(1.5*sr); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out /= np.max(np.abs(out)) * 1.15
 stereo = np.stack([out, np.roll(out, int(.012*sr))], 1)
 with wave.open(f'{WD}/music.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((stereo*32767).astype('<i2').tobytes())
-run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/music.wav -filter_complex "[1:a]loudnorm=I=-14:TP=-1.5[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "{spec["out"]}"')
+if spec.get('follow_voice'):  # "אהבתם? תעקבו אחרינו" בקריינות על כרטיס הסיום, והמוזיקה יורדת מתחתיו
+    vs = total - durs[-1] + 0.3
+    af = (f"[1:a]loudnorm=I=-14:TP=-1.5,aresample=44100,volume=0.3:enable='gte(t,{vs - 0.15})'[m];"
+          f"[2:a]loudnorm=I=-13:TP=-1.5,aresample=44100,aformat=channel_layouts=stereo,adelay={int(vs*1000)}:all=1,apad,atrim=0:{total}[n];[m][n]amix=2:normalize=0,alimiter=limit=0.84:level=disabled[a]")
+    run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/music.wav -i "{spec["follow_voice"]}" -filter_complex "{af}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "{spec["out"]}"')
+else: run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/music.wav -filter_complex "[1:a]loudnorm=I=-14:TP=-1.5[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "{spec["out"]}"')
 # ---------- דף בדיקה ----------
 starts = np.cumsum([0] + durs[:-1])
 for i, t in enumerate(starts): run(f'ffmpeg -v error -y -ss {t + min(0.9, durs[i]/2):.2f} -i "{spec["out"]}" -frames:v 1 -vf scale=216:-1 {WD}/c{i}.jpg')

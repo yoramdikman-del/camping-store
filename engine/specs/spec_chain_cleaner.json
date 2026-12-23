@@ -1,0 +1,69 @@
+{
+ "src": "/mnt/user-data/uploads/32c62fc5-Video_01.mp4",
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "sq_y": 500,
+ "hook_y": 240,
+ "cap_gap": 50,
+ "keyword": "סביון",
+ "music_style": "bounce",
+ "music_prog": "F-G-Em-Am",
+ "music_bpm": 118,
+ "music_transpose": 1,
+ "music_seed": 231226,
+ "follow_dur": 4.5,
+ "cta_dur": 3.0,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "segments": [
+  {
+   "t": [
+    48.5,
+    51.1
+   ],
+   "hook": [
+    "מתי ניקיתם",
+    "את השרשרת לאחרונה?"
+   ]
+  },
+  {
+   "t": [
+    6.0,
+    7.95
+   ],
+   "crop": "500:500:130:215",
+   "cap": "קופסה עם גלגלי ניקוי"
+  },
+  {
+   "t": [
+    28.1,
+    29.8
+   ],
+   "crop": "490:490:0:230",
+   "cap": "מוסיפים מים או נוזל ניקוי"
+  },
+  {
+   "t": [
+    30.9,
+    33.1
+   ],
+   "cap": "מחזיקים, ומסובבים דוושה"
+  },
+  {
+   "t": [
+    33.4,
+    35.0
+   ],
+   "cap": "מחזיקים, ומסובבים דוושה",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    37.7,
+    40.1
+   ],
+   "cap": "והשרשרת נקייה"
+  }
+ ],
+ "workdir": "/home/claude/work/w_chain",
+ "out": "/home/claude/work/chain.mp4"
+}
