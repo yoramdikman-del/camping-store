@@ -45,6 +45,7 @@ def gradient():
 parts = []; durs = []
 grad = png(gradient(), 'grad')
 for i, s in enumerate(spec['segments']):
+    if 'image' in s: s['t'] = [0, s['dur']]  # תמונת מוצר עם זום איטי (layout full): image, dur, cx, y0, h
     a, srcd = s['t'][0], s['t'][1] - s['t'][0]
     sp = s.get('speed', 1.0); d = round(srcd / sp * FPS) / FPS
     pts = f"setpts=PTS/{sp}," if sp != 1.0 else ""
@@ -61,6 +62,11 @@ for i, s in enumerate(spec['segments']):
         vf = f"{pts}crop={cw}:{ch}:{x0}:{y0},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.7,eq=contrast=1.06:saturation=1.12,fps={FPS},setsar=1"
         ins = f'-ss {a} -t {srcd} -i "{spec["src"]}" -loop 1 -t {d} -i {grad}'
         fc = f"[0:v]{vf}[v0];[v0][1:v]overlay=0:0[v1]"; last = 'v1'; k = 2
+    if 'image' in s:
+        iw, ih = Image.open(s['image']).size; ih2 = s.get('h', ih); iwc = int(ih2 * 9 / 16) // 2 * 2; ix = max(0, min(iw - iwc, s.get('cx', iw // 2) - iwc // 2))
+        ins = f'-framerate {FPS} -loop 1 -t {d} -i "{s["image"]}" -loop 1 -t {d} -i {grad}'
+        fc = (f"[0:v]crop={iwc}:{ih2//2*2}:{ix}:{s.get('y0', 0)},scale={2*W}:{2*H}:flags=lanczos,zoompan=z='1+0.07*on/({d}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+              f"eq=contrast=1.04:saturation=1.08,setsar=1[v0];[v0][1:v]overlay=0:0[v1]"); last = 'v1'; k = 2
     if 'hook' in s:
         h1, h2 = layer_hook(*s['hook'])
         hold = s.get('hook_hold', False)
@@ -150,12 +156,24 @@ if ST.get("pump"):
 out += drum; fi, fo = int(.05*sr), int(1.5*sr); out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo); out /= np.max(np.abs(out)) * 1.15
 stereo = np.stack([out, np.roll(out, int(.012*sr))], 1)
 with wave.open(f'{WD}/music.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((stereo*32767).astype('<i2').tobytes())
-if spec.get('follow_voice'):  # "אהבתם? תעקבו אחרינו" בקריינות על כרטיס הסיום, והמוזיקה יורדת מתחתיו
-    vs = total - durs[-1] + 0.3
-    af = (f"[1:a]loudnorm=I=-14:TP=-1.5,aresample=44100,volume=0.3:enable='gte(t,{vs - 0.15})'[m];"
-          f"[2:a]loudnorm=I=-13:TP=-1.5,aresample=44100,aformat=channel_layouts=stereo,adelay={int(vs*1000)}:all=1,apad,atrim=0:{total}[n];[m][n]amix=2:normalize=0,alimiter=limit=0.84:level=disabled[a]")
-    run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/music.wav -i "{spec["follow_voice"]}" -filter_complex "{af}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "{spec["out"]}"')
-else: run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/music.wav -filter_complex "[1:a]loudnorm=I=-14:TP=-1.5[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "{spec["out"]}"')
+# קריינות על כרטיסי הסיום: cta_voice (מילת הקוד או כתובת החנות) ו-follow_voice. מוצבת לפי דגימות, כדי שלא תזוז לתחילת הסרטון.
+def pcm(path):
+    raw = subprocess.check_output(['ffmpeg','-v','error','-i',path,'-ac','2','-ar',str(sr),'-f','f32le','-'])
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
+def rms(x): y = np.abs(x).max(1); y = x[y > 0.02]; return np.sqrt((y ** 2).mean()) if len(y) else 1.0
+N = int(total * sr); mix = np.zeros((N, 2)); mus = pcm(f'{WD}/music.wav')[:N]; mix[:len(mus)] = mus * (0.13 / rms(mus))
+placed = []
+for key, card_start in (('cta_voice', total - durs[-1] - durs[-2]), ('follow_voice', total - durs[-1])):
+    if not spec.get(key): continue
+    v = pcm(spec[key]); v = v * (0.16 / rms(v)); s0 = int((card_start + 0.2) * sr); e0 = min(N, s0 + len(v))
+    assert s0 + len(v) <= int((card_start + durs[-2 if key == 'cta_voice' else -1]) * sr) + sr // 20, f'{key}: הקריינות ארוכה מהכרטיס'
+    g = np.ones(N); r = int(.2 * sr); g[s0:e0] = .28; g[max(0, s0 - r):s0] = np.linspace(1, .28, s0 - max(0, s0 - r)); g[e0:e0 + r] = np.linspace(.28, 1, r)[:max(0, N - e0)]
+    placed.append((v, s0, e0, g))
+for v, s0, e0, g in placed: mix *= g[:, None]
+for v, s0, e0, g in placed: mix[s0:e0] += v[:e0 - s0]; print(f'VOICE {s0/sr:.2f}-{e0/sr:.2f}s')
+mix = np.tanh(mix * 1.15) * .86; k = int(.5 * sr); mix[-k:] *= np.linspace(1, 0, k)[:, None]
+with wave.open(f'{WD}/mix.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix * 32767).astype('<i2').tobytes())
+run(f'ffmpeg -v error -y -i {WD}/silent.mp4 -i {WD}/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "{spec["out"]}"')
 # ---------- דף בדיקה ----------
 starts = np.cumsum([0] + durs[:-1])
 for i, t in enumerate(starts): run(f'ffmpeg -v error -y -ss {t + min(0.9, durs[i]/2):.2f} -i "{spec["out"]}" -frames:v 1 -vf scale=216:-1 {WD}/c{i}.jpg')

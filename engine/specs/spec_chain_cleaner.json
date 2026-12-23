@@ -11,8 +11,8 @@
  "music_bpm": 118,
  "music_transpose": 1,
  "music_seed": 231226,
- "follow_dur": 4.5,
- "cta_dur": 3.0,
+ "follow_dur": 4.3,
+ "cta_dur": 6.6,
  "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
  "segments": [
   {
@@ -65,5 +65,6 @@
   }
  ],
  "workdir": "/home/claude/work/w_chain",
- "out": "/home/claude/work/chain.mp4"
+ "out": "/home/claude/work/chain.mp4",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-word-savyon.mp3"
 }

@@ -1,0 +1,66 @@
+{
+ "src": "/mnt/user-data/uploads/0a1b4920-Video_01.mp4",
+ "kit_dir": "/home/claude/brand/bike",
+ "keyword": "ברוש",
+ "music_style": "electro",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 124,
+ "music_transpose": -2,
+ "music_seed": 231227,
+ "follow_dur": 4.3,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "segments": [
+  {
+   "t": [
+    37.8,
+    40.4
+   ],
+   "cx": 690,
+   "hook": [
+    "הכביש חשוך,",
+    "והנהג לא רואה אתכם?"
+   ]
+  },
+  {
+   "t": [
+    41.2,
+    43.5
+   ],
+   "cx": 690,
+   "cap": "עכשיו רואים אתכם מרחוק"
+  },
+  {
+   "image": "/mnt/user-data/uploads/f2c78ad9-image.jpg",
+   "dur": 2.6,
+   "cx": 468,
+   "cap": "פנס וצופר במכשיר אחד"
+  },
+  {
+   "image": "/mnt/user-data/uploads/d439988d-image.jpg",
+   "dur": 2.6,
+   "cx": 480,
+   "cap": "מתחבר לסוללה: 36, 48 או 60 וולט"
+  },
+  {
+   "t": [
+    0.0,
+    1.4
+   ],
+   "cx": 520,
+   "speed": 0.6,
+   "cap": "והדרך לפניכם מוארת"
+  },
+  {
+   "t": [
+    29.85,
+    31.9
+   ],
+   "cx": 620,
+   "cap": "לאופניים חשמליים ולקורקינט"
+  }
+ ],
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-word-brosh.mp3",
+ "cta_dur": 6.5,
+ "workdir": "/home/claude/work/w_horn",
+ "out": "/home/claude/work/horn.mp4"
+}

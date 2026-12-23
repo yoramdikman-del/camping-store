@@ -11,8 +11,8 @@
  "music_bpm": 118,
  "music_transpose": 1,
  "music_seed": 231226,
- "follow_dur": 4.5,
- "cta_dur": 3.0,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
  "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
  "segments": [
   {
@@ -67,5 +67,6 @@
  "cta_mode": "site",
  "site": "myripo.com/bike-store",
  "workdir": "/home/claude/work/w_chain_tiktok",
- "out": "/home/claude/work/chain_tiktok.mp4"
+ "out": "/home/claude/work/chain_tiktok.mp4",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3"
 }
