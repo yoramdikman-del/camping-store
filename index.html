@@ -20,6 +20,19 @@ src="https://www.facebook.com/tr?id=1451440355517882&ev=PageView&noscript=1"/></
 <!-- End Meta Pixel -->
 <title>מוצרים לקמפינג וטיולים – חנות ציוד שטח</title>
 <meta name="description" content="ציוד לקמפינג, לטיולים ולפיקניק מחנויות מותג רשמיות: אוהלים, שינה בשטח, בישול, תאורה ותרמילים, בעברית.">
+<link rel="canonical" href="https://myripo.com/camping-store/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מוצרים לקמפינג וטיולים">
+<meta property="og:title" content="מוצרים לקמפינג וטיולים – חנות ציוד שטח">
+<meta property="og:description" content="ציוד לקמפינג, לטיולים ולטיסות, נבחר ומוסבר בעברית.">
+<meta property="og:url" content="https://myripo.com/camping-store/">
+<meta property="og:image" content="https://myripo.com/camping-store/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מוצרים לקמפינג וטיולים – ציוד לשטח, לטיול ולטיסה">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -430,6 +443,8 @@ const FORM_ENDPOINT = 'https://formsubmit.co/ajax/gadgetphoto2024@gmail.com';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DB, coll, group = 'all';
+// מוצר שייך לאוסף הראשי שלו, ואפשר להציג אותו גם באוספים נוספים (שדה also) בלי ליצור מוצר כפול
+const inColl = (p, id) => p.collection === id || (p.also || []).includes(id);
 
 // תמונה שלא נטענה: מנסים שרת תמונות חלופי של המוכר, ואם גם הוא נכשל מציגים את הלוגו
 function imgFail(el){
@@ -444,6 +459,7 @@ function card(p){
       ${p.kind ? `<span class="kind">${esc(p.kind)}</span>` : ''}
       <h3 class="title">${p.brand ? `<span class="b">${esc(p.brand)}</span> – ` : ''}${esc(p.title)}</h3>
       ${p.fits ? `<div class="fits">מתאים ל: <bdi dir="ltr">${esc(p.fits)}</bdi></div>` : ''}
+      ${p.info ? `<div class="fits">${esc(p.info)}</div>` : ''}
       <div class="meta">${p.rating ? `<span class="rate">${p.rating}% חיובי</span>` : ''}${p.sold > 0 ? `<span>${Number(p.sold).toLocaleString('he-IL')} נמכרו</span>` : ''}<span title="${p.variant ? 'מחיר הגרסה המומלצת בתאריך הבדיקה' : 'המחיר הנמוך ביותר בדף המוצר. בחלק מהמוצרים הוא של גרסה חלקית, לכן כדאי לבדוק מה כלול בגרסה שבוחרים'}">${price}</span></div>
       ${p.tested ? '<span class="tested-badge">✔ הוזמן ונוסה בהצלחה</span>' : ''}${p.isNew ? '<span class="new-badge">חדש, עוד מעט ביקורות</span>' : ''}${p.variant ? `<span class="note variant">הגרסה המומלצת: ${esc(p.variant)}</span>` : ''}${p.note ? `<span class="note">${esc(p.note)}</span>` : ''}
       <a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener sponsored" data-id="${esc(p.id)}" data-brand="${esc(p.brand)}" data-coll="${esc(p.collection)}" data-title="${esc(p.title)}">לקנייה ←</a>
@@ -614,8 +630,8 @@ function route(){
 
 function setCollection(id){
   showShop();
-  coll = DB.collections.find(c => c.id === id && DB.products.some(p => p.collection === c.id))
-      || DB.collections.find(c => DB.products.some(p => p.collection === c.id));
+  coll = DB.collections.find(c => c.id === id && DB.products.some(p => inColl(p, c.id)))
+      || DB.collections.find(c => DB.products.some(p => inColl(p, c.id)));
   group = 'all';
   [...$('cols').querySelectorAll('button')].forEach(b => b.dataset.id === coll.id ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   trackView('אוסף: ' + coll.name);
@@ -625,7 +641,7 @@ function setCollection(id){
   if (coll.how) { $('how').innerHTML = `<span>${esc(coll.how[0])}</span><span>${esc(coll.how[1])}</span>`; $('how').hidden = false; }
   else { $('how').innerHTML = $('how').dataset.orig; $('how').hidden = coll.id !== 'batteries'; }
   $('q').value = ''; $('q').placeholder = coll.search || 'חיפוש מוצר';
-  const items = DB.products.filter(p => p.collection === coll.id);
+  const items = DB.products.filter(p => inColl(p, coll.id));
   const chips = $('chips'); chips.innerHTML = '';
   const groups = [['all','הכל'], ...(coll.groups || []).filter(([g]) => items.some(p => p.group === g))];
   if (groups.length > 2) groups.forEach(([g,l]) => {
@@ -641,7 +657,7 @@ function setCollection(id){
 function render(){
   const t = $('q').value.trim().toLowerCase().replace(/[\s-]/g,'');
   const hit = p => !t || (p.code + p.fits + p.brand + p.title + p.kind).toLowerCase().replace(/[\s-]/g,'').includes(t);
-  const items = DB.products.filter(p => p.collection === coll.id && hit(p));
+  const items = DB.products.filter(p => inColl(p, coll.id) && hit(p));
   const sections = (coll.groups && coll.groups.length) ? coll.groups : [['', '']];
   let html = '', n = 0;
   sections.forEach(([g,l]) => {
@@ -664,7 +680,7 @@ Promise.all([fetch('data/products.json', {cache: 'no-cache'}).then(r => r.json()
   if (NEWS.length) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = 'news'; b.className = 'news-tab'; b.textContent = '📡 מה חדש השבוע'; b.onclick = () => go('#news'); nav.appendChild(b); }
   if (hasDeals()) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = 'deals'; b.className = 'deals-tab'; b.textContent = '🏷️ מבצעים וקופונים'; b.onclick = () => { history.replaceState(null, '', '#deals'); showDeals(); }; nav.appendChild(b); }
   DB.collections.forEach(c => {
-    const has = DB.products.some(p => p.collection === c.id);
+    const has = DB.products.some(p => inColl(p, c.id));
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = c.id;
     b.textContent = has ? c.name : c.name + ' · בקרוב'; b.disabled = !has;
     b.onclick = () => { history.replaceState(null, '', '#' + c.id); setCollection(c.id); };
@@ -672,7 +688,7 @@ Promise.all([fetch('data/products.json', {cache: 'no-cache'}).then(r => r.json()
   });
   const tl = $('tiles-list'); let ti = 0;
   DB.collections.forEach(c => {
-    const n = DB.products.filter(p => p.collection === c.id).length; if (!n) return;
+    const n = DB.products.filter(p => inColl(p, c.id)).length; if (!n) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 't' + (ti++ % 4);
     b.innerHTML = `<b>${esc(c.name)}</b><span>${n} מוצרים ←</span>`;
     b.onclick = () => { history.replaceState(null, '', '#' + c.id); setCollection(c.id); $('h1').scrollIntoView({block: 'start'}); };

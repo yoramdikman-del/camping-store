@@ -93,6 +93,13 @@
    "groups": []
   },
   {
+   "id": "flight",
+   "name": "תיקים לטיסה ולטיול",
+   "title": "תיקים לטיסה ולטיול",
+   "intro": "תיקי גב לעלייה למטוס, תיק נסיעות, קוביות אריזה וכרית צוואר. מידות תיק היד משתנות בין חברות התעופה, ולכן בודקים אותן לפני שאורזים.",
+   "groups": []
+  },
+  {
    "id": "abroad",
    "name": "פתרונות לטיול בחו\"ל",
    "title": "טסים בראש שקט",
@@ -2040,6 +2047,9 @@
    "acts": [
     "abroad",
     "trek"
+   ],
+   "also": [
+    "flight"
    ]
   },
   {
@@ -2226,27 +2236,6 @@
    "sold": 65,
    "link": "https://s.click.aliexpress.com/e/_c3CsPFAN",
    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S3a0f632026c64e61a306ccdf25ea0088H.jpg",
-   "tid": "campsite",
-   "acts": [
-    "camp"
-   ],
-   "tested": true
-  },
-  {
-   "collection": "abroad",
-   "group": "",
-   "id": "1005006734979521",
-   "brand": "",
-   "title": "ערכת ארגון למזוודה, 6–7 תיקים",
-   "code": "",
-   "kind": "",
-   "fits": "",
-   "note": "",
-   "price": 12.95,
-   "rating": 97.5,
-   "sold": 281,
-   "link": "https://s.click.aliexpress.com/e/_c3OlRDrX",
-   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S4b35a7f7caa74d81a96d79738fd821237.jpg",
    "tid": "campsite",
    "acts": [
     "camp"
@@ -2731,6 +2720,212 @@
    "tid": "campsite",
    "acts": [
     "camp"
+   ]
+  },
+  {
+   "collection": "flight",
+   "group": "",
+   "id": "1005007557251436",
+   "brand": "FLCC",
+   "title": "תיק גב לעלייה למטוס, ⁦40×30×20⁩ ס\"מ",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "לפני הטיסה, בודקים את מידות תיק היד של החברה שלכם",
+   "price": 24.4,
+   "rating": null,
+   "sold": 5000,
+   "link": "https://s.click.aliexpress.com/e/_c3R7QXGI",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sacde6cc79d314345b56e11f8a80f29fbR.jpg",
+   "tid": "campsite",
+   "acts": [
+    "abroad"
+   ]
+  },
+  {
+   "collection": "flight",
+   "group": "",
+   "id": "1005009460491755",
+   "brand": "",
+   "title": "כרית צוואר לטיסה, ספוג זיכרון",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "",
+   "price": 16.94,
+   "rating": null,
+   "sold": 3000,
+   "link": "https://s.click.aliexpress.com/e/_c3TrO070",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sf62340f5de904c41a1c176b7b99f95b8L.jpg",
+   "tid": "campsite",
+   "acts": [
+    "abroad"
+   ]
+  },
+  {
+   "collection": "flight",
+   "group": "",
+   "id": "1005007402692778",
+   "brand": "BANGE",
+   "title": "תיק גב לנסיעות, 37 או 45 ליטר",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "לפני הטיסה, בודקים את מידות תיק היד של החברה שלכם",
+   "price": 39.55,
+   "rating": null,
+   "sold": 4000,
+   "link": "https://s.click.aliexpress.com/e/_c2uNzzS6",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sbe4591a0d10f410a9ea8e380a8b37f04F.jpg",
+   "tid": "campsite",
+   "acts": [
+    "abroad"
+   ],
+   "info": "לפי היצרן: 37 ליטר – ⁦47×31×25⁩ ס\"מ, 45 ליטר – ⁦52×34×27⁩ ס\"מ"
+  },
+  {
+   "collection": "flight",
+   "group": "",
+   "id": "1005009972192826",
+   "brand": "BAGSMART",
+   "title": "תיק נסיעות קל, דוחה מים",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "התאים והאביזרים שונים בין מידה M למידה L. בודקים בדף המוצר לפני שבוחרים",
+   "price": 36.72,
+   "rating": null,
+   "sold": 163,
+   "link": "https://s.click.aliexpress.com/e/_c2RBVLUI",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Se14273fd36c44984a62b08914ed0e3a7Y.png",
+   "tid": "campsite",
+   "acts": [
+    "abroad"
+   ]
+  },
+  {
+   "collection": "light",
+   "group": "",
+   "id": "1005013641371976",
+   "brand": "NITECORE",
+   "title": "פנס כיס נטען, אלומה ממוקדת או רחבה",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 44.43,
+   "rating": null,
+   "sold": 42,
+   "link": "https://s.click.aliexpress.com/e/_c3J9iVOK",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S432154c43dd8428eb6b4ed3d9fb36e0cF.png",
+   "tid": "campsite",
+   "acts": [
+    "day",
+    "camp",
+    "trek"
+   ],
+   "isNew": true
+  },
+  {
+   "collection": "light",
+   "group": "",
+   "id": "1005006010757236",
+   "brand": "NITECORE",
+   "title": "פנס עבודה מתכוונן, נטען",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 36.34,
+   "rating": null,
+   "sold": 700,
+   "link": "https://s.click.aliexpress.com/e/_c35PdXR8",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S9b5fc301ee0b4bf78c69c97edb463091J.jpg",
+   "tid": "campsite",
+   "acts": [
+    "camp"
+   ]
+  },
+  {
+   "collection": "light",
+   "group": "",
+   "id": "1005008748037720",
+   "brand": "NITECORE",
+   "title": "פנס זעיר למחזיק מפתחות, נטען",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 41.59,
+   "rating": null,
+   "sold": 231,
+   "link": "https://s.click.aliexpress.com/e/_c4diaMDc",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S6705603fe322483ca1b4613bac41a660s.jpg",
+   "tid": "campsite",
+   "acts": [
+    "day",
+    "camp",
+    "trek"
+   ]
+  },
+  {
+   "collection": "bags",
+   "group": "",
+   "id": "1005005124126804",
+   "brand": "NITECORE",
+   "title": "תיק צד טקטי",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 26.02,
+   "rating": null,
+   "sold": 208,
+   "link": "https://s.click.aliexpress.com/e/_c3rxPmBo",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Saef85fa6276a4288a39a7b8d9b1fce9e3.jpg",
+   "tid": "campsite",
+   "acts": [
+    "day"
+   ]
+  },
+  {
+   "collection": "bags",
+   "group": "",
+   "id": "1005005099100501",
+   "brand": "NITECORE",
+   "title": "תרמיל טקטי, 20 ליטר",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 72.75,
+   "rating": null,
+   "sold": 169,
+   "link": "https://s.click.aliexpress.com/e/_c4cmYSPY",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S5078059c7d9b4efaa094fb00e920fdffT.jpg",
+   "tid": "campsite",
+   "acts": [
+    "day"
+   ]
+  },
+  {
+   "collection": "bags",
+   "group": "",
+   "id": "1005003888538246",
+   "brand": "NITECORE",
+   "title": "פאוץ' טקטי קטן",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "המשלוח בתשלום. המחיר הסופי מופיע בדף המוצר",
+   "price": 22.87,
+   "rating": null,
+   "sold": 91,
+   "link": "https://s.click.aliexpress.com/e/_c2urWgLC",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S68394150075c411ea5ccaa87ce5af997V.jpg",
+   "tid": "campsite",
+   "acts": [
+    "day"
    ]
   }
  ],
