@@ -1,0 +1,81 @@
+{
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "layout": "square",
+ "vh": 1080,
+ "src": "/home/claude/vids/tac.mp4",
+ "follow_dur": 4.1,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "keyword": "נשר",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "cta_dur": 4.1,
+ "music_style": "electro",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 114,
+ "music_transpose": -1,
+ "music_seed": 241230,
+ "card_bg_t": 53.0,
+ "card_bg_cx": 1000,
+ "segments": [
+  {
+   "t": [
+    40.1,
+    42.2
+   ],
+   "speed": 0.85,
+   "crop": "520:520:330:72",
+   "hook": [
+    "נתקעתם בחושך",
+    "ליד הרכב?"
+   ]
+  },
+  {
+   "t": [
+    49.05,
+    49.85
+   ],
+   "speed": 0.45,
+   "crop": "560:560:230:160",
+   "cap": "53 גרם, נכנס לכיס"
+  },
+  {
+   "t": [
+    20.4,
+    22.1
+   ],
+   "speed": 0.9,
+   "crop": "720:720:330:0",
+   "cap": "מאיר עד 300 מטר, לפי היצרן"
+  },
+  {
+   "t": [
+    15.2,
+    18.9
+   ],
+   "speed": 1.7,
+   "crop": "490:490:480:228",
+   "cap": "אור רחב, ממוקד או משולב"
+  },
+  {
+   "t": [
+    42.6,
+    44.2
+   ],
+   "speed": 0.8,
+   "crop": "560:560:700:20",
+   "cap": "נטען, ועובד גם עם סוללת AA"
+  },
+  {
+   "t": [
+    51.35,
+    53.4
+   ],
+   "speed": 1.0,
+   "crop": "720:720:560:0",
+   "cap": "800 לומן, עמיד במים"
+  }
+ ],
+ "workdir": "/home/claude/work/w_mt1a_tiktok",
+ "out": "/home/claude/work/mt1a_tiktok.mp4",
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store"
+}
