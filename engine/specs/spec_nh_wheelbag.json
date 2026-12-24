@@ -1,0 +1,69 @@
+{
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "follow_dur": 4.1,
+ "cta_dur": 6.6,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "src": "/home/claude/vids/v2.mp4",
+ "layout": "square",
+ "keyword": "רקפת",
+ "music_style": "drive",
+ "music_prog": "C-G-Am-F",
+ "music_bpm": 104,
+ "music_transpose": -2,
+ "music_seed": 241226,
+ "cta_voice": "/home/claude/voice-studio/audio/reel-camp-word-rakefet.mp3",
+ "card_bg_t": 32.5,
+ "segments": [
+  {
+   "t": [
+    5.0,
+    7.5
+   ],
+   "hook": [
+    "עוד סיבוב לרכב,",
+    "בשביל כל הציוד?"
+   ]
+  },
+  {
+   "t": [
+    0.6,
+    3.0
+   ],
+   "cap": "תיק ציוד אחד, על גלגלים"
+  },
+  {
+   "t": [
+    4.0,
+    4.85
+   ],
+   "speed": 0.6,
+   "cap": "88 ליטר"
+  },
+  {
+   "t": [
+    11.2,
+    13.7
+   ],
+   "speed": 1.0,
+   "cap": "שמיכה, שק שינה, וכל השאר"
+  },
+  {
+   "t": [
+    27.2,
+    30.5
+   ],
+   "speed": 1.4,
+   "cap": "התרוקן? מקפלים"
+  },
+  {
+   "t": [
+    31.0,
+    33.2
+   ],
+   "speed": 1.0,
+   "cap": "ונשאר קטן בצד"
+  }
+ ],
+ "workdir": "/home/claude/work/w_nh_wheelbag",
+ "out": "/home/claude/work/nh_wheelbag.mp4"
+}

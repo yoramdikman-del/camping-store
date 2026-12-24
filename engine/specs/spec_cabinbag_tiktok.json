@@ -1,0 +1,93 @@
+{
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "follow_dur": 4.1,
+ "cta_dur": 4.1,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "src": "/home/claude/vids/cabinbag.mp4",
+ "keyword": "כלנית",
+ "music_src": "/home/claude/vids/cabinbag.mp4",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "card_bg_t": 22.3,
+ "segments": [
+  {
+   "t": [
+    21.98,
+    22.95
+   ],
+   "speed": 0.4,
+   "cx": 330,
+   "hook": [
+    "הגעתם לשער,",
+    "והתיק גדול מדי?"
+   ]
+  },
+  {
+   "t": [
+    0.0,
+    0.97
+   ],
+   "speed": 0.48,
+   "cx": 400,
+   "cap": "תיק גב, 40×30×20 ס״מ"
+  },
+  {
+   "t": [
+    13.75,
+    15.5
+   ],
+   "speed": 1.0,
+   "cx": 360,
+   "cap": "נפתח כמו מזוודה"
+  },
+  {
+   "t": [
+    15.5,
+    17.75
+   ],
+   "speed": 1.25,
+   "cx": 380,
+   "cap": "והכול במקום אחד"
+  },
+  {
+   "t": [
+    11.38,
+    13.3
+   ],
+   "speed": 1.0,
+   "cx": 400,
+   "cap": "תא למחשב נייד"
+  },
+  {
+   "t": [
+    19.42,
+    21.38
+   ],
+   "speed": 1.0,
+   "cx": 420,
+   "cap": "תא נפרד לנעליים"
+  },
+  {
+   "t": [
+    21.42,
+    21.95
+   ],
+   "speed": 0.33,
+   "cx": 380,
+   "cap": "מתלבש על המזוודה"
+  },
+  {
+   "t": [
+    7.75,
+    9.65
+   ],
+   "speed": 0.76,
+   "cx": 360,
+   "cap": "לפני הטיסה: בודקים מידות בחברה"
+  }
+ ],
+ "workdir": "/home/claude/work/w_cabinbag_tiktok",
+ "out": "/home/claude/work/cabinbag_tiktok.mp4",
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store",
+ "hook_y": 185
+}

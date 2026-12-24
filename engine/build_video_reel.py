@@ -19,7 +19,7 @@ if LAYOUT in ('square', 'frame'):  # פריסה ב: הסרטון ברוחב מל
     SQ_Y = spec.get('sq_y', SQ_Y)
     HOOK_Y = spec.get('hook_y', SQ_Y - 330); CAP_Y = SQ_Y + VH + spec.get('cap_gap', 60)
 else:
-    SQ_Y = 0; HOOK_Y = 300; CAP_Y = 1560
+    SQ_Y = 0; HOOK_Y = spec.get('hook_y', 300); CAP_Y = 1560
 ACC = '0x%02X%02X%02X' % KIT['fire']  # צבע המבטא של החנות
 def run(c): subprocess.run(c, shell=True, check=True)
 
@@ -161,7 +161,19 @@ def pcm(path):
     raw = subprocess.check_output(['ffmpeg','-v','error','-i',path,'-ac','2','-ar',str(sr),'-f','f32le','-'])
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
 def rms(x): y = np.abs(x).max(1); y = x[y > 0.02]; return np.sqrt((y ** 2).mean()) if len(y) else 1.0
-N = int(total * sr); mix = np.zeros((N, 2)); mus = pcm(f'{WD}/music.wav')[:N]; mix[:len(mus)] = mus * (0.13 / rms(mus))
+def supplier_music(path, N):
+    """מוזיקת הספק נשמרת. אם היא קצרה מהסרטון: לולאה בנקודה שבה הגל חוזר על עצמו, במעבר רך."""
+    m = pcm(path); z = np.nonzero(np.abs(m).max(1) > 0.02)[0]; m = m[z[0]:z[-1] + 1]
+    if len(m) >= N: return m[:N]
+    x = m.mean(1)[::8]; q = sr // 8; w = 2 * q; e = len(x) - int(.3 * q); ref = x[e - w:e]; best = (-1, 0)
+    for L in range(3 * q, e - w - q, 2):
+        y = x[e - w - L:e - L]; c = (ref * y).sum() / (np.linalg.norm(ref) * np.linalg.norm(y) + 1e-9)
+        if c > best[0]: best = (c, L)
+    c, L = best; print(f'MUSIC LOOP match={c:.2f} lag={L/q:.2f}s'); E = e * 8; L *= 8; X = int(.05 * sr); out = m[:E].copy()
+    while len(out) < N + X:
+        t = m[E - L - X:E]; f = np.linspace(0, 1, X)[:, None]; out[-X:] = out[-X:] * (1 - f) + t[:X] * f; out = np.vstack([out, t[X:]])
+    return out[:N]
+N = int(total * sr); mix = np.zeros((N, 2)); mus = supplier_music(spec['music_src'], N) if spec.get('music_src') else pcm(f'{WD}/music.wav')[:N]; mix[:len(mus)] = mus * (0.13 / rms(mus))
 placed = []
 for key, card_start in (('cta_voice', total - durs[-1] - durs[-2]), ('follow_voice', total - durs[-1])):
     if not spec.get(key): continue
