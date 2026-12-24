@@ -28,10 +28,11 @@ def blank(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
 def png(img, name): p = f'{WD}/{name}.png'; img.save(p); return p
 def layer_caption(txt):
     im = blank(); kit.caption(im, txt, CAP_Y); return im
-def layer_hook(l1, l2):
+def layer_hook(l1, l2, size=92, y=None):
+    y = HOOK_Y if y is None else y
     a, b = blank(), blank()
-    kit.shadow_text(a, (W//2, HOOK_Y), l1, kit.head(92), KIT['white'])
-    kit.shadow_text(b, (W//2, HOOK_Y + 112), l2, kit.head(92), KIT['fire'])
+    kit.shadow_text(a, (W//2, y), l1, kit.head(size), KIT['white'])
+    kit.shadow_text(b, (W//2, y + int(size * 1.22)), l2, kit.head(size), KIT['fire'])
     return a, b
 def layer_brand():
     im = blank(); kit.brand_tag(im); return im
@@ -68,7 +69,7 @@ for i, s in enumerate(spec['segments']):
         fc = (f"[0:v]crop={iwc}:{ih2//2*2}:{ix}:{s.get('y0', 0)},scale={2*W}:{2*H}:flags=lanczos,zoompan=z='1+0.07*on/({d}*{FPS})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
               f"eq=contrast=1.04:saturation=1.08,setsar=1[v0];[v0][1:v]overlay=0:0[v1]"); last = 'v1'; k = 2
     if 'hook' in s:
-        h1, h2 = layer_hook(*s['hook'])
+        h1, h2 = layer_hook(*s['hook'], size=s.get('hook_size', 92), y=s.get('hook_y'))
         hold = s.get('hook_hold', False)
         for j, (im, st) in enumerate(((h1, 0.05), (h2, 0.45))):
             ins += f' -loop 1 -t {d} -i {png(im, f"hook{i}_{j}")}'
