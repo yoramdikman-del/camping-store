@@ -1,0 +1,59 @@
+{
+ "src": "/home/claude/vids/cabinbag.mp4",
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "hook_y": 190,
+ "keyword": "סיגלית",
+ "music_style": "chill",
+ "music_prog": "F-G-Em-Am",
+ "music_bpm": 100,
+ "music_transpose": 2,
+ "music_seed": 2412,
+ "follow_dur": 4.1,
+ "cta_dur": 4.1,
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "segments": [
+  {
+   "image": "pil/a.png",
+   "dur": 2.9,
+   "hook": [
+    "הצוואר נתפס",
+    "בכל טיסה?"
+   ],
+   "voice": "/home/claude/voice-studio/audio/reel-camp-pillow-01.mp3"
+  },
+  {
+   "image": "pil/b.png",
+   "dur": 4.7,
+   "cap": "נסגרת סביב הצוואר",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-pillow-02.mp3"
+  },
+  {
+   "image": "pil/c.png",
+   "dur": 3.7,
+   "cap": "לטיסה, לרכב ולרכבת",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-pillow-03.mp3"
+  },
+  {
+   "image": "pil/d.png",
+   "dur": 2.7,
+   "cap": "הציפוי יורד לכביסה",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-pillow-04.mp3"
+  },
+  {
+   "image": "pil/e.png",
+   "dur": 2.7,
+   "cap": "נדחסת לנרתיק קטן",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-pillow-05.mp3"
+  },
+  {
+   "image": "pil/f.png",
+   "dur": 2.5,
+   "cap": "ויוצאים לדרך"
+  }
+ ],
+ "workdir": "/home/claude/work/w_neckpillow_tiktok",
+ "out": "/home/claude/work/neckpillow_tiktok.mp4",
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store"
+}

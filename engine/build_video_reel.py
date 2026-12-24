@@ -176,6 +176,12 @@ def supplier_music(path, N):
     return out[:N]
 N = int(total * sr); mix = np.zeros((N, 2)); mus = supplier_music(spec['music_src'], N) if spec.get('music_src') else pcm(f'{WD}/music.wav')[:N]; mix[:len(mus)] = mus * (0.13 / rms(mus))
 placed = []
+seg_starts = np.cumsum([0] + durs[:-1])
+for i, s in enumerate(spec['segments']):  # קריינות לקטע (מונטאז' מתמונות): voice
+    if s.get('voice'):
+        v = pcm(s['voice']); v = v * (0.16 / rms(v)); s0 = int((seg_starts[i] + 0.12) * sr); e0 = min(N, s0 + len(v))
+        g = np.ones(N); r = int(.15 * sr); g[s0:e0] = .3; g[max(0, s0 - r):s0] = np.linspace(1, .3, s0 - max(0, s0 - r)); g[e0:e0 + r] = np.linspace(.3, 1, r)[:max(0, N - e0)]
+        placed.append((v, s0, e0, g))
 for key, card_start in (('cta_voice', total - durs[-1] - durs[-2]), ('follow_voice', total - durs[-1])):
     if not spec.get(key): continue
     v = pcm(spec[key]); v = v * (0.16 / rms(v)); s0 = int((card_start + 0.2) * sr); e0 = min(N, s0 + len(v))
