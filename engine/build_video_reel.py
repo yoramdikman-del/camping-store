@@ -13,7 +13,7 @@ from kit import W, H, KIT
 WD = spec['workdir']; os.makedirs(WD, exist_ok=True); FPS = 30
 LAYOUT = spec.get('layout', 'full')
 SW, SH = map(int, subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0:s=x', spec['src']]).decode().strip().split('x'))
-VH = int(W * SH / SW) // 2 * 2
+VH = spec.get('vh') or int(W * SH / SW) // 2 * 2  # vh: גובה פס הווידאו כשחותכים את המקור ליחס אחר (עם crop תואם)
 if LAYOUT in ('square', 'frame'):  # פריסה ב: הסרטון ברוחב מלא במרכז
     SQ_Y = 560 if VH >= 1000 else 680
     SQ_Y = spec.get('sq_y', SQ_Y)

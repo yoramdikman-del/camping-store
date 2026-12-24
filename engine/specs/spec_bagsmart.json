@@ -1,0 +1,87 @@
+{
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "layout": "square",
+ "follow_dur": 4.1,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_dur": 6.6,
+ "src": "/home/claude/vids/bag2.mp4",
+ "vh": 1080,
+ "keyword": "לוטוס",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-camp-word-lotus.mp3",
+ "music_style": "bounce",
+ "music_prog": "C-G-Am-F",
+ "music_bpm": 110,
+ "music_transpose": 3,
+ "music_seed": 241228,
+ "card_bg_t": 48.5,
+ "segments": [
+  {
+   "t": [
+    35.4,
+    36.75
+   ],
+   "speed": 0.55,
+   "crop": "720:720:200:0",
+   "hook": [
+    "נוסעים לסוף שבוע?",
+    "תיק אחד קל מספיק"
+   ]
+  },
+  {
+   "t": [
+    2.75,
+    3.75
+   ],
+   "speed": 0.55,
+   "crop": "720:720:330:0",
+   "cap": "רך, קל ומרופד"
+  },
+  {
+   "t": [
+    9.45,
+    11.4
+   ],
+   "speed": 0.85,
+   "crop": "720:720:220:0",
+   "cap": "כיסים לדרכון ולטלפון"
+  },
+  {
+   "t": [
+    16.2,
+    17.0
+   ],
+   "speed": 0.45,
+   "crop": "720:720:330:0",
+   "cap": "בגדים לסוף השבוע"
+  },
+  {
+   "t": [
+    24.55,
+    26.6
+   ],
+   "speed": 1.0,
+   "crop": "630:630:650:60",
+   "cap": "כיס צד לבקבוק"
+  },
+  {
+   "t": [
+    47.25,
+    49.45
+   ],
+   "speed": 1.0,
+   "crop": "720:720:370:0",
+   "cap": "גם לחדר כושר"
+  },
+  {
+   "t": [
+    37.5,
+    39.85
+   ],
+   "speed": 1.0,
+   "crop": "720:720:280:0",
+   "cap": "שתי מידות: M ו-L"
+  }
+ ],
+ "workdir": "/home/claude/work/w_bagsmart",
+ "out": "/home/claude/work/bagsmart.mp4"
+}

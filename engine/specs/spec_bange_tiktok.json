@@ -1,0 +1,88 @@
+{
+ "kit_dir": "/home/claude/camping-store/engine/brand/camping",
+ "layout": "square",
+ "follow_dur": 4.1,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_dur": 4.1,
+ "src": "/home/claude/vids/bag1.mp4",
+ "vh": 720,
+ "keyword": "יסמין",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "music_style": "pluck",
+ "music_prog": "Am-F-C-G",
+ "music_bpm": 108,
+ "music_transpose": 1,
+ "music_seed": 241227,
+ "card_bg_t": 55.5,
+ "segments": [
+  {
+   "t": [
+    37.95,
+    40.1
+   ],
+   "speed": 0.85,
+   "crop": "1080:720:130:0",
+   "hook": [
+    "שלושה ימים בחו״ל",
+    "עם תיק אחד?"
+   ]
+  },
+  {
+   "t": [
+    22.3,
+    23.2
+   ],
+   "speed": 0.5,
+   "crop": "1080:720:120:0",
+   "cap": "כל זה צריך להיכנס"
+  },
+  {
+   "t": [
+    26.3,
+    31.55
+   ],
+   "speed": 2.0,
+   "crop": "1080:720:80:0",
+   "cap": "בגדים, מסמכים ומטענים"
+  },
+  {
+   "t": [
+    18.95,
+    21.3
+   ],
+   "speed": 1.1,
+   "crop": "1080:720:100:0",
+   "cap": "תא ללפטופ עד 17.3 אינץ׳"
+  },
+  {
+   "t": [
+    34.45,
+    37.1
+   ],
+   "speed": 1.3,
+   "crop": "1080:720:100:0",
+   "cap": "רוכסן שפותח עוד נפח"
+  },
+  {
+   "t": [
+    40.4,
+    42.2
+   ],
+   "crop": "1080:720:130:0",
+   "cap": "נפתח שטוח, כמו מזוודה"
+  },
+  {
+   "t": [
+    55.15,
+    57.35
+   ],
+   "speed": 0.85,
+   "crop": "1080:720:100:0",
+   "cap": "לפני הטיסה: בודקים מידות בחברה"
+  }
+ ],
+ "workdir": "/home/claude/work/w_bange_tiktok",
+ "out": "/home/claude/work/bange_tiktok.mp4",
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store"
+}
