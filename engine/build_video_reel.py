@@ -103,7 +103,7 @@ def card(lines, name, comment_icon=False):
 if spec.get('cta_mode') == 'site':  # טיקטוק: אין אוטומציית הודעות, מפנים לכתובת האתר
     cta = card([('הכתובת להקלדה', KIT['white'], 84), (spec['site'], KIT['fire'], 58)], 'cta')
 else:
-    cta = card([(f'כתבו "{spec["keyword"]}" בתגובות', KIT['white'], 84), ('ונשלח לכם את הקישור', KIT['fire'], 84)], 'cta', True)
+    cta = card([(f'כתבו "{spec["keyword"]}" בתגובות', KIT['white'], 84), ('ותקבלו קישור', KIT['fire'], 88), ('בהודעה פרטית', KIT['fire'], 88)], 'cta', True)
 fol = card([('אהבתם?', KIT['white'], 96), ('תעקבו אחרינו', KIT['fire'], 88), ('לעוד תוכן מעניין', KIT['fire'], 88)], 'follow')
 for name, p, d in (('cta', cta, spec.get('cta_dur', 3.0)), ('follow', fol, spec.get('follow_dur', 3.0))):
     o = f'{WD}/{name}.mp4'
