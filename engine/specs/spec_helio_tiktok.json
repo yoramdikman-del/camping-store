@@ -1,0 +1,94 @@
+{
+ "src": "/mnt/user-data/uploads/77325690-Video_01.mp4",
+ "kit_dir": "/home/claude/rl/engine/brand/camping",
+ "workdir": "/home/claude/rl/w_helio_tt",
+ "out": "/home/claude/rl/raw/headlamp-trek-tt.mp4",
+ "keyword": "נמר",
+ "cta_dur": 3.0,
+ "music_style": "pluck",
+ "music_prog": "Am-Dm-E-Am",
+ "music_bpm": 116,
+ "music_transpose": 2,
+ "card_bg_t": 5.0,
+ "card_bg_cx": 650,
+ "segments": [
+  {
+   "t": [
+    2.52,
+    4.2
+   ],
+   "cx": 600,
+   "hook": [
+    "החושך תפס אתכם",
+    "באמצע המסלול?"
+   ]
+  },
+  {
+   "t": [
+    6.44,
+    6.78
+   ],
+   "cx": 640,
+   "speed": 0.35,
+   "hook": [
+    "החושך תפס אתכם",
+    "באמצע המסלול?"
+   ],
+   "hook_hold": true
+  },
+  {
+   "t": [
+    1.02,
+    1.6
+   ],
+   "cx": 600,
+   "speed": 0.5,
+   "cap": "מדליקים, ויש אור"
+  },
+  {
+   "t": [
+    1.68,
+    2.32
+   ],
+   "cx": 625,
+   "speed": 0.5,
+   "cap": "פנס ראש קל, כ-60 גרם"
+  },
+  {
+   "t": [
+    10.76,
+    12.3
+   ],
+   "cx": 690,
+   "speed": 0.9,
+   "cap": "אלומה עד 100 מטר, לפי היצרן"
+  },
+  {
+   "t": [
+    9.0,
+    10.65
+   ],
+   "cx": 665,
+   "cap": "עד 600 לומן, לפי היצרן"
+  },
+  {
+   "t": [
+    7.0,
+    7.9
+   ],
+   "cx": 600,
+   "speed": 0.6,
+   "cap": "עמיד במים בתקן IP67"
+  },
+  {
+   "t": [
+    4.1,
+    5.6
+   ],
+   "cx": 650,
+   "cap": "ורואים את הדרך חזרה"
+  }
+ ],
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store"
+}
