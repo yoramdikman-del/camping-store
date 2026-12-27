@@ -1374,6 +1374,52 @@
    ]
   },
   {
+   "collection": "furniture",
+   "group": "",
+   "id": "1005010034834079",
+   "brand": "WESTTUNE",
+   "title": "כיסא שטח נמוך וקל, מתקפל לשקית",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "",
+   "price": 0,
+   "rating": 0,
+   "sold": 0,
+   "link": "https://s.click.aliexpress.com/e/_c3U2lXHW",
+   "img": "",
+   "tid": "campsite",
+   "acts": [
+    "trek",
+    "camp",
+    "picnic"
+   ],
+   "status": "pending"
+  },
+  {
+   "collection": "furniture",
+   "group": "",
+   "id": "1005006437029547",
+   "brand": "WESTTUNE",
+   "title": "שולחן שטח קטן שנארז בשרוול",
+   "code": "",
+   "kind": "",
+   "fits": "",
+   "note": "",
+   "price": 0,
+   "rating": 0,
+   "sold": 0,
+   "link": "https://s.click.aliexpress.com/e/_c43dDvWo",
+   "img": "",
+   "tid": "campsite",
+   "acts": [
+    "trek",
+    "camp",
+    "picnic"
+   ],
+   "status": "pending"
+  },
+  {
    "collection": "sleep",
    "group": "",
    "id": "1005007591011271",
