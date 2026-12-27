@@ -1383,18 +1383,17 @@
    "kind": "",
    "fits": "",
    "note": "",
-   "price": 0,
-   "rating": 0,
-   "sold": 0,
+   "price": 34.71,
+   "rating": 94.8,
+   "sold": 655,
    "link": "https://s.click.aliexpress.com/e/_c3U2lXHW",
-   "img": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/Sda9abf4aee8649169292b0bab70b89beL.jpg",
    "tid": "campsite",
    "acts": [
     "trek",
     "camp",
     "picnic"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "furniture",
@@ -1406,18 +1405,17 @@
    "kind": "",
    "fits": "",
    "note": "",
-   "price": 0,
-   "rating": 0,
-   "sold": 0,
+   "price": 25.79,
+   "rating": 93.6,
+   "sold": 849,
    "link": "https://s.click.aliexpress.com/e/_c43dDvWo",
-   "img": "",
+   "img": "https://ae-pic-a1.aliexpress-media.com/kf/S5e5eec12c8e54e6f8269ee28fae3dcd5M.jpg",
    "tid": "campsite",
    "acts": [
     "trek",
     "camp",
     "picnic"
-   ],
-   "status": "pending"
+   ]
   },
   {
    "collection": "sleep",
