@@ -1,0 +1,77 @@
+{
+ "kit_dir": "/home/claude/brand/photo",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/photo-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/photo-store/media/1005006353004433/video.mp4",
+ "workdir": "/home/claude/nb/w_jjc-heater-photo-tt",
+ "out": "/home/claude/nb/jjc-heater-photo-tt.mp4",
+ "music_style": "chill",
+ "music_prog": "F-G-Em-Am",
+ "music_bpm": 98,
+ "music_transpose": 1,
+ "music_seed": 11,
+ "segments": [
+  {
+   "t": [
+    25.0,
+    27.4
+   ],
+   "crop": "720:720:0:120",
+   "hook": [
+    "העדשה מתכסה",
+    "באדים בלילה?"
+   ]
+  },
+  {
+   "t": [
+    9.9,
+    12.0
+   ],
+   "crop": "720:720:0:120",
+   "cap": "רצועה שנכרכת על העדשה"
+  },
+  {
+   "t": [
+    14.0,
+    15.7
+   ],
+   "crop": "720:720:0:120",
+   "cap": "מתחברת לסוללה ניידת"
+  },
+  {
+   "t": [
+    16.2,
+    18.0
+   ],
+   "crop": "720:720:0:120",
+   "cap": "3 דרגות חום"
+  },
+  {
+   "t": [
+    27.6,
+    34.6
+   ],
+   "crop": "720:720:0:120",
+   "cap": "האדים נעלמים. הדגמת היצרן",
+   "speed": 2.2
+  },
+  {
+   "t": [
+    37.0,
+    38.9
+   ],
+   "crop": "720:720:0:120",
+   "cap": "לצילום לילה ובוקר לח",
+   "speed": 0.9
+  }
+ ]
+}

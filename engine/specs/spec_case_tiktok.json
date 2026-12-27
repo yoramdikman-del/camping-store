@@ -1,0 +1,75 @@
+{
+ "kit_dir": "/home/claude/brand/photo",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/photo-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/photo-store/media/32820718193/video.mp4",
+ "workdir": "/home/claude/nb/w_jjc-lenscase-photo-tt",
+ "out": "/home/claude/nb/jjc-lenscase-photo-tt.mp4",
+ "music_style": "bounce",
+ "music_prog": "C-G-Am-F",
+ "music_bpm": 114,
+ "music_transpose": 2,
+ "music_seed": 13,
+ "segments": [
+  {
+   "t": [
+    35.4,
+    37.6
+   ],
+   "crop": "720:720:400:0",
+   "hook": [
+    "חול או רסס מים",
+    "הגיעו לעדשה?"
+   ]
+  },
+  {
+   "t": [
+    26.4,
+    28.4
+   ],
+   "crop": "720:720:330:0",
+   "cap": "נרתיק מרופד לעדשה"
+  },
+  {
+   "t": [
+    19.0,
+    21.8
+   ],
+   "crop": "720:720:220:0",
+   "cap": "מבחן נפילה של היצרן"
+  },
+  {
+   "t": [
+    29.4,
+    31.4
+   ],
+   "crop": "720:720:400:0",
+   "cap": "כיס לפילטרים ולכרטיסים"
+  },
+  {
+   "t": [
+    49.8,
+    52.0
+   ],
+   "crop": "720:720:260:0",
+   "cap": "מתחבר לחגורה"
+  },
+  {
+   "t": [
+    56.0,
+    58.0
+   ],
+   "crop": "720:720:320:0",
+   "cap": "יותר מ-200 רכישות, 98.8% חיובי"
+  }
+ ]
+}

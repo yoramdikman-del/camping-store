@@ -1,0 +1,75 @@
+{
+ "kit_dir": "/home/claude/brand/photo",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/photo-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/photo-store/media/1005006574202853/video.mp4",
+ "workdir": "/home/claude/nb/w_jjc-blower-photo-tt",
+ "out": "/home/claude/nb/jjc-blower-photo-tt.mp4",
+ "music_style": "electro",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 114,
+ "music_transpose": 0,
+ "music_seed": 14,
+ "segments": [
+  {
+   "t": [
+    28.1,
+    30.3
+   ],
+   "crop": "720:720:0:60",
+   "hook": [
+    "נקודות שחורות",
+    "על הצילום?"
+   ]
+  },
+  {
+   "t": [
+    13.0,
+    14.7
+   ],
+   "crop": "720:720:0:120",
+   "cap": "משפך אוויר של JJC"
+  },
+  {
+   "t": [
+    16.1,
+    17.9
+   ],
+   "crop": "720:720:0:120",
+   "cap": "מנקה את החיישן, בלי לגעת בו"
+  },
+  {
+   "t": [
+    20.1,
+    22.0
+   ],
+   "crop": "720:720:0:120",
+   "cap": "וגם את העדשה"
+  },
+  {
+   "t": [
+    23.4,
+    25.0
+   ],
+   "crop": "720:720:0:200",
+   "cap": "נתלה על רצועת התרמיל"
+  },
+  {
+   "t": [
+    36.3,
+    38.3
+   ],
+   "crop": "720:720:0:60",
+   "cap": "יותר מ-1,400 רכישות, 98% חיובי"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/bike-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/bike-store/media/1005007099789216/video.mp4",
+ "workdir": "/home/claude/nb/w_cycplus-pump-bike-tt",
+ "out": "/home/claude/nb/cycplus-pump-bike-tt.mp4",
+ "music_style": "drive",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 114,
+ "music_transpose": 1,
+ "music_seed": 16,
+ "segments": [
+  {
+   "t": [
+    37.0,
+    37.9
+   ],
+   "crop": "720:720:290:0",
+   "hook": [
+    "נמאס לשאוב",
+    "ביד?"
+   ],
+   "speed": 0.45
+  },
+  {
+   "t": [
+    26.1,
+    28.6
+   ],
+   "crop": "580:580:400:0",
+   "cap": "בוחרים לחץ על המסך"
+  },
+  {
+   "t": [
+    24.2,
+    24.9
+   ],
+   "crop": "560:560:360:160",
+   "cap": "עד 150 PSI",
+   "speed": 0.45
+  },
+  {
+   "t": [
+    36.0,
+    37.0
+   ],
+   "crop": "720:720:250:0",
+   "cap": "נכנסת לתושבת על השלדה",
+   "speed": 0.6
+  },
+  {
+   "t": [
+    42.6,
+    44.6
+   ],
+   "crop": "500:500:780:110",
+   "cap": "מטעינה גם את הטלפון"
+  },
+  {
+   "t": [
+    46.8,
+    48.0
+   ],
+   "crop": "640:640:300:40",
+   "cap": "ויש בה פנס חירום",
+   "speed": 0.6
+  }
+ ]
+}
