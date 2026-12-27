@@ -1,0 +1,78 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/bike-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/bike-store/media/1005008196120507/video.mp4",
+ "workdir": "/home/claude/work/w_bag",
+ "out": "/home/claude/work/topbag-bike-tt.mp4",
+ "music_style": "pluck",
+ "music_prog": "C-G-Am-F",
+ "music_bpm": 116,
+ "music_transpose": -1,
+ "music_seed": 311226,
+ "segments": [
+  {
+   "t": [
+    43.1,
+    44.4
+   ],
+   "speed": 0.5,
+   "crop": "530:530:330:190",
+   "hook": [
+    "איפה שמים כלים",
+    "בלי תיק על הגב?"
+   ]
+  },
+  {
+   "t": [
+    11.0,
+    13.0
+   ],
+   "crop": "720:720:200:0",
+   "cap": "תיק קטן שיושב על השלדה"
+  },
+  {
+   "t": [
+    29.2,
+    31.4
+   ],
+   "crop": "530:530:300:190",
+   "cap": "מקום לכלים ולציוד קטן"
+  },
+  {
+   "t": [
+    39.0,
+    41.2
+   ],
+   "crop": "530:530:370:190",
+   "cap": "ורשת גומי בצד"
+  },
+  {
+   "t": [
+    44.6,
+    46.1
+   ],
+   "speed": 0.7,
+   "crop": "530:530:330:190",
+   "cap": "פותחים ביד אחת"
+  },
+  {
+   "t": [
+    22.05,
+    22.6
+   ],
+   "speed": 0.25,
+   "crop": "720:720:200:0",
+   "cap": "יותר מ-3,000 רכישות, 97.8% חיובי"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "cta_dur": 4.2,
+ "cta_mode": "site",
+ "site": "myripo.com/bike-store",
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "src": "/home/claude/yoramdikman-del/bike-store/media/1005005150340760/video.mp4",
+ "workdir": "/home/claude/work/w_saddle",
+ "out": "/home/claude/work/saddle-bike-tt.mp4",
+ "music_style": "drive",
+ "music_prog": "Dm-Bb-C-Am",
+ "music_bpm": 122,
+ "music_transpose": 2,
+ "music_seed": 271226,
+ "segments": [
+  {
+   "t": [
+    28.45,
+    29.95
+   ],
+   "speed": 0.58,
+   "crop": "720:720:320:0",
+   "hook": [
+    "כואב לכם",
+    "אחרי שעה על האוכף?"
+   ]
+  },
+  {
+   "t": [
+    5.6,
+    7.8
+   ],
+   "crop": "570:570:250:0",
+   "cap": "חריץ באמצע, להפחתת הלחץ"
+  },
+  {
+   "t": [
+    8.6,
+    10.6
+   ],
+   "crop": "560:560:300:0",
+   "cap": "אף קצר, 15 ס\"מ רוחב"
+  },
+  {
+   "t": [
+    12.5,
+    14.3
+   ],
+   "crop": "720:720:330:0",
+   "cap": "מתקינים על מוט האוכף"
+  },
+  {
+   "t": [
+    22.3,
+    23.8
+   ],
+   "speed": 0.75,
+   "crop": "720:720:400:0",
+   "cap": "לרכיבת שטח ולכביש"
+  },
+  {
+   "t": [
+    24.1,
+    25.3
+   ],
+   "speed": 0.5,
+   "crop": "640:640:240:75",
+   "cap": "יותר מ-1,700 רכישות, 95% חיובי"
+  }
+ ]
+}
