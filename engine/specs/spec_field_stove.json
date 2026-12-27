@@ -1,0 +1,88 @@
+{
+ "kit_dir": "/home/claude/brand/camping",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "src": "/mnt/user-data/uploads/3396aa67-WhatsApp_Video_2026-12-27_at_18.33.17.mp4",
+ "segments": [
+  {
+   "t": [
+    76.7,
+    81.3
+   ],
+   "crop": "552:552:12:458",
+   "speed": 1,
+   "hook": [
+    "ארוחה חמה מהמחבת",
+    "עם נוף מסביב"
+   ],
+   "hook_size": 92,
+   "voice": "/home/claude/voice-studio/audio/reel-camp-boxstove-01.mp3"
+  },
+  {
+   "t": [
+    10.8,
+    16.3
+   ],
+   "crop": "552:552:12:458",
+   "speed": 1.75,
+   "cap": "יוצאת מתיק קטן",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-boxstove-02.mp3"
+  },
+  {
+   "t": [
+    27.0,
+    30.6
+   ],
+   "crop": "552:552:12:458",
+   "speed": 2.1,
+   "cap": "פותחים, מחברים גז, ומבשלים",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-boxstove-03.mp3"
+  },
+  {
+   "t": [
+    43.2,
+    46.4
+   ],
+   "crop": "552:552:12:458",
+   "speed": 2.1,
+   "cap": "פותחים, מחברים גז, ומבשלים",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    52.6,
+    53.9
+   ],
+   "crop": "552:552:12:458",
+   "speed": 1,
+   "cap": "פותחים, מחברים גז, ומבשלים",
+   "cap_hold": true
+  },
+  {
+   "t": [
+    48.2,
+    51.7
+   ],
+   "crop": "552:552:12:458",
+   "speed": 1,
+   "cap": "הוזמנה ונוסתה בשטח",
+   "voice": "/home/claude/voice-studio/audio/reel-camp-boxstove-04.mp3"
+  }
+ ],
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "follow_dur": 4.3,
+ "music_style": "bounce",
+ "music_prog": "F-G-Em-Am",
+ "music_bpm": 104,
+ "music_transpose": 1,
+ "music_seed": 31,
+ "workdir": "/home/claude/rc/w3",
+ "out": "/home/claude/rc/field_stove.mp4",
+ "cta_mode": "site",
+ "site": "myripo.com/camping-store",
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3",
+ "cta_dur": 4.2
+}
