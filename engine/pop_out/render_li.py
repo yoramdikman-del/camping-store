@@ -5,8 +5,8 @@ src=open('render2.py').read(); src=src[:src.index("def frame(n):")]; exec(src)  
 W,H=1080,1350; R.H=H; TOT=20.9; ACC=(255,176,64); INK=(16,20,34); wh=(255,255,255)
 yy,xx=np.mgrid[0:H:2,0:W:2].astype(np.float32)
 def glow(cx,cy,r): return cv2.resize(np.exp(-((xx-cx)**2+(yy-cy)**2)/(2*r*r)),(W,H))[...,None]
-t1=prep('bk/t1.png',1.6,True,(0,0,240,120)); t5=prep('bk/t5.png',1.6); t4=prep('bk/t4.png',1.6)
-hero=R.load('c/hero.png',2,.5); chair=prep('li/1005005561801852.png',1.2,False,None); chair[:, 552:]=0; chair[:150]=0
+t1=prep('bk/t1.png',1.6,True,(0,0,240,120)); t5=prep('li/fold_c.png',1.05); t4=prep('li/open_c.png',1)
+hero=prep('li/stove_c.png',1.2); chair=prep('li/bag_c.png',1.6)
 pot=prep('li/1005008142569447.png',1.0); pot[:230]=0; pot[600:,620:]=0; grill=prep('li/1005008895758153.png',1.2); grill[:240]=0
 def tight(p):
     ys,xs=np.where(p[...,3]>40); return p[ys.min():ys.max()+1,xs.min():xs.max()+1]
@@ -14,11 +14,11 @@ hero,chair,pot,grill,t5=[tight(x) for x in(hero,chair,pot,grill,t5)]
 def bbox_t(p,wm,hm): return min(wm/p.shape[1],hm/p.shape[0])
 # ---- דף הקטלוג
 CW,CH=476,372; GX=[552,52]; GY=[176,568,960]
-ITEMS=[(chair,'כיסא מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כלי כיס לאופניים'),(hero,'מטען לדרך')]
+ITEMS=[(chair,'תרמיל מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כיסא מתקפל'),(hero,'גזייה לשטח')]
 POS=[(GX[i%2],GY[i//2]) for i in range(6)]
 def catalog(hide=()):
     im=Image.new('RGB',(W,H),(232,234,238)); d=ImageDraw.Draw(im); d.rectangle([0,0,W,140],fill=(255,255,255)); d.line([0,140,W,140],fill=(205,208,214),width=3)
-    d.text((W-52,56),'ציוד לטיולים ולרכיבה',font=head(58),fill=(60,66,80),anchor='rm',direction='rtl',language='he'); d.text((W-52,111),'חנות לדוגמה',font=body(32),fill=(130,136,150),anchor='rm',direction='rtl',language='he')
+    d.text((W-52,56),'ציוד לקמפינג ולטיולים',font=head(58),fill=(60,66,80),anchor='rm',direction='rtl',language='he'); d.text((W-52,111),'חנות לדוגמה',font=body(32),fill=(130,136,150),anchor='rm',direction='rtl',language='he')
     for k in range(3): d.rounded_rectangle([52,50+k*20,108,58+k*20],4,fill=(120,126,140))
     for (x,y),(p,n) in zip(POS,ITEMS):
         d.rounded_rectangle([x,y,x+CW,y+CH],22,fill=(255,255,255),outline=(214,217,223),width=3); d.text((x+CW-26,y+CH-36),n,font=body(38),fill=(84,90,104),anchor='rm',direction='rtl',language='he')
@@ -36,7 +36,7 @@ def cap(rows): return lines(rows,h=300,gap=112)
 A1=cap([('תמונת מוצר',head(100),wh),('רגילה',head(100),ACC)])
 A2=cap([('מוצר שקופץ',head(108),wh),('לעיניים',head(112),ACC)]); A3=cap([('המוצר מראה',head(100),wh),('מה הוא יודע לעשות',head(88),ACC)])
 A4=cap([('אותה תמונה',head(104),wh),('הצגה אחרת לגמרי',head(92),ACC)]); A5=lines([('אהבתם?',head(140),wh),('תעקבו אחריי',head(108),ACC),('לעוד תוכן מעניין',head(88),ACC)],h=520,gap=138)
-LBL=[pill('6 מפתחות אלן',50),pill('2 מברגים',50),pill('3 ראשי בוקס',50)]; LP=[(805,1190),(260,1190),(540,470)]; PT=[(697,235),(150,225),(440,225)]
+LBL=[pill('משענת גב',50),pill('כיס רשת לטלפון',50),pill('כ-420 גרם, לפי היצרן',46)]; LP=[(840,560),(790,1010),(330,1240)]; PT=[(560,300),(730,930),(200,1200)]
 BEF,AFT=pill('התמונה',56),pill('הסרטון',56)
 def tiltc(img,pg,k,t,dim=1):
     p=np.dstack([pg*dim,np.full((H,W),255,np.float32)]); d=t*k; over(img,p,pose(p,540,mixf(675,880,k),mixf(1,.86,k),-3*k+.5*k*d,8*k*math.sin(d*.6),-50*k))
@@ -65,17 +65,17 @@ def scene(t):
     if t<7.75: 
         img=lampscene(t-3.2); pop(img,A2,t,4.65,7.6,540,225); return img
     if t<12.85:
-        k=1-eio(seg(t,7.75,8.0))*.0; img=BGT.copy(); u=t-7.75; tiltc(img,CATT,1,u,.5)
+        k=1-eio(seg(t,7.75,8.0))*.0; img=BGT.copy(); u=t-7.75; tiltc(img,CATT,1,u,.68)
         TO=10.25
         if t<TO:
             z=eio(seg(t,7.8,8.35)); x=eo(seg(t,8.0,9.0)); over(img,shadow,pose(shadow,540,1050,1),.8*z)
-            over(img,t5,pose(t5,mixf(800,540,z),mixf(1150,790,z)-140*math.sin(math.pi*z),mixf(.25,.62+.18*(1-x),z)*(1-.2*eio(seg(t,10.05,TO))),(1-x)*-200+4*math.sin(u*1.6)*x,16*math.sin(u*1.5)*x,8*math.sin(u*1.2)*x))
+            over(img,t5,pose(t5,mixf(800,540,z),mixf(1150,790,z)-140*math.sin(math.pi*z),mixf(.33,.80+.12*(1-x),z)*(1-.2*eio(seg(t,10.05,TO))),(1-x)*-200+4*math.sin(u*1.6)*x,16*math.sin(u*1.5)*x,8*math.sin(u*1.2)*x))
         else:
-            v=t-TO; M=pose(t4,540,840+8*math.sin(v*2.2),mixf(.45,.80,back(cl(v/.35))),2.5*math.sin(v*1.4),7*math.sin(v*1.5)); over(img,shadow,pose(shadow,540,1050,1.1),.8); over(img,t4,M)
+            v=t-TO; M=pose(t4,mixf(540,440,eio(cl(v/.5))),830+8*math.sin(v*2.2),mixf(.30,.53,back(cl(v/.35))),2.5*math.sin(v*1.4),7*math.sin(v*1.5)); over(img,shadow,pose(shadow,540,1050,1.1),.8); over(img,t4,M)
             for pl,(lx,ly),pt,t0 in zip(LBL,LP,PT,(10.6,10.95,11.3)):
                 a=seg(t,t0,t0+.12)
                 if a>0:
-                    c=cv2.perspectiveTransform(np.float32([[[pt[0]*1.6,pt[1]*1.6]]]),M)[0,0]; e=eo(seg(t,t0,t0+.3)); o=img.copy(); cv2.line(o,(int(c[0]),int(c[1])),(int(mixf(c[0],lx,e)),int(mixf(c[1],ly,e))),ACC[::-1],6,cv2.LINE_AA); cv2.circle(o,(int(c[0]),int(c[1])),13,ACC[::-1],-1,cv2.LINE_AA); img[:]=img*(1-a)+o*a; over(img,pl,pose(pl,lx,ly,mixf(.4,1,back(seg(t,t0+.1,t0+.4)))),a)
+                    c=cv2.perspectiveTransform(np.float32([[[pt[0],pt[1]]]]),M)[0,0]; e=eo(seg(t,t0,t0+.3)); o=img.copy(); cv2.line(o,(int(c[0]),int(c[1])),(int(mixf(c[0],lx,e)),int(mixf(c[1],ly,e))),ACC[::-1],6,cv2.LINE_AA); cv2.circle(o,(int(c[0]),int(c[1])),13,ACC[::-1],-1,cv2.LINE_AA); img[:]=img*(1-a)+o*a; over(img,pl,pose(pl,lx,ly,mixf(.4,1,back(seg(t,t0+.1,t0+.4)))),a)
         f=max(1-abs(t-7.78)/.1,1-abs(t-TO)/.08,0)
         if f>0: img+=(255-img)*.5*f
         pop(img,A3,t,8.4,12.7,540,225); return img
@@ -89,7 +89,7 @@ def scene(t):
             lay=np.dstack([P,np.full((h,w),255,np.float32)])*(m[...,None]/255.); over(img,lay,np.float64([[1,0,x0],[0,1,470],[0,0,1]])); over(img,tx,pose(tx,x0+w/2,1130,1),cl(u/.4))
         pop(img,A4,t,13.1,16.85,540,240); return img
     u=t-17.0; img=BGT.copy(); G=.9+.05*math.sin(t*3); img+=glow_end*COL[0]*.5*G; an=5*math.sin(u*2)
-    over(img,t5,pose(t5,850,400+12*math.sin(u*2),mixf(.1,.29,back(cl((u-.1)/.4))),6*math.sin(u*1.3)),cl((u-.1)/.2)); over(img,hero,pose(hero,230,400+12*math.sin(u*2+2),mixf(.1,.32,back(cl((u-.2)/.4))),5*math.sin(u*1.5)),cl((u-.2)/.2))
+    over(img,t4,pose(t4,860,400+12*math.sin(u*2),mixf(.08,.24,back(cl((u-.1)/.4))),6*math.sin(u*1.3)),cl((u-.1)/.2)); over(img,chair,pose(chair,215,400+12*math.sin(u*2+2),mixf(.1,.42,back(cl((u-.2)/.4))),5*math.sin(u*1.5)),cl((u-.2)/.2))
     over(img,on,pose(on,540,370,mixf(.2,.46,back(cl(u/.4))),an),cl(u/.15)); over(img,A5,pose(A5,540,960,mixf(.7,1,back(cl((u-.15)/.4)))),cl((u-.15)/.2)); return img
 def over_small(B,p,c,s):
     h,w=B.shape[:2]; q=np.zeros((H,W,3),np.float32); q[:h,:w]=B; over(q,p,pose(p,c[0],c[1],s)); B[:]=q[:h,:w]
