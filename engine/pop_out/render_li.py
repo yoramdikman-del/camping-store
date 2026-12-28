@@ -2,7 +2,7 @@ import sys,math,subprocess,cv2,numpy as np
 MD=sys.argv[1]; ARG=sys.argv[2] if len(sys.argv)>2 else ''
 sys.argv=['x','camp','none','']
 src=open('render2.py').read(); src=src[:src.index("def frame(n):")]; exec(src)   # טוען פנס, גוונים ועזרי ציור
-W,H=1080,1350; R.H=H; TOT=20.4; ACC=(255,176,64); INK=(16,20,34); wh=(255,255,255)
+W,H=1080,1350; R.H=H; TOT=20.9; ACC=(255,176,64); INK=(16,20,34); wh=(255,255,255)
 yy,xx=np.mgrid[0:H:2,0:W:2].astype(np.float32)
 def glow(cx,cy,r): return cv2.resize(np.exp(-((xx-cx)**2+(yy-cy)**2)/(2*r*r)),(W,H))[...,None]
 t1=prep('bk/t1.png',1.6,True,(0,0,240,120)); t5=prep('bk/t5.png',1.6); t4=prep('bk/t4.png',1.6)
@@ -14,11 +14,11 @@ hero,chair,pot,grill,t5=[tight(x) for x in(hero,chair,pot,grill,t5)]
 def bbox_t(p,wm,hm): return min(wm/p.shape[1],hm/p.shape[0])
 # ---- דף הקטלוג
 CW,CH=476,372; GX=[552,52]; GY=[176,568,960]
-ITEMS=[(chair,'כיסא מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כלי כיס'),(hero,'מטען')]
+ITEMS=[(chair,'כיסא מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כלי כיס'),(hero,'מטען לדרך')]
 POS=[(GX[i%2],GY[i//2]) for i in range(6)]
 def catalog(hide=()):
     im=Image.new('RGB',(W,H),(232,234,238)); d=ImageDraw.Draw(im); d.rectangle([0,0,W,140],fill=(255,255,255)); d.line([0,140,W,140],fill=(205,208,214),width=3)
-    d.text((W-52,72),'קטלוג מוצרים',font=head(62),fill=(60,66,80),anchor='rm',direction='rtl',language='he')
+    d.text((W-52,56),'חנות קמפינג וטיולים',font=head(58),fill=(60,66,80),anchor='rm',direction='rtl',language='he'); d.text((W-52,111),'חנות לדוגמה',font=body(32),fill=(130,136,150),anchor='rm',direction='rtl',language='he')
     for k in range(3): d.rounded_rectangle([52,50+k*20,108,58+k*20],4,fill=(120,126,140))
     for (x,y),(p,n) in zip(POS,ITEMS):
         d.rounded_rectangle([x,y,x+CW,y+CH],22,fill=(255,255,255),outline=(214,217,223),width=3); d.text((x+CW-26,y+CH-36),n,font=body(38),fill=(84,90,104),anchor='rm',direction='rtl',language='he')
@@ -34,8 +34,8 @@ BG=np.ones((H,W,3),np.float32)*np.array(INK[::-1],np.float32); BGT=BG+glow(540,6
 GA=glow(540,770,430); GB=glow(540,770,250)
 def cap(rows): return lines(rows,h=300,gap=112)
 A1=cap([('תמונת מוצר',head(100),wh),('רגילה',head(100),ACC)])
-A2=cap([('כשהתמונה',head(100),wh),('מספרת מה המוצר עושה',head(80),ACC)]); A3=cap([('בלי יום צילום',head(100),wh),('ובלי אולפן',head(100),ACC)])
-A4=cap([('המערכת בונה',head(100),wh),('אני בוחר מה לספר',head(92),ACC)]); A5=lines([('אהבתם?',head(140),wh),('תעקבו אחריי',head(108),ACC),('לעוד תוכן מעניין',head(88),ACC)],h=520,gap=138)
+A2=cap([('מוצר שקופץ',head(108),wh),('לעיניים',head(112),ACC)]); A3=cap([('המוצר מראה',head(100),wh),('מה הוא יודע לעשות',head(88),ACC)])
+A4=cap([('אותה תמונה',head(104),wh),('הצגה אחרת לגמרי',head(92),ACC)]); A5=lines([('אהבתם?',head(140),wh),('תעקבו אחריי',head(108),ACC),('לעוד תוכן מעניין',head(88),ACC)],h=520,gap=138)
 LBL=[pill('6 מפתחות אלן',50),pill('2 מברגים',50),pill('3 ראשי בוקס',50)]; LP=[(805,1190),(260,1190),(540,470)]; PT=[(697,235),(150,225),(440,225)]
 BEF,AFT=pill('התמונה',56),pill('הסרטון',56)
 def tiltc(img,pg,k,t,dim=1):
@@ -64,7 +64,7 @@ def scene(t):
         z=1+.05*eio(seg(t,0,3.2)); M=np.float64([[z,0,(1-z)*LC[0]],[0,z,(1-z)*LC[1]]]); return img if t>3.12 else cv2.warpAffine(img,np.float64([[mixf(z,1,eio(seg(t,2.85,3.12))),0,(1-mixf(z,1,eio(seg(t,2.85,3.12))))*LC[0]],[0,mixf(z,1,eio(seg(t,2.85,3.12))),(1-mixf(z,1,eio(seg(t,2.85,3.12))))*LC[1]]]),(W,H),flags=cv2.INTER_LINEAR)
     if t<7.75: 
         img=lampscene(t-3.2); pop(img,A2,t,4.65,7.6,540,225); return img
-    if t<12.55:
+    if t<12.85:
         k=1-eio(seg(t,7.75,8.0))*.0; img=BGT.copy(); u=t-7.75; tiltc(img,CATT,1,u,.5)
         TO=10.25
         if t<TO:
@@ -78,17 +78,17 @@ def scene(t):
                     c=cv2.perspectiveTransform(np.float32([[[pt[0]*1.6,pt[1]*1.6]]]),M)[0,0]; e=eo(seg(t,t0,t0+.3)); o=img.copy(); cv2.line(o,(int(c[0]),int(c[1])),(int(mixf(c[0],lx,e)),int(mixf(c[1],ly,e))),ACC[::-1],6,cv2.LINE_AA); cv2.circle(o,(int(c[0]),int(c[1])),13,ACC[::-1],-1,cv2.LINE_AA); img[:]=img*(1-a)+o*a; over(img,pl,pose(pl,lx,ly,mixf(.4,1,back(seg(t,t0+.1,t0+.4)))),a)
         f=max(1-abs(t-7.78)/.1,1-abs(t-TO)/.08,0)
         if f>0: img+=(255-img)*.5*f
-        pop(img,A3,t,8.4,12.4,540,225); return img
-    if t<16.5:
-        u=t-12.55; img=BGT.copy(); e=back(cl(u/.45)); pw,ph=470,560
+        pop(img,A3,t,8.4,12.7,540,225); return img
+    if t<17.0:
+        u=t-12.85; img=BGT.copy(); e=back(cl(u/.45)); pw,ph=470,560
         L=cv2.resize(lampscene(1.9+u*.45 if u<4 else 3.7)[330:1262,150:932].astype(np.float32),(pw,ph),interpolation=cv2.INTER_AREA)
         B=cv2.resize(cv2.imread('/tmp/s1.jpg')[0:590,215:710],(pw,ph),interpolation=cv2.INTER_AREA).astype(np.float32)
         for P,x0,tx in((B,mixf(1200,560,e),BEF),(L,mixf(-600,50,e),AFT)):
             x0=int(x0); h,w=P.shape[:2]; m=np.zeros((h,w),np.uint8); cv2.rectangle(m,(26,0),(w-26,h),255,-1); cv2.rectangle(m,(0,26),(w,h-26),255,-1)
             for c in((26,26),(w-27,26),(26,h-27),(w-27,h-27)): cv2.circle(m,c,26,255,-1,cv2.LINE_AA)
             lay=np.dstack([P,np.full((h,w),255,np.float32)])*(m[...,None]/255.); over(img,lay,np.float64([[1,0,x0],[0,1,470],[0,0,1]])); over(img,tx,pose(tx,x0+w/2,1130,1),cl(u/.4))
-        pop(img,A4,t,12.8,16.4,540,240); return img
-    u=t-16.5; img=BGT.copy(); G=.9+.05*math.sin(t*3); img+=glow_end*COL[0]*.5*G; an=5*math.sin(u*2)
+        pop(img,A4,t,13.1,16.85,540,240); return img
+    u=t-17.0; img=BGT.copy(); G=.9+.05*math.sin(t*3); img+=glow_end*COL[0]*.5*G; an=5*math.sin(u*2)
     over(img,t5,pose(t5,850,400+12*math.sin(u*2),mixf(.1,.29,back(cl((u-.1)/.4))),6*math.sin(u*1.3)),cl((u-.1)/.2)); over(img,hero,pose(hero,230,400+12*math.sin(u*2+2),mixf(.1,.32,back(cl((u-.2)/.4))),5*math.sin(u*1.5)),cl((u-.2)/.2))
     over(img,on,pose(on,540,370,mixf(.2,.46,back(cl(u/.4))),an),cl(u/.15)); over(img,A5,pose(A5,540,960,mixf(.7,1,back(cl((u-.15)/.4)))),cl((u-.15)/.2)); return img
 def over_small(B,p,c,s):
@@ -96,7 +96,7 @@ def over_small(B,p,c,s):
 glow_end=glow(540,400,240)
 AI2=R.AI
 def frame(n):
-    t=n/FPS; fastt=3.2<=t<3.95 or 7.8<=t<8.4 or 12.55<=t<12.9
+    t=n/FPS; fastt=3.2<=t<3.95 or 7.8<=t<8.4 or 12.85<=t<13.2
     img=sum(scene(min(t+j/FPS/4*.7,TOT)) for j in range(4))/4 if fastt else scene(t)
     if t<3.0: 
         dk=seg(t,.1,.4)*(1-seg(t,2.85,3.05)); g=np.zeros((H,W,4),np.float32); y0=0
@@ -105,7 +105,7 @@ def frame(n):
     return np.clip(img,0,255).astype(np.uint8)
 def band():
     im=Image.new('RGBA',(1000,200),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([30,40,970,175],60,fill=(0,0,0,150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); d=ImageDraw.Draw(im); d.rounded_rectangle([30,26,970,160],60,fill=INK)
-    d.text((500,93),'כך נראית תמונת מוצר רגילה',font=head(62),fill=wh,anchor='mm',direction='rtl',language='he'); return pil(im)
+    d.text((500,93),'חנות אינטרנטית אופיינית',font=head(62),fill=wh,anchor='mm',direction='rtl',language='he'); return pil(im)
 TOP1=band()
 if MD=='test':
     fs=[cv2.resize(frame(int(float(x)*30)),(324,405),interpolation=cv2.INTER_AREA) for x in ARG.split(',')]; k=7; fs+=[np.zeros_like(fs[0])]*(-len(fs)%k); cv2.imwrite('sheet_li.jpg',np.vstack([np.hstack(fs[i:i+k]) for i in range(0,len(fs),k)]))

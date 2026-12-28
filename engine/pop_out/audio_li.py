@@ -1,13 +1,13 @@
 import re,sys,subprocess,zlib,wave,numpy as np
 src=open('/home/claude/yoramdikman-del/camping-store/engine/build_video_reel.py').read().split('\n')
-WD='.'; total=20.4; spec=dict(out='pop-li',music_style='drive',music_prog='F-G-Em-Am',music_bpm=112)
+WD='.'; total=20.9; spec=dict(out='pop-li',music_style='drive',music_prog='F-G-Em-Am',music_bpm=112)
 i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music.wav' in l and 'wave.open' in l)
 exec('\n'.join(src[i0:i1+1]))
 def pcm(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-ac','2','-ar','44100','-f','f32le','-']),np.float32).reshape(-1,2).astype(float)
 def rms(x): y=np.abs(x).max(1); y=x[y>.02]; return np.sqrt((y**2).mean())
 N=int(total*sr); m=pcm('music.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(.13/rms(m)); g=np.ones(N); vs=[]
 A='/home/claude/voice-studio/audio/'
-for f_,t in (('li-popout-01',.15),('li-popout-02',3.15),('li-popout-03',7.9),('li-popout-04',12.65),('li-popout-05',16.7)):
+for f_,t in (('li-popout-b1',.1),('li-popout-b2',3.2),('li-popout-b3',7.55),('li-popout-b4',12.9),('li-popout-05',17.1)):
     v=pcm(A+f_+'.mp3'); v*=.16/rms(v); s=int(t*sr); v=v[:N-s]; g[s:s+len(v)]=.3; vs.append((s,v)); print(f_,t,round(t+len(v)/sr,2))
 k=int(.15*sr); g=np.convolve(np.pad(g,k//2,'edge'),np.ones(k)/k,'valid')[:N]; mix*=g[:,None]
 R=np.random.default_rng(3)
@@ -30,7 +30,7 @@ for t in(1.35,1.5,2.3,2.45): click(t,.10,1800)
 whoosh(3.1,.75,.25); click(4.2,.45); click(4.3,.25); boom(4.4,.3); click(5.75,.35); click(6.25,.35); click(6.75,.35)
 whoosh(7.65,.7,.28); boom(7.8,.3); click(10.22,.5,3100); click(10.28,.35,2300); boom(10.25,.3)
 for t in(10.6,10.95,11.3): click(t,.28); pop(t+.05,520,.16)
-whoosh(12.4,.5,.2,False); pop(16.55,560,.22)
+whoosh(12.7,.5,.2,False); pop(17.0,560,.22)
 for s,v in vs: mix[s:s+len(v)]+=v
 mix=np.tanh(mix*1.15)*.86; k=int(.4*sr); mix[-k:]*=np.linspace(1,0,k)[:,None]
 with wave.open('li_mix.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix*32767).astype('<i2').tobytes())
