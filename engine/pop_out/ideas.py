@@ -63,6 +63,50 @@ if MODE=='chat':
         if abs(sh)>.5: img=np.roll(img,int(sh),1)
         return img
     EV=dict(V=V,TOT=TOT,pop=T,boom=[T[7]],whoosh=[END-.1],mus=('bounce','C-G-Am-F',104),mv=.07)
+elif MODE=='group':
+    v1,v2=dur('reel-bike-hot-group-1'),dur('reel-bike-hot-group-2'); G0=v1+.3; G1=G0+7.5; TOT=G1+max(4.0,v2+.7)
+    C=[('זה שמתקן','לכולם','bk/t5.png'),('זה שמאחר',"בגלל פנצ'ר",'b2/pump.png'),('זה שצועק','"משמאל!"','b1/bell.png'),('זה שקובע','לחמש בבוקר','b2/lightr.png'),('זה שתמיד','קר לו','b2/glov.png'),('זה עם','כל החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('זה שנשאר','בלי מים','b2/cagered.png'),('זה שאומר','"עוד עלייה אחת"','b2/gps2.png'),('זה שמצטלם','בכל עצירה','b2/glas.png'),('זה שמביא','את הקפה','b2/finjan.png')]
+    GOLD=10; ORG=(214,84,20)
+    def card(k,a,b):
+        g=k==GOLD; im=Image.new('RGBA',(960,1160),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,60,920,1130],70,fill=(0,0,0,170)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22))); d=ImageDraw.Draw(im); d.rounded_rectangle([40,40,920,1110],70,fill=(250,205,80) if g else (246,247,242),outline=(255,240,170) if g else ACC,width=14)
+        if g:
+            q=np.array(im); yy,xx=np.mgrid[0:1160,0:960]; b_=1+.16*np.sin((xx+yy)*.011)+.10*np.sin((xx-yy)*.02); m=(q[...,3]==255)&(q[...,2]<100); q[...,:3]=np.where(m[...,None],np.clip(q[...,:3]*b_[...,None],0,255),q[...,:3]).astype('u1'); im=Image.fromarray(q); d=ImageDraw.Draw(im)
+        d.text((480,1040),'קלף הזהב' if g else 'קלף רגיל',font=head(44),fill=(120,70,0) if g else (150,158,150),anchor='mm',**RT)
+        d.text((480,170),a,font=head(124),fill=INK,anchor='mm',**RT); fs=124
+        while d.textlength(b,font=head(fs),**RT)>800: fs-=4
+        d.text((480,315),b,font=head(fs),fill=(130,40,0) if g else ORG,anchor='mm',**RT); return pil(im)
+    def prod(f):
+        p=cut(f,660); 
+        if p.height>560: p=p.resize((int(p.width*560/p.height),560),Image.LANCZOS)
+        im=Image.new('RGBA',(p.width+80,p.height+90),(0,0,0,0)); z=Image.new('RGBA',im.size,(0,0,0,0)); z.paste((0,0,0,150),(46,62),p.split()[3]); im.alpha_composite(z.filter(ImageFilter.GaussianBlur(16))); im.alpha_composite(p,(40,30)); return pil(im)
+    CD=[card(k,*c[:2]) for k,c in enumerate(C)]; PR=[prod(c[2]) for c in C]; TL=[-5,4,-3,6,-6,3,5,-4,2,-2,0]
+    HK=lines([('מי זה מי',head(136),wh),('אצלכם בקבוצה?',head(112),ACC)]); GG=(255,205,80); H2=lines([('עצרו את הסרטון!',head(104),wh),('תפסו את הזהב',head(92),GG)],h=330); H3=lines([('תייגו אותו.',head(136),wh),('הוא יודע למה',head(116),GG)])
+    RN=np.random.default_rng(8); ST=.2; N_=int((G1-G0)/ST)+1; seq=[]
+    while len(seq)<N_:
+        p=list(RN.permutation(10)); 
+        if seq and p[0]==seq[-1]: p=p[::-1]
+        seq+=p
+    for g_ in(9,24): seq[g_]=GOLD
+    bk_=[CD[0]*np.array([.55,.55,.55,1],np.float32)]
+    def deck(img,i,x,y,s,rot,lift,yaw=0,a=1):
+        M=pose(CD[i],x,y,s,rot,yaw); over(img,CD[i],M,a); r=math.radians(rot); over(img,PR[i],pose(PR[i],x-(125-20*lift)*s*math.sin(r),y+(125-20*lift)*s*math.cos(r),s*(1.02+.12*lift),rot*.4+3*lift,yaw*.6),a)
+    def scene(t):
+        img=BG.copy()
+        for q,(rx,ry) in enumerate(((-9,34),(8,20))): 
+            if t<G1: over(img,bk_[0],pose(bk_[0],540,1130+ry,.86,rx))
+        if t<G0:
+            u=(t%1.05)/1.05; i=[3,6,8,9,5,7,2][int(t/1.05)%7]; e=back(cl(u/.35)); deck(img,i,540+(1-eo(cl(u/.3)))*700,1130,.86,TL[i],.5*math.sin(math.pi*min(1,u*1.4)),mixf(-40,0,cl(u/.35)))
+            over(img,HK,pose(HK,540,400,mixf(.7,1,back(cl(t/.35)))),1-seg(t,v1*.42,v1*.42+.15))
+            if t>v1*.42: over(img,H2,pose(H2,540,400,back(cl((t-v1*.42)/.35))),cl((t-v1*.42)/.12))
+        elif t<G1:
+            n=int((t-G0)/ST); u=((t-G0)%ST)/ST; i=seq[n]; deck(img,i,540,1130,.86,TL[i],.35+.25*u); over(img,H2,pose(H2,540,400,1+.03*math.sin(t*9)))
+        else:
+            u=t-G1; g_=glow(540,1120,430); img+=g_*np.array([60,150,230],np.float32)*.8*cl((u-.25)/.4)*(.85+.15*math.sin(t*5))
+            for j,i in enumerate((6,0)): e=back(cl((u-.08*j)/.4)); deck(img,i,540+(-1 if j==0 else 1)*300*e,1230,.50,(-12 if j==0 else 12)*e,0)
+            e=back(cl((u-.25)/.45)); L_=eo(cl((u-.75)/.5)); deck(img,GOLD,540,1180,.70*e if e>0.01 else .01,2*math.sin(t*1.4),L_*(1+.15*math.sin(t*3)),8*math.sin(t*1.6),cl((u-.25)/.1))
+            over(img,H3,pose(H3,540,420,mixf(.7,1,back(cl(u/.4)))),cl(u/.15))
+        return img
+    EV=dict(V=[('reel-bike-hot-group-1',.1),('reel-bike-hot-group-2',G1+.2)],TOT=TOT,pop=[G1+.3],tick=[G0+i*ST for i in range(N_-1)],boom=[G1,G1+.8],whoosh=[G0-.2,G1+.6],mus=('bounce','F-G-Em-Am',116),mv=.11)
 else:
     v1,v2=dur('reel-bike-hot-pause-3'),dur('reel-bike-hot-pause-4'); G0=v1+.3; G1=G0+7.5; TOT=G1+max(4.0,v2+.7)
     C=[('המוסכניק','של הקבוצה','bk/t5.png'),('זה שמנפח','לכולם','b2/pump.png'),('זה ששומעים','מרחוק','b1/bell.png'),('זה שיוצא','רק בלילה','b2/lightr.png'),('היחיד','שלא קופא','b2/glov.png'),('זה עם','החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('הכי מעוצב','בקבוצה','b2/cagered.png'),('זה שיודע','את הדרך','b2/gps2.png'),('הכי מגניב','בתמונות','b2/glas.png'),('אגדת','השבילים','b2/ratopen.png')]
