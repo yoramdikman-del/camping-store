@@ -14,11 +14,11 @@ hero,chair,pot,grill,t5=[tight(x) for x in(hero,chair,pot,grill,t5)]
 def bbox_t(p,wm,hm): return min(wm/p.shape[1],hm/p.shape[0])
 # ---- דף הקטלוג
 CW,CH=476,372; GX=[552,52]; GY=[176,568,960]
-ITEMS=[(chair,'כיסא מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כלי כיס'),(hero,'מטען לדרך')]
+ITEMS=[(chair,'כיסא מתקפל'),(pot,'סיר לשטח'),(off,'פנס מחנה'),(grill,'גריל קטן'),(t5,'כלי כיס לאופניים'),(hero,'מטען לדרך')]
 POS=[(GX[i%2],GY[i//2]) for i in range(6)]
 def catalog(hide=()):
     im=Image.new('RGB',(W,H),(232,234,238)); d=ImageDraw.Draw(im); d.rectangle([0,0,W,140],fill=(255,255,255)); d.line([0,140,W,140],fill=(205,208,214),width=3)
-    d.text((W-52,56),'חנות קמפינג וטיולים',font=head(58),fill=(60,66,80),anchor='rm',direction='rtl',language='he'); d.text((W-52,111),'חנות לדוגמה',font=body(32),fill=(130,136,150),anchor='rm',direction='rtl',language='he')
+    d.text((W-52,56),'ציוד לטיולים ולרכיבה',font=head(58),fill=(60,66,80),anchor='rm',direction='rtl',language='he'); d.text((W-52,111),'חנות לדוגמה',font=body(32),fill=(130,136,150),anchor='rm',direction='rtl',language='he')
     for k in range(3): d.rounded_rectangle([52,50+k*20,108,58+k*20],4,fill=(120,126,140))
     for (x,y),(p,n) in zip(POS,ITEMS):
         d.rounded_rectangle([x,y,x+CW,y+CH],22,fill=(255,255,255),outline=(214,217,223),width=3); d.text((x+CW-26,y+CH-36),n,font=body(38),fill=(84,90,104),anchor='rm',direction='rtl',language='he')
