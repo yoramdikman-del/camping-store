@@ -1,0 +1,77 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "src": "/home/claude/nb/gloves/src.mp4",
+ "workdir": "/home/claude/nb/gloves/w_ig",
+ "out": "/home/claude/nb/gloves-ig.mp4",
+ "music_style": "drive",
+ "music_prog": "Em-C-G-D",
+ "music_bpm": 118,
+ "music_transpose": 0,
+ "music_seed": 160,
+ "segments": [
+  {
+   "t": [
+    0,
+    2.5
+   ],
+   "hook": [
+    "מתחשק לכם רכיבה ארוכה",
+    "עם ידיים שמרגישות בנוח?"
+   ],
+   "hook_size": 78,
+   "voice": "/home/claude/voice-studio/audio/reel-bike-xrdgloves-01.mp3"
+  },
+  {
+   "t": [
+    2.5,
+    4.8
+   ],
+   "hook": [
+    "מתחשק לכם רכיבה ארוכה",
+    "עם ידיים שמרגישות בנוח?"
+   ],
+   "hook_size": 78,
+   "hook_hold": true
+  },
+  {
+   "t": [
+    4.8,
+    7.8
+   ],
+   "cap": "ריפוד שמרכך את המכות מהדרך",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-xrdgloves-02.mp3"
+  },
+  {
+   "t": [
+    7.8,
+    10.3
+   ],
+   "cap": "בד גמיש, צמוד ליד"
+  },
+  {
+   "t": [
+    10.3,
+    12.6
+   ],
+   "cap": "האצבעות נשארות חופשיות",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-xrdgloves-03.mp3"
+  },
+  {
+   "t": [
+    12.6,
+    15.0
+   ],
+   "cap": "חנות רשמית, 95.8% חיובי"
+  }
+ ],
+ "keyword": "חצב",
+ "cta_dur": 6.7,
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-word-hatzav.mp3"
+}

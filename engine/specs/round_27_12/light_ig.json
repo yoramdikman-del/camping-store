@@ -1,0 +1,70 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "src": "/home/claude/nb/light/src.mp4",
+ "workdir": "/home/claude/nb/light/w_ig",
+ "out": "/home/claude/nb/light-ig.mp4",
+ "music_style": "electro",
+ "music_prog": "Dm-Bb-C-Am",
+ "music_bpm": 126,
+ "music_transpose": -2,
+ "music_seed": 161,
+ "segments": [
+  {
+   "t": [
+    0,
+    2.6
+   ],
+   "hook": [
+    "רוצים לראות את הדרך",
+    "ולהיות נעימים לאחרים?"
+   ],
+   "hook_size": 88,
+   "voice": "/home/claude/voice-studio/audio/reel-bike-cutoff-01.mp3"
+  },
+  {
+   "t": [
+    2.6,
+    4.9
+   ],
+   "hook": [
+    "רוצים לראות את הדרך",
+    "ולהיות נעימים לאחרים?"
+   ],
+   "hook_size": 88,
+   "hook_hold": true
+  },
+  {
+   "t": [
+    4.9,
+    8.9
+   ],
+   "cap": "האור נחתך בקו ישר למעלה",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-cutoff-02.mp3"
+  },
+  {
+   "t": [
+    8.9,
+    10.9
+   ],
+   "cap": "מאיר את הכביש, לא את העיניים",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-cutoff-03.mp3"
+  },
+  {
+   "t": [
+    10.9,
+    13.3
+   ],
+   "cap": "יותר מ-1,000 נמכרו, 97.1% חיובי"
+  }
+ ],
+ "keyword": "זמיר",
+ "cta_dur": 6.7,
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-word-zamir.mp3"
+}

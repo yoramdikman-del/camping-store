@@ -1,0 +1,71 @@
+{
+ "kit_dir": "/home/claude/brand/bike",
+ "layout": "square",
+ "vh": 1080,
+ "sq_y": 440,
+ "hook_y": 185,
+ "cap_gap": 50,
+ "follow_dur": 4.3,
+ "follow_voice": "/home/claude/voice-studio/audio/reel-camp-flextail-follow.mp3",
+ "src": "/home/claude/nb/neck/src.mp4",
+ "workdir": "/home/claude/nb/neck/w_tt",
+ "out": "/home/claude/nb/neck-tt.mp4",
+ "music_style": "electro",
+ "music_prog": "Am-Dm-E-Am",
+ "music_bpm": 120,
+ "music_transpose": 1,
+ "music_seed": 148,
+ "segments": [
+  {
+   "t": [
+    0,
+    3.0
+   ],
+   "hook": [
+    "איזה כיף לצאת לרכיבה",
+    "כשחם ונעים בפנים!"
+   ],
+   "hook_size": 84,
+   "voice": "/home/claude/voice-studio/audio/reel-bike-facecover-01.mp3"
+  },
+  {
+   "t": [
+    3.0,
+    5.8
+   ],
+   "hook": [
+    "איזה כיף לצאת לרכיבה",
+    "כשחם ונעים בפנים!"
+   ],
+   "hook_size": 84,
+   "hook_hold": true
+  },
+  {
+   "t": [
+    5.8,
+    10.5
+   ],
+   "cap": "לפנים ולצוואר, מתחת לקסדה",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-facecover-02.mp3"
+  },
+  {
+   "t": [
+    10.5,
+    12.5
+   ],
+   "cap": "פליז נעים, שעוזר לעצור רוח",
+   "voice": "/home/claude/voice-studio/audio/reel-bike-facecover-03.mp3"
+  },
+  {
+   "t": [
+    12.5,
+    14.9
+   ],
+   "cap": "יותר מ-10,000 נמכרו, 96.6% חיובי"
+  }
+ ],
+ "cta_mode": "site",
+ "site": "myripo.com/bike-store",
+ "cta_dur": 4.2,
+ "cta_voice": "/home/claude/voice-studio/audio/reel-bike-site.mp3"
+}
