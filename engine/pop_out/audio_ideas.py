@@ -1,11 +1,13 @@
 import json,re,sys,subprocess,zlib,wave,numpy as np
 src=open('/home/claude/yoramdikman-del/camping-store/engine/build_video_reel.py').read().split('\n')
-ITEM=sys.argv[1]; J=json.load(open(ITEM+'_ev.json')); MUS=J['mus']; WD=__import__('tempfile').mkdtemp(); total=J['TOT']; spec=dict(out='idea-'+ITEM,music_style=MUS[0],music_prog=MUS[1],music_bpm=MUS[2])
+ITEM=sys.argv[1]; J=json.load(open(ITEM+'_ev.json')); MUS=J['mus']; WD=__import__('tempfile').mkdtemp(); LP=J.get('loop'); total=J['TOT']*(3 if LP else 1); spec=dict(out='idea-'+ITEM,music_style=MUS[0],music_prog=MUS[1],music_bpm=MUS[2])
 i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music.wav' in l and 'wave.open' in l)
 exec('\n'.join(src[i0:i1+1]))
 def pcm(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-ac','2','-ar','44100','-f','f32le','-']),np.float32).reshape(-1,2).astype(float)
 def rms(x): y=np.abs(x).max(1); y=x[y>.02]; return np.sqrt((y**2).mean())
-N=int(total*sr); m=pcm(WD+'/music.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(J['mv']/rms(m)); g=np.ones(N); vs=[]
+m=pcm(WD+'/music.wav')
+if LP: total=J['TOT']; m=m[int(total*sr):]
+N=int(total*sr); m=m[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(J['mv']/rms(m)); g=np.ones(N); vs=[]
 A='/home/claude/voice-studio/audio/'
 for f_,t in J['V']:
     v=pcm(A+f_+'.mp3'); v*=.16/rms(v); s=int(t*sr); v=v[:N-s]; g[s:s+len(v)]=.35; vs.append((s,v))
@@ -36,5 +38,5 @@ for t in J.get('tick',[]): click(t,.10,1700)
 for t in J.get('boom',[]): boom(t,.55)
 for t in J.get('whoosh',[]): whoosh(t,.45,.25)
 for s,v in vs: mix[s:s+len(v)]+=v
-mix=np.tanh(mix*1.15)*.86; k=int(.4*sr); mix[-k:]*=np.linspace(1,0,k)[:,None]
+mix=np.tanh(mix*1.15)*.86; k=int(.4*sr); mix[-k:]*=1 if LP else np.linspace(1,0,k)[:,None]
 with wave.open(ITEM+'_mix.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix*32767).astype('<i2').tobytes())
