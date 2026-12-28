@@ -2,11 +2,11 @@ import json,re,sys,subprocess,zlib,wave,numpy as np
 src=open('/home/claude/yoramdikman-del/camping-store/engine/build_video_reel.py').read().split('\n')
 import os; ITEM=sys.argv[1]; OUT=ITEM+('_tt' if os.environ.get('SITE') else ''); NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie','kbag','lens','rem','mic','clip') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; J=json.load(open(OUT+'.json')); MUS=dict(bell=('bounce','C-G-Am-F',118),light=('electro','Dm-Bb-C-Am',122),sensor=('drive','Am-F-C-G',126),strap=('chill','F-G-Em-Am',100),rat=('electro','Em-C-G-D',128),pump=('drive','Em-C-G-D',118),cage=('bounce','Am-F-C-G',122),saddle=('chill','C-G-Am-F',104),grip=('pluck','F-G-Em-Am',114),mag=('electro','F-G-Em-Am',120),vestc=('drive','Dm-Bb-C-Am',106),bag=('chill','Am-F-C-G',108),mtool=('bounce','Em-C-G-D',124),selfie=('pluck','C-G-Am-F',116),kbag=('bounce','Am-F-C-G',112),lens=('electro','C-G-Am-F',118),rem=('chill','Em-C-G-D',110),mic=('drive','F-G-Em-Am',120),clip=('pluck','Am-Dm-E-Am',116),vest=('pluck','Dm-Bb-C-Am',108))[ITEM]
 WD='.'; total=J['TOT']; spec=dict(out='pop-'+ITEM,music_style=MUS[0],music_prog=MUS[1],music_bpm=MUS[2])
-i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music.wav' in l and 'wave.open' in l)
+i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music_'+str(__import__('os').getpid())+'.wav' in l and 'wave.open' in l)
 exec('\n'.join(src[i0:i1+1]))
 def pcm(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',p,'-ac','2','-ar','44100','-f','f32le','-']),np.float32).reshape(-1,2).astype(float)
 def rms(x): y=np.abs(x).max(1); y=x[y>.02]; return np.sqrt((y**2).mean())
-N=int(total*sr); m=pcm('music.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(.13/rms(m)); g=np.ones(N); vs=[]
+N=int(total*sr); m=pcm('music_'+str(__import__('os').getpid())+'.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(.13/rms(m)); g=np.ones(N); vs=[]
 A='/home/claude/voice-studio/audio/'
 S=J['S']; FX=J['FX']
 for f_,t in ((NP+ITEM+'-1',S[0]),(NP+ITEM+'-2',S[1]),(J['w'],S[2]),('reel-bike-hot-follow',S[3])):
