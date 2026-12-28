@@ -16,10 +16,13 @@ CFG=dict(
  saddle=dict(d='saddle',b=BK,t1=['שעה על האוכף.','איך מרגיש?'],t2=['חריץ באמצע','פחות לחץ'],w='זברה',wf='zebra',lab=[('חריץ מרכזי',780,1540),('אף קצר',300,1540)]),
  grip=dict(d='grip',b=PH,t1=['רוצים גם להיות','בתמונה?'],t2=['קליק אחד','וזו חצובה'],w='קרנף',wf='karnaf',lab=[('51 גרם',800,1540),('עד 1.5 ק״ג',300,1540)]),
  mag=dict(d='mag',b=PH,t1=['שימו לב','לטלפון'],t2=['נצמד, מסתובב','ומתקפל'],w='ביבר',wf='biver',lab=[('נצמד במגנט',540,1540),('מסתובב 360°',540,1540),('הטלפון והמצלמה לא כלולים',540,1540)]),
+ bag=dict(d='bag',b=BK,t1=['הכול על הגב?','יש מקום טוב יותר'],t2=['הכול','בהישג יד'],w='אננס',wf='ananas',lab=[('התכולה לא כלולה',540,1540),('פסים מחזירי אור',540,1540)]),
+ mtool=dict(d='bk',b=BK,t1=['בורג השתחרר?','לא חוזרים ברגל'],t2=['16 ב-1','בכיס אחד'],w='ינשוף',wf='yanshuf',lab=[('',0,0)]),
+ selfie=dict(d='selfie',b=PH,t1=['מי תמיד מצלם','ולא בתמונה?'],t2=['נוגעים ברצפה','והוא נפתח'],w='',wf='',url='myripo.com/photo-store',lab=[('עד 180 ס״מ',540,1640),('שלט אלחוטי',540,1640)]),
  vestc=dict(d='vestc',b=dict(acc=(255,140,50),ink=(12,38,30),bg=(50,80,55)),t1=['לילה קר','בשטח?'],t2=['5 משטחי חימום','לחיצה אחת'],w='תמר',wf='tamar',lab=[('3 עוצמות חום',790,1560),('סוללה ניידת USB',330,1560)]),
  vest=dict(d='vest',b=BK,t1=['קר בחוץ?','חמים בפנים'],t2=['5 משטחי חימום','3 עוצמות חום'],w='ערמון',wf='armon',lab=[('לחיצה אחת',790,1560),('סוללה ניידת USB',330,1560)]))
 c=CFG[ITEM]; ACC,INK=c['b']['acc'],c['b']['ink']; D=c['d']
-NP='reel-photo-hot-' if ITEM in('strap','grip','mag') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; WF='reel-bike-hot-word-'+c['wf'] if c['w'] else 'reel-bike-hot-site'
+NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; WF='reel-bike-hot-word-'+c['wf'] if c['w'] else 'reel-bike-hot-site'
 v1,v2,v3,v4=dur(NP+f'{ITEM}-1'),dur(NP+f'{ITEM}-2'),dur(WF),dur('reel-bike-hot-follow')
 S1=.1; S2=max(4.2,S1+v1+.2); S3=S2+v2+.35; S4=S3+v3+.12; TOT=S4+v4+.1; TP,TB,TR,TE=1.12,S3-.75,S3-.05,S4-.05
 if MD=='times': print(json.dumps(dict(S=[S1,S2,S3,S4],TOT=TOT,w=WF,TB=TB,TE=TE))); sys.exit()
@@ -32,7 +35,7 @@ def pill(t,size=56):
 def ctacard():
     im=Image.new('RGBA',(1000,620),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,50,960,540],60,fill=(0,0,0,190)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20))); d=ImageDraw.Draw(im); d.rounded_rectangle([40,30,960,520],60,fill=INK,outline=ACC,width=8); d.polygon([(700,515),(790,515),(790,600)],fill=ACC)
     T=lambda y,t,f,co: d.text((500,y),t,font=f,fill=co,anchor='mm',direction='rtl',language='he')
-    if not c['w']: T(130,'רוצים אחד כזה?',head(76),wh); d.rounded_rectangle([90,205,910,335],44,fill=ACC); d.text((500,270),'myripo.com/bike-store',font=head(64),fill=INK,anchor='mm'); T(425,'הכתובת מחכה לכם כאן',head(56),wh); return pil(im)
+    if not c['w']: T(130,'רוצים אחד כזה?',head(76),wh); d.rounded_rectangle([90,205,910,335],44,fill=ACC); d.text((500,270),c.get('url','myripo.com/bike-store'),font=head(56 if 'url' in c else 64),fill=INK,anchor='mm'); T(425,'הכתובת מחכה לכם כאן',head(56),wh); return pil(im)
     T(120,'רוצים את הקישור? כתבו בתגובה',head(54),wh); d.rounded_rectangle([190,190,810,370],44,fill=ACC); T(280,c['w'],head(130),INK); T(445,'ונשלח לכם בהודעה פרטית',head(54),wh); return pil(im)
 CTA=ctacard(); LAB=[pill(x[0]) for x in c['lab']]
 fz=lambda a: head(min(116,int(116*11/max(8,len(a)))) if len(a)>11 else 116)
@@ -48,7 +51,7 @@ def tilt(img,pg,k,t,dim):
 def pop(img,l,t,a,b,x,y,s=1):
     if a<t<b+.15: over(img,l,pose(l,x,y,s*mixf(.5,1,back(seg(t,a,a+.35)))),seg(t,a,a+.12)*(1-seg(t,b,b+.15)))
 def labels(img,t,first=.7):
-    n=len(LAB); st=(TB-S2-first-.5)/n; LT=dict(rat=[.35,1.25,2.45],mag=[.35,1.65,3.2]).get(ITEM)
+    n=len(LAB); st=(TB-S2-first-.5)/n; LT=dict(rat=[.35,1.25,2.45],mag=[.35,1.65,3.2],bag=[.35,2.95],selfie=[1.6,3.25],mtool=[99]).get(ITEM)
     if LT:
         for i,(l,(tx,x,y)) in enumerate(zip(LAB,c['lab'])): pop(img,l,t,S2+LT[i],S2+LT[i+1]-.12 if i<n-1 else TB-.1,x,y)
         return
@@ -217,14 +220,62 @@ if ITEM=='mag':
             over(img,shadow,pose(shadow,540,1480,1.1),.8); a=360*eio(seg(t,P1,P1+1.5)); over(img,MP,pose(MP,540,970+10*math.sin(t*2),.80*(1-.18*math.sin(math.pi*seg(t,P1,P1+1.5))),a+3*math.sin(t*1.3)))
         else: e=back(cl((t-P2)/.35)); over(img,shadow,pose(shadow,540,1280,1),.8); flt(img,FO,t,540,980,.92*mixf(1.35,1,e)); snap(img,t,P2)
     FXD=dict(tick=[x for x,_ in CT],click=[HOP+.05,P2])
-main_=M_; SS=dict(bell=.62,light=.56,sensor=.5,strap=.8,vest=.64,vestc=.64,rat=.72,pump=.6,cage=.7,saddle=.6,grip=.58,mag=.8)[ITEM]
+
+if ITEM=='bag':
+    q=985/800; M_=prep('b2/bagmain.png',1.6); C0=(47.5+400*q,479+400*q,q/1.6); OP=prep('b2/bagopen.png',1.6); a_=cv2.imread('b2/bagraw.png',-1); a_[...,3]=np.where(a_[...,3]>128,a_[...,3],0); cv2.imwrite('b2/bagr2.png',a_); BR=prep('b2/bagr2.png',1.6)
+    g_=a_[...,:3].astype(np.float32); v_=g_.min(2)*cv2.erode((a_[...,3]>200).astype('u1'),np.ones((17,17))); v_[372:422,196:450]=0; v_[:,606:]=0; v_[190:560,560:]=np.where(np.arange(240)[None]>110,0,v_[190:560,560:]); rf=cv2.resize(np.clip((v_-105)/60,0,1),None,fx=1.6,fy=1.6); RF=np.dstack([rf*235,rf*250,rf*255,rf*255]).astype(np.float32); hb=cv2.GaussianBlur(rf,(0,0),9); HB=np.dstack([hb*200,hb*225,hb*230,hb*0]).astype(np.float32); IN_=2.6; NT=S2+2.75
+    yy4=np.mgrid[0:H,0:W][1].astype(np.float32)
+    def addl(img,l,M,k): w=cv2.warpPerspective(l,M,(W,H)); img+=w[...,:3]*k
+    def fx(img,t):
+        if t<NT-.25:
+            e=back(cl((t-IN_)/.35)); over(img,shadow,pose(shadow,540,1400,1.3),.8)
+            if t<IN_: flt(img,M_,t,540,1010+(8*math.sin(t*70) if t>IN_-.25 else 0),.74)
+            else: flt(img,OP,t,540,960,.74*mixf(.75,1,e))
+            snap(img,t,IN_)
+        else:
+            n=eio(cl((t-NT+.25)/.5)); img*=mixf(1,.13,n); M=pose(BR,555,960+10*math.sin(t*2),.80,-4+3*math.sin(t*1.3),12*math.sin(t*1.1)); d=BR.copy(); d[...,:3]*=mixf(1,.20,n); over(img,d,M)
+            x=mixf(-500,1600,((t-NT)*.62)%1); L=np.exp(-((yy4-x)/250)**2)[...,None]; w=cv2.warpPerspective(RF,M,(W,H))[...,:3]; h=cv2.warpPerspective(HB,M,(W,H))[...,:3]; img+=(w*1.0+h*1.1)*(L*1.0+.22)*n; img+=L*np.array([26,30,30],np.float32)*n
+    FXD=dict(click=[IN_],warm=[NT-.2])
+if ITEM=='mtool':
+    q=.985/.8; t1=cv2.imread('bk/t1.png',-1); t1[:120,:240,3]=0; t1[...,3]=np.clip(t1[...,3].astype(np.float32)*1.9-25,0,255); cv2.imwrite('b2/t1.png',t1); M_=prep('b2/t1.png',1.6); T5=prep('bk/t5.png',1.6); T4=prep('bk/t4.png',1.6); C0=(47.5+400*q,479+430*q,q/1.6); PT=[(697,235),(150,225),(440,225)]; LB=[('6 מפתחות אלן',800,1430,S2+.4),('2 מברגים',250,1430,S2+1.25),('3 ראשי בוקס',540,640,S2+2.0)]; PL=[pill(x[0],56) for x in LB]
+    def fx(img,t):
+        over(img,shadow,pose(shadow,540,1330,1.1),.85)
+        if t<S2: x=eo(seg(t,1.62,2.5)); u=t-1.62; over(img,T5,pose(T5,540,1000+14*math.sin(u*2.4),mixf(1.35,.84,x),(1-x)*-200+4*math.sin(u*1.6)*x,16*math.sin(u*1.5)*x,8*math.sin(u*1.2)*x))
+        else:
+            u=t-S2; M=pose(T4,540,1030+10*math.sin(u*2.2),mixf(.45,.83,back(cl(u/.35))),2.5*math.sin(u*1.4),7*math.sin(u*1.5)); over(img,T4,M)
+            for (tx,lx,ly,t0),pl,pt in zip(LB,PL,PT):
+                a=seg(t,t0,t0+.15)
+                if a>0: k=cv2.perspectiveTransform(np.float32([[[pt[0]*1.6,pt[1]*1.6]]]),M)[0,0]; e=eo(seg(t,t0,t0+.3)); o=img.copy(); p0=(int(k[0]),int(k[1])); cv2.line(o,p0,(int(mixf(k[0],lx,e)),int(mixf(k[1],ly,e))),ACC[::-1],7,cv2.LINE_AA); cv2.circle(o,p0,15,ACC[::-1],-1,cv2.LINE_AA); img[:]=img*(1-a)+o*a; over(img,pl,pose(pl,lx,ly,mixf(.4,1,back(seg(t,t0+.1,t0+.42)))),a)
+    FXD=dict(tick=[x[3] for x in LB],click=[S2])
+if ITEM=='selfie':
+    q=960/800; TR_=prep('b2/tripod.png',1); M_=TR_; C0=(60+236*q,479+371.5*q,.392); FD=prep('b2/stickf.png',1.5); RM=prep('b2/remote.png',2.4); FO_=2.35; TA=S2+.62; CK=S2+3.75
+    LEG=TR_.copy(); LEG[:1130]=0
+    def fx(img,t):
+        if t<FO_: over(img,shadow,pose(shadow,540,1560,1.1),.7); flt(img,TR_,t,560,1010,.70,12,1.5)
+        elif t<TA:
+            dy=mixf(0,1,seg(t,S2+.25,TA)**2) if t>S2+.25 else 0; e=back(cl((t-FO_)/.3)); u=1-dy; over(img,shadow,pose(shadow,540,1530,.6),.7); over(img,FD,pose(FD,540,980+10*math.sin(t*2)*u+dy*255-60*math.sin(math.pi*seg(t,S2,S2+.3)),.66*mixf(.7,1,e),6*math.sin(t*1.8)*u,25*math.sin(t*1.5)*u))
+        else:
+            u=t-TA; g=eo(cl(u/.55)); e=back(cl(u/.3)); H0=1500; b=1560
+            for j in range(2):
+                p=(u-j*.12)/.6
+                if 0<p<1: o=img.copy(); cv2.ellipse(o,(540,1530),(int(120+460*eo(p)),int(26+90*eo(p))),0,0,360,ACC[::-1],int(14*(1-p))+2,cv2.LINE_AA); img[:]=img*p+o*(1-p)
+            s=.70; M=np.float32([[s*mixf(.35,1,e),0,560-(TR_.shape[1]/2)*s*mixf(.35,1,e)],[0,s*mixf(.42,1,g),b-1490*s*mixf(.42,1,g)],[0,0,1]]); over(img,shadow,pose(shadow,540,1560,1.1),.7); over(img,TR_,M)
+            r=cl((t-CK+1.0)/.35)
+            if r>0: pr=max(0,1-abs(t-CK)/.12); over(img,RM,pose(RM,mixf(1250,840,back(r)),1130+8*math.sin(t*2.3),.62*(1-.12*pr),4*math.sin(t*2)));
+            if CK-.25<t<CK+.15:
+                for j in range(3): p=((t-CK+.25)*2.4-j*.25); (cv2.circle(img,(790,1080),int(30+190*p),ACC[::-1],6,cv2.LINE_AA) if 0<p<1 else None)
+            f=math.exp(-max(0,t-CK)*5)*(t>=CK)
+            if f>.02: img+=(255-img)*.85*f
+        snap(img,t,FO_); snap(img,t,TA)
+    FXD=dict(click=[FO_],shut=[CK],thud=[TA])
+main_=M_; SS=dict(bell=.62,light=.56,sensor=.5,strap=.8,vest=.64,vestc=.64,rat=.72,pump=.6,cage=.7,saddle=.6,grip=.58,mag=.8,bag=.74,mtool=.9,selfie=.7)[ITEM]
 def scene(t):
     if t>=TE:
         u=t-TE; img=blurp.copy(); q=700/max(M_.shape[:2]); over(img,M_,pose(M_,540,560+14*math.sin(u*2.2),q*mixf(.5,1,back(cl(u/.45))),-3+3*math.sin(u*1.5),12*math.sin(u*1.7)),cl(u/.2)); over(img,T3,pose(T3,540,1240,mixf(.7,1,back(cl((u-.15)/.4)))),cl((u-.15)/.2)); return img
     k=K(t); pg=page(t); dk=k if ITEM=='light' else 0
     if k<.001: img=pg.copy()
     else:
-        img=BG.copy(); tilt(img,pg,k,t,mixf(1,.16 if ITEM=='cage' and t>S2-.1 and t<TB else .42,k))
+        img=BG.copy(); tilt(img,pg,k,t,mixf(1,.16 if ITEM in('cage','selfie') and t>(S2-.1 if ITEM=='cage' else 1.7) and t<TB else .42,k))
         if ITEM=='light': fx.raw=img*(1/.42 if k>.99 else 1/mixf(1,.42,k)); img=img*mixf(1,.22,dk)
     ring(img,540,1000,seg(t,.86,1.3))
     if TP<=t<TR:
