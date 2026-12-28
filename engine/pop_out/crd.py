@@ -27,7 +27,9 @@ def at(f):
     i=int(f); u=f-i
     if u<.02: return fr(i)
     a,b=flow(i); p=cv2.remap(fr(i),XX-u*a[...,0],YY-u*a[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); q=cv2.remap(fr(i+1),XX-(1-u)*b[...,0],YY-(1-u)*b[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); return cv2.addWeighted(p,1-u,q,u,0)
-V=['reel-photo-hot-reader-%d'%k for k in range(1,6)]+['reel-bike-hot-follow']; D=[dur(v) for v in V]
+V=['reel-photo-hot-reader-%d'%k for k in range(1,6)]+['reel-bike-hot-follow']
+if SITE: V[4]='reel-bike-hot-site'
+O='crd_tt' if SITE else 'crd'; D=[dur(v) for v in V]
 T=[.05]; 
 for k,g in enumerate((-.25,-.05,.0,.05,.12)): T.append(T[-1]+D[k]+g)
 TOT=T[5]+D[5]+.45
@@ -37,7 +39,7 @@ gy=np.linspace(0,1,H,dtype=np.float32)[:,None]; GR=(1-.80*np.clip((gy-.58)/.30,0
 def cap(a,b=None,s=92): return lines([(a,head(s),wh)]+([(b,head(s),AM)] if b else []),gap=int(s*1.16),h=460)
 TX=[(0.1,1.92,cap('מהמצלמה למחשב,')),(1.98,4.05,cap('ומשם בוואטסאפ','לעצמכם?')),(4.2,T[1]-.05,cap('יש דרך','קצרה יותר',118)),(T[1]+.1,T[1]+2.3,cap('מכניסים','את כרטיס המצלמה')),(T[1]+2.4,T[2]-.05,cap('מחברים','ישר לטלפון')),(T[2]+.05,T[2]+1.95,cap('התמונות עוברות','בקובץ המקורי')),(T[2]+2.02,T[3]-.05,cap('בלי מחשב','באמצע')),(T[3]+.1,T[3]+2.5,cap('כ-2,000','כבר נמכרו',110)),(T[3]+2.6,T[4]-.05,cap('98.9%','דירוג חיובי',110))]
 USB=label('חיבור USB-C',body(44),wh,(0,0,0,150),30,14); AI=label('קריינות: קול AI',body(28),(225,230,235),(0,0,0,110),20,8)
-C1=cap('רוצים את הקישור?',None,84); C2=label('כתבו בתגובה',body(60),wh); C3=label('יגואר',head(150),INK,AM+(255,),70,20); E1=lines([('אהבתם?',head(108),wh),('תעקבו אחרינו',head(88),AM),('לעוד תוכן מעניין',head(88),AM)],h=460,gap=118); U1=label('הכתובת להקלדה',body(60),wh); U2=label('myripo.com/photo-store',body(66),INK,AM+(255,),44,22)
+C1=cap('רוצים אחד כזה?' if SITE else 'רוצים את הקישור?',None,84); C2=label('כתבו בתגובה',body(60),wh); C3=label('יגואר',head(150),INK,AM+(255,),70,20); E1=lines([('אהבתם?',head(108),wh),('תעקבו אחרינו',head(88),AM),('לעוד תוכן מעניין',head(88),AM)],h=460,gap=118); U1=label('הכתובת להקלדה',body(60),wh); U2=label('myripo.com/photo-store',body(66),INK,AM+(255,),44,22)
 def sharp(a): b=cv2.GaussianBlur(a,(0,0),2.4); return cv2.addWeighted(a,1.55,b,-.55,0)
 def scene(t):
     k=max(i for i,s in enumerate(S) if s[0]<=t+1e-6); s=S[k]; te=S[k+1][0] if k+1<len(S) else TOT; u=(t-s[0])/(te-s[0]); f=mixf(s[1],s[2],min(u,1)); src=at(f); punch=.05*math.exp(-(t-s[0])*9)
@@ -56,11 +58,11 @@ def scene(t):
         else: put(img,C2,540,1430,1,q*eo(seg(t,T[4]+1.2,T[4]+1.5))); put(img,C3,540,1580,max(.01,back(seg(t,T[4]+2.0,T[4]+2.3))*(1+.02*math.sin(t*7))),q)
     if t>=T[5]: put(img,E1,540,1560,max(.01,back(seg(t,T[5],T[5]+.3))))
     put(img,AI,170,1870); return img
-json.dump(dict(V=[(v,t) for v,t in zip(V,T)],TOT=TOT,pop=[T[4]+2.05],tick=[T[1]+1.9],boom=[4.18,T[3]],whoosh=[3.95,T[4]-.15],mus=('electro','Em-C-G-D',104),mv=.115),open('crd_ev.json','w')); print([round(x,2) for x in T],round(TOT,2))
+json.dump(dict(V=[(v,t) for v,t in zip(V,T)],TOT=TOT,pop=[T[4]+2.05],tick=[T[1]+1.9],boom=[4.18,T[3]],whoosh=[3.95,T[4]-.15],mus=('electro','Em-C-G-D',104),mv=.115),open(O+'_ev.json','w')); print([round(x,2) for x in T],round(TOT,2))
 frame=lambda n: np.clip(scene(n/FPS),0,255).astype(np.uint8)
 if MD=='test':
-    ts=[float(x) for x in sys.argv[2].split(',')]; fs=[cv2.resize(frame(int(x*30)),(360,640),interpolation=cv2.INTER_AREA) for x in ts]; k=6; fs+=[np.zeros_like(fs[0])]*(-len(fs)%k); cv2.imwrite('sh_crd.jpg',np.vstack([np.hstack(fs[i:i+k]) for i in range(0,len(fs),k)]))
+    ts=[float(x) for x in sys.argv[2].split(',')]; fs=[cv2.resize(frame(int(x*30)),(360,640),interpolation=cv2.INTER_AREA) for x in ts]; k=6; fs+=[np.zeros_like(fs[0])]*(-len(fs)%k); cv2.imwrite('sh_'+O+'.jpg',np.vstack([np.hstack(fs[i:i+k]) for i in range(0,len(fs),k)]))
 else:
-    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p crd_v.mp4',shell=True,stdin=subprocess.PIPE)
+    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p '+O+'_v.mp4',shell=True,stdin=subprocess.PIPE)
     for n in range(int(TOT*FPS)): p.stdin.write(frame(n).tobytes())
     p.stdin.close(); p.wait()
