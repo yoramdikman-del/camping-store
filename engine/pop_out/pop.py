@@ -7,12 +7,13 @@ dur=lambda f: float(subprocess.check_output(['ffprobe','-v','error','-show_entri
 BK=dict(acc=(200,230,60),ink=(18,22,26),bg=(74,84,48)); PH=dict(acc=(251,186,38),ink=(20,28,50),bg=(110,95,70))
 CFG=dict(
  sensor=dict(d='sensor',b=BK,t1=['באיזה קצב','אתם רוכבים?'],t2=['חיישן קטן','אלחוטי'],w='אבטיח',wf='avatiach',lab=[('קדנס או מהירות',760,1500),('Bluetooth ו-ANT+',330,1500),('מחשב הדרך לא כלול',540,1660)]),
- bell=dict(d='bell',b=BK,t1=['שישמעו אתכם','בשביל'],t2=['רק 24 גרם','על הכידון'],w='קינמון',wf='kinamon',lab=[('צליל חד',790,1500),('צמוד לכידון',310,1500),('אלומיניום ופלדה',540,1660)]),
- light=dict(d='light',b=BK,t1=['ממשיכים לרכוב','גם כשמחשיך'],t2=['400 לומן','על הדרך'],w='מגדלור',wf='migdalor',lab=[('נטען ב-Type-C',760,1500),('עמיד במים IPX6',300,1500),('3 עוצמות והבהוב',540,1660)]),
- strap=dict(d='strap',b=PH,t1=['המצלמה ביד','קלה ומוכנה'],t2=['משתחררת','בשנייה'],w='חרגול',wf='hargol',lab=[('מיקרופייבר רך',770,1500),('שחרור מהיר',310,1500)]),
+ bell=dict(d='bell',b=BK,t1=['תקשיבו','לזה!'],t2=['רק 24 גרם','על הכידון'],w='קינמון',wf='kinamon',lab=[('צליל חד',790,1500),('צמוד לכידון',310,1500),('אלומיניום ופלדה',540,1660)]),
+ light=dict(d='light',b=BK,t1=['מחשיך מוקדם?','הנה הפתרון'],t2=['400 לומן','על הדרך'],w='מגדלור',wf='migdalor',lab=[('נטען ב-Type-C',760,1500),('עמיד במים IPX6',300,1500),('3 עוצמות והבהוב',540,1660)]),
+ strap=dict(d='strap',b=PH,t1=['חסרה לכם','יד פנויה?'],t2=['משתחררת','בשנייה'],w='חרגול',wf='hargol',lab=[('מיקרופייבר רך',770,1500),('שחרור מהיר',310,1500)]),
  vest=dict(d='vest',b=BK,t1=['קר בחוץ?','חמים בפנים'],t2=['5 משטחי חימום','3 עוצמות חום'],w='ערמון',wf='armon',lab=[('לחיצה אחת',790,1560),('סוללה ניידת USB',330,1560)]))
 c=CFG[ITEM]; ACC,INK=c['b']['acc'],c['b']['ink']; D=c['d']
-v1,v2,v3,v4=dur(f'pop-{ITEM}-1'),dur(f'pop-{ITEM}-2'),dur(f'pop-word-{c["wf"]}'),dur('reel-camp-flextail-follow')
+NP='reel-photo-hot-' if ITEM=='strap' else 'reel-bike-hot-'
+v1,v2,v3,v4=dur(NP+f'{ITEM}-1'),dur(NP+f'{ITEM}-2'),dur(f'reel-bike-hot-word-{c["wf"]}'),dur('reel-bike-hot-follow')
 S1=.1; S2=max(4.2,S1+v1+.2); S3=S2+v2+.35; S4=S3+v3+.12; TOT=S4+v4+.1; TP,TB,TR,TE=1.12,S3-.75,S3-.05,S4-.05
 if MD=='times': print(json.dumps(dict(S=[S1,S2,S3,S4],TOT=TOT,w=c['wf'],TB=TB,TE=TE))); sys.exit()
 sc=[cv2.imread(f'{D}/sc/{k:02d}.png') for k in range(25)]; full=sc[24]; empty=cv2.imread(f'{D}/sc/empty.png')
@@ -52,7 +53,7 @@ def leap(img,l,C0,t,s1,cy=960,sg=1):   # יציאה מהכרטיס וחזרה א
     over(img,shadow,pose(shadow,540,1450,1),.85*z); over(img,l,pose(l,mixf(C0[0],540,z),mixf(C0[1],cy,z)-110*math.sin(math.pi*z),mixf(C0[2],s1*(1+.25*math.sin(z*math.pi)),z),-12*z*sg*math.sin(z*3),22*math.sin(z*math.pi),0)); return True
 kq=985/800
 if ITEM=='bell':
-    M_=prep('b1/bell.png'); C0=(47.5+(20+380)*kq,479+(110+325)*kq,kq/2); DG=[1.95,2.75,3.55]+[S2+.15,S2+1.6]
+    M_=prep('b1/bell.png'); C0=(47.5+(20+380)*kq,479+(110+325)*kq,kq/2); DG=[2.55,3.4]+[S2+3.0]
     def fx(img,t):
         i=[x for x in DG if x<=t<x+.9]
         for x in i:
