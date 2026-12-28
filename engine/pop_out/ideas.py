@@ -64,33 +64,53 @@ if MODE=='chat':
         return img
     EV=dict(V=V,TOT=TOT,pop=T,boom=[T[7]],whoosh=[END-.1],mus=('bounce','C-G-Am-F',104),mv=.07)
 else:
-    v1,v2=dur('reel-bike-hot-pause-1'),dur('reel-bike-hot-pause-2'); G0=v1+.25; G1=G0+7.2; TOT=G1+max(3.4,v2+.6)
-    C=[('המוסכניק','של הקבוצה','bk/t5.png'),('זה שמנפח','לכולם','b2/pumpv.png'),('זה ששומעים','מרחוק','b1/bell.png'),('זה שיוצא','רק בלילה','b1/light.png'),('היחיד','שלא קופא','b1/vest2.png'),('זה עם','החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('הכי מעוצב','בקבוצה','b2/cagered.png'),('הצלם','הרשמי','b2/tripod.png'),('זה שבא','מוכן לכול','b2/ratclosed.png')]
-    def card(a,b,f):
-        im=Image.new('RGBA',(900,1090),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle([10,10,890,1080],70,fill=(246,247,242),outline=ACC,width=12); d.text((450,92),'אתם',font=head(64),fill=(110,118,112),anchor='mm',**RT); p=cut(f,600); 
-        if p.width>760: p=p.resize((760,int(p.height*760/p.width)))
-        paste(im,p,450,455); d.text((450,840),a,font=head(108),fill=INK,anchor='mm',**RT); d.text((450,968),b,font=head(108),fill=(214,84,20),anchor='mm',**RT); return pil(im)
-    CD=[card(*c) for c in C]; HK=lines([('איזה רוכב אתם',head(116),wh),('בקבוצה?',head(130),ACC)]); H2=lines([('עצרו את הסרטון!',head(104),ACC)],h=200); H3=lines([('מה יצא לכם?',head(120),wh),('שלחו לחבר',head(130),ACC)])
-    seq=[]; k=0; RN=np.random.default_rng(5)
-    while len(seq)<80: p=RN.permutation(10); seq+=list(p if not seq or p[0]!=seq[-1] else p[::-1])
-    ST=.1667
+    v1,v2=dur('reel-bike-hot-pause-3'),dur('reel-bike-hot-pause-4'); G0=v1+.3; G1=G0+7.5; TOT=G1+max(4.0,v2+.7)
+    C=[('המוסכניק','של הקבוצה','bk/t5.png'),('זה שמנפח','לכולם','b2/pump.png'),('זה ששומעים','מרחוק','b1/bell.png'),('זה שיוצא','רק בלילה','b1/light.png'),('היחיד','שלא קופא','b1/vest2.png'),('זה עם','החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('הכי מעוצב','בקבוצה','b2/cagered.png'),('הצלם','הרשמי','b2/tripod.png'),('זה שבא','מוכן לכול','b2/ratclosed.png'),('אגדת','השבילים','b2/ratopen.png')]
+    GOLD=10; ORG=(214,84,20)
+    def card(k,a,b):
+        g=k==GOLD; im=Image.new('RGBA',(960,1160),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,60,920,1130],70,fill=(0,0,0,170)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22))); d=ImageDraw.Draw(im); d.rounded_rectangle([40,40,920,1110],70,fill=(250,205,80) if g else (246,247,242),outline=(255,240,170) if g else ACC,width=14)
+        if g:
+            q=np.array(im); yy,xx=np.mgrid[0:1160,0:960]; b_=1+.16*np.sin((xx+yy)*.011)+.10*np.sin((xx-yy)*.02); m=(q[...,3]==255)&(q[...,2]<100); q[...,:3]=np.where(m[...,None],np.clip(q[...,:3]*b_[...,None],0,255),q[...,:3]).astype('u1'); im=Image.fromarray(q); d=ImageDraw.Draw(im)
+        d.text((480,775),'קלף הזהב' if g else 'אתם',font=head(58),fill=(120,70,0) if g else (110,118,112),anchor='mm',**RT)
+        d.text((480,862),a,font=head(112),fill=INK,anchor='mm',**RT); d.text((480,996),b,font=head(112),fill=(130,40,0) if g else ORG,anchor='mm',**RT); return pil(im)
+    def prod(f):
+        p=cut(f,860); 
+        if p.height>690: p=p.resize((int(p.width*690/p.height),690),Image.LANCZOS)
+        im=Image.new('RGBA',(p.width+80,p.height+90),(0,0,0,0)); z=Image.new('RGBA',im.size,(0,0,0,0)); z.paste((0,0,0,150),(46,62),p.split()[3]); im.alpha_composite(z.filter(ImageFilter.GaussianBlur(16))); im.alpha_composite(p,(40,30)); return pil(im)
+    CD=[card(k,*c[:2]) for k,c in enumerate(C)]; PR=[prod(c[2]) for c in C]; TL=[-5,4,-3,6,-6,3,5,-4,2,-2,0]
+    HK=lines([('איזה רוכב אתם',head(116),wh),('בקבוצה?',head(130),ACC)]); GG=(255,205,80); H2=lines([('עצרו את הסרטון!',head(104),wh),('תפסו את הזהב',head(92),GG)],h=330); H3=lines([('מה יצא לכם?',head(120),wh),('שלחו לחבר',head(130),GG)])
+    RN=np.random.default_rng(8); ST=.2; N_=int((G1-G0)/ST)+1; seq=[]
+    while len(seq)<N_:
+        p=list(RN.permutation(10)); 
+        if seq and p[0]==seq[-1]: p=p[::-1]
+        seq+=p
+    for g_ in(9,24): seq[g_]=GOLD
+    bk_=[CD[0]*np.array([.55,.55,.55,1],np.float32)]
+    def deck(img,i,x,y,s,rot,lift,yaw=0,a=1):
+        M=pose(CD[i],x,y,s,rot,yaw); over(img,CD[i],M,a); r=math.radians(rot); over(img,PR[i],pose(PR[i],x+(205+30*lift)*s*math.sin(r),y-(205+40*lift)*s*math.cos(r),s*(1.02+.12*lift),rot*.4+3*lift,yaw*.6),a)
     def scene(t):
         img=BG.copy()
+        for q,(rx,ry) in enumerate(((-9,34),(8,20))): 
+            if t<G1: over(img,bk_[0],pose(bk_[0],540,1130+ry,.86,rx))
         if t<G0:
-            over(img,HK,pose(HK,540,430,mixf(.7,1,back(cl(t/.35)))))
-            i=int(t/.9)%10; u=(t%.9)/.9; e=back(cl(u/.35)); over(img,CD[i],pose(CD[i],540,1130,.80*mixf(.92,1,e),0,mixf(-35,0,cl(u/.35))))
+            u=(t%1.05)/1.05; i=[0,4,5,6,2,3,7][int(t/1.05)%7]; e=back(cl(u/.35)); deck(img,i,540+(1-eo(cl(u/.3)))*700,1130,.86,TL[i],.5*math.sin(math.pi*min(1,u*1.4)),mixf(-40,0,cl(u/.35)))
+            over(img,HK,pose(HK,540,400,mixf(.7,1,back(cl(t/.35)))),1-seg(t,v1*.42,v1*.42+.15))
+            if t>v1*.42: over(img,H2,pose(H2,540,400,back(cl((t-v1*.42)/.35))),cl((t-v1*.42)/.12))
         elif t<G1:
-            n=int((t-G0)/ST); over(img,CD[seq[n]],pose(CD[seq[n]],540,1130,.92)); s=1+.03*math.sin(t*9); over(img,H2,pose(H2,540,380,s))
+            n=int((t-G0)/ST); u=((t-G0)%ST)/ST; i=seq[n]; deck(img,i,540,1130,.86,TL[i],.35+.25*u); over(img,H2,pose(H2,540,400,1+.03*math.sin(t*9)))
         else:
-            u=t-G1
-            for j,i in enumerate((6,3,0)): e=back(cl((u-.1*j)/.4)); over(img,CD[i],pose(CD[i],540+(j-1)*290*e,1200+abs(j-1)*40,.52,(j-1)*9*e))
-            over(img,H3,pose(H3,540,500,mixf(.7,1,back(cl(u/.4)))),cl(u/.15))
+            u=t-G1; g_=glow(540,1120,430); img+=g_*np.array([60,150,230],np.float32)*.8*cl((u-.25)/.4)*(.85+.15*math.sin(t*5))
+            for j,i in enumerate((6,0)): e=back(cl((u-.08*j)/.4)); deck(img,i,540+(-1 if j==0 else 1)*300*e,1230,.50,(-12 if j==0 else 12)*e,0)
+            e=back(cl((u-.25)/.45)); L_=eo(cl((u-.75)/.5)); deck(img,GOLD,540,1180,.70*e if e>0.01 else .01,2*math.sin(t*1.4),L_*(1+.15*math.sin(t*3)),8*math.sin(t*1.6),cl((u-.25)/.1))
+            over(img,H3,pose(H3,540,420,mixf(.7,1,back(cl(u/.4)))),cl(u/.15))
         return img
-    EV=dict(V=[('reel-bike-hot-pause-1',.1),('reel-bike-hot-pause-2',G1+.2)],TOT=TOT,pop=[],tick=[G0+i*ST for i in range(int((G1-G0)/ST))],boom=[G1],whoosh=[G0-.2],mus=('electro','Dm-Bb-C-Am',126),mv=.11)
+    EV=dict(V=[('reel-bike-hot-pause-3',.1),('reel-bike-hot-pause-4',G1+.2)],TOT=TOT,pop=[G1+.3],tick=[G0+i*ST for i in range(N_-1)],boom=[G1,G1+.8],whoosh=[G0-.2,G1+.6],mus=('electro','Dm-Bb-C-Am',126),mv=.11)
 json.dump(EV,open(MODE+'_ev.json','w'))
 def frame(n):
     img=scene(n/FPS); over(img,R.AI,pose(R.AI,170,1880,1),.8); return np.clip(img,0,255).astype(np.uint8)
-if MD=='test':
+if MD=='test' and len(sys.argv)>3:
+    fs=[cv2.resize(frame(int(float(x)*30)),(290,516),interpolation=cv2.INTER_AREA) for x in sys.argv[3].split(',')]; cv2.imwrite(f'sh_{MODE}.jpg',np.hstack(fs))
+elif MD=='test':
     ts=np.linspace(.4,EV['TOT']-.6,14); fs=[cv2.resize(frame(int(x*30)),(290,516),interpolation=cv2.INTER_AREA) for x in ts]; cv2.imwrite(f'sh_{MODE}.jpg',np.vstack([np.hstack(fs[:7]),np.hstack(fs[7:])]))
 else:
     p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p {MODE}_v.mp4',shell=True,stdin=subprocess.PIPE)
