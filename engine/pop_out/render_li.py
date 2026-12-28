@@ -34,7 +34,7 @@ BG=np.ones((H,W,3),np.float32)*np.array(INK[::-1],np.float32); BGT=BG+glow(540,6
 GA=glow(540,770,430); GB=glow(540,770,250)
 def cap(rows): return lines(rows,h=300,gap=112)
 A1=cap([('תמונת מוצר',head(100),wh),('רגילה',head(100),ACC)])
-A2=cap([('מוצר שקופץ',head(108),wh),('לעיניים',head(112),ACC)]); A3=cap([('המוצר מראה',head(100),wh),('מה הוא יודע לעשות',head(88),ACC)])
+A2=cap([('ככה יכול להיראות',head(94),wh),('פרסום של מוצר',head(104),ACC)]); A3=cap([('המוצר מראה',head(100),wh),('מה הוא יודע לעשות',head(88),ACC)])
 A4=cap([('אותה תמונה',head(104),wh),('הצגה אחרת לגמרי',head(92),ACC)]); A5=lines([('אהבתם?',head(140),wh),('תעקבו אחריי',head(108),ACC),('לעוד תוכן מעניין',head(88),ACC)],h=520,gap=138)
 LBL=[pill('משענת גב',50),pill('כיס רשת לטלפון',50),pill('כ-420 גרם, לפי היצרן',46)]; LP=[(840,560),(790,1010),(330,1240)]; PT=[(560,300),(730,930),(200,1200)]
 BEF,AFT=pill('התמונה',56),pill('הסרטון',56)
@@ -105,7 +105,7 @@ def frame(n):
     return np.clip(img,0,255).astype(np.uint8)
 def band():
     im=Image.new('RGBA',(1000,200),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([30,40,970,175],60,fill=(0,0,0,150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); d=ImageDraw.Draw(im); d.rounded_rectangle([30,26,970,160],60,fill=INK)
-    d.text((500,93),'חנות אינטרנטית אופיינית',font=head(62),fill=wh,anchor='mm',direction='rtl',language='he'); return pil(im)
+    d.text((500,93),'מוצר בתוך חנות אינטרנטית',font=head(62),fill=wh,anchor='mm',direction='rtl',language='he'); return pil(im)
 TOP1=band()
 if MD=='test':
     fs=[cv2.resize(frame(int(float(x)*30)),(324,405),interpolation=cv2.INTER_AREA) for x in ARG.split(',')]; k=7; fs+=[np.zeros_like(fs[0])]*(-len(fs)%k); cv2.imwrite('sheet_li.jpg',np.vstack([np.hstack(fs[i:i+k]) for i in range(0,len(fs),k)]))

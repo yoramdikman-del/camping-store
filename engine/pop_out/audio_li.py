@@ -7,7 +7,7 @@ def pcm(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error',
 def rms(x): y=np.abs(x).max(1); y=x[y>.02]; return np.sqrt((y**2).mean())
 N=int(total*sr); m=pcm('music.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(.13/rms(m)); g=np.ones(N); vs=[]
 A='/home/claude/voice-studio/audio/'
-for f_,t in (('li-popout-b1',.1),('li-popout-b2',3.2),('li-popout-b3',7.55),('li-popout-b4',12.9),('li-popout-05',17.1)):
+for f_,t in (('li-popout-c1',.1),('li-popout-c2',3.2),('li-popout-b3',7.55),('li-popout-b4',12.9),('li-popout-05',17.1)):
     v=pcm(A+f_+'.mp3'); v*=.16/rms(v); s=int(t*sr); v=v[:N-s]; g[s:s+len(v)]=.3; vs.append((s,v)); print(f_,t,round(t+len(v)/sr,2))
 k=int(.15*sr); g=np.convolve(np.pad(g,k//2,'edge'),np.ones(k)/k,'valid')[:N]; mix*=g[:,None]
 R=np.random.default_rng(3)
