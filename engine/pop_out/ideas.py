@@ -65,7 +65,7 @@ if MODE=='chat':
     EV=dict(V=V,TOT=TOT,pop=T,boom=[T[7]],whoosh=[END-.1],mus=('bounce','C-G-Am-F',104),mv=.07)
 else:
     v1,v2=dur('reel-bike-hot-pause-3'),dur('reel-bike-hot-pause-4'); G0=v1+.3; G1=G0+7.5; TOT=G1+max(4.0,v2+.7)
-    C=[('המוסכניק','של הקבוצה','bk/t5.png'),('זה שמנפח','לכולם','b2/pump.png'),('זה ששומעים','מרחוק','b1/bell.png'),('זה שיוצא','רק בלילה','b1/light.png'),('היחיד','שלא קופא','b1/vest2.png'),('זה עם','החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('הכי מעוצב','בקבוצה','b2/cagered.png'),('הצלם','הרשמי','b2/tripod.png'),('זה שבא','מוכן לכול','b2/ratclosed.png'),('אגדת','השבילים','b2/ratopen.png')]
+    C=[('המוסכניק','של הקבוצה','bk/t5.png'),('זה שמנפח','לכולם','b2/pump.png'),('זה ששומעים','מרחוק','b1/bell.png'),('זה שיוצא','רק בלילה','b2/lightr.png'),('היחיד','שלא קופא','b2/glov.png'),('זה עם','החטיפים','b2/bagr2.png'),('זה שמתלונן','על האוכף','b2/saddle.png'),('הכי מעוצב','בקבוצה','b2/cagered.png'),('זה שיודע','את הדרך','b2/gps2.png'),('הכי מגניב','בתמונות','b2/glas.png'),('אגדת','השבילים','b2/ratopen.png')]
     GOLD=10; ORG=(214,84,20)
     def card(k,a,b):
         g=k==GOLD; im=Image.new('RGBA',(960,1160),(0,0,0,0)); sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle([40,60,920,1130],70,fill=(0,0,0,170)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22))); d=ImageDraw.Draw(im); d.rounded_rectangle([40,40,920,1110],70,fill=(250,205,80) if g else (246,247,242),outline=(255,240,170) if g else ACC,width=14)
