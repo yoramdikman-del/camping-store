@@ -1,6 +1,6 @@
 import json,re,sys,subprocess,zlib,wave,numpy as np
 src=open('/home/claude/yoramdikman-del/camping-store/engine/build_video_reel.py').read().split('\n')
-ITEM=sys.argv[1]; NP='reel-photo-hot-' if ITEM=='strap' else 'reel-bike-hot-'; J=json.load(open(ITEM+'.json')); MUS=dict(bell=('bounce','C-G-Am-F',118),light=('electro','Dm-Bb-C-Am',122),sensor=('drive','Am-F-C-G',126),strap=('chill','F-G-Em-Am',100),vest=('pluck','Dm-Bb-C-Am',108))[ITEM]
+ITEM=sys.argv[1]; NP='reel-photo-hot-' if ITEM in('strap','grip','mag') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; J=json.load(open(ITEM+'.json')); MUS=dict(bell=('bounce','C-G-Am-F',118),light=('electro','Dm-Bb-C-Am',122),sensor=('drive','Am-F-C-G',126),strap=('chill','F-G-Em-Am',100),rat=('electro','Em-C-G-D',128),pump=('drive','Em-C-G-D',118),cage=('bounce','Am-F-C-G',122),saddle=('chill','C-G-Am-F',104),grip=('pluck','F-G-Em-Am',114),mag=('electro','F-G-Em-Am',120),vestc=('drive','Dm-Bb-C-Am',106),vest=('pluck','Dm-Bb-C-Am',108))[ITEM]
 WD='.'; total=J['TOT']; spec=dict(out='pop-'+ITEM,music_style=MUS[0],music_prog=MUS[1],music_bpm=MUS[2])
 i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music.wav' in l and 'wave.open' in l)
 exec('\n'.join(src[i0:i1+1]))
@@ -9,7 +9,7 @@ def rms(x): y=np.abs(x).max(1); y=x[y>.02]; return np.sqrt((y**2).mean())
 N=int(total*sr); m=pcm('music.wav')[:N]; mix=np.zeros((N,2)); mix[:len(m)]=m*(.13/rms(m)); g=np.ones(N); vs=[]
 A='/home/claude/voice-studio/audio/'
 S=J['S']; FX=J['FX']
-for f_,t in ((NP+ITEM+'-1',S[0]),(NP+ITEM+'-2',S[1]),('reel-bike-hot-word-'+J['w'],S[2]),('reel-bike-hot-follow',S[3])):
+for f_,t in ((NP+ITEM+'-1',S[0]),(NP+ITEM+'-2',S[1]),(J['w'],S[2]),('reel-bike-hot-follow',S[3])):
     v=pcm(A+f_+'.mp3'); v*=.16/rms(v); s=int(t*sr); v=v[:N-s]; g[s:s+len(v)]=.3; vs.append((s,v)); print(f_,t,round(t+len(v)/sr,2))
 k=int(.15*sr); g=np.convolve(np.pad(g,k//2,'edge'),np.ones(k)/k,'valid')[:N]; mix*=g[:,None]
 R=np.random.default_rng(3)
@@ -38,6 +38,8 @@ for t in FX.get('click',[]): click(t,.45); boom(t+.05,.25)
 for t in FX.get('tick',[]): click(t,.12,1700)
 for t in FX.get('wind',[]): wind(t,2.0,.22)
 for t in FX.get('warm',[]): whoosh(t,.9,.18); boom(t+.3,.3)
+for t,d in FX.get('hum',[]):
+    n=int(d*sr); x=np.arange(n)/sr; ph=2*np.pi*np.cumsum(90+70*x/d)/sr; y=(np.sign(np.sin(ph))*.4+np.sin(ph*2)*.4)*np.minimum(1,np.minimum(x/.1,(d-x)/.03)); y=np.convolve(y,np.ones(12)/12,'same'); s=int(t*sr); mix[s:s+n]+=(y*.07)[:,None]
 pop(S[1],560,.2); whoosh(J['TB']-.05,.7,.2,False); pop(S[2],640,.25); pop(J['TE'],560,.2)
 for s,v in vs: mix[s:s+len(v)]+=v
 mix=np.tanh(mix*1.15)*.86; k=int(.4*sr); mix[-k:]*=np.linspace(1,0,k)[:,None]
