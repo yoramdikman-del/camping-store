@@ -1,6 +1,6 @@
 import json,re,sys,subprocess,zlib,wave,numpy as np
 src=open('/home/claude/yoramdikman-del/camping-store/engine/build_video_reel.py').read().split('\n')
-ITEM=sys.argv[1]; NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; J=json.load(open(ITEM+'.json')); MUS=dict(bell=('bounce','C-G-Am-F',118),light=('electro','Dm-Bb-C-Am',122),sensor=('drive','Am-F-C-G',126),strap=('chill','F-G-Em-Am',100),rat=('electro','Em-C-G-D',128),pump=('drive','Em-C-G-D',118),cage=('bounce','Am-F-C-G',122),saddle=('chill','C-G-Am-F',104),grip=('pluck','F-G-Em-Am',114),mag=('electro','F-G-Em-Am',120),vestc=('drive','Dm-Bb-C-Am',106),bag=('chill','Am-F-C-G',108),mtool=('bounce','Em-C-G-D',124),selfie=('pluck','C-G-Am-F',116),vest=('pluck','Dm-Bb-C-Am',108))[ITEM]
+import os; ITEM=sys.argv[1]; OUT=ITEM+('_tt' if os.environ.get('SITE') else ''); NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie','kbag','lens','rem','mic','clip') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; J=json.load(open(OUT+'.json')); MUS=dict(bell=('bounce','C-G-Am-F',118),light=('electro','Dm-Bb-C-Am',122),sensor=('drive','Am-F-C-G',126),strap=('chill','F-G-Em-Am',100),rat=('electro','Em-C-G-D',128),pump=('drive','Em-C-G-D',118),cage=('bounce','Am-F-C-G',122),saddle=('chill','C-G-Am-F',104),grip=('pluck','F-G-Em-Am',114),mag=('electro','F-G-Em-Am',120),vestc=('drive','Dm-Bb-C-Am',106),bag=('chill','Am-F-C-G',108),mtool=('bounce','Em-C-G-D',124),selfie=('pluck','C-G-Am-F',116),kbag=('bounce','Am-F-C-G',112),lens=('electro','C-G-Am-F',118),rem=('chill','Em-C-G-D',110),mic=('drive','F-G-Em-Am',120),clip=('pluck','Am-Dm-E-Am',116),vest=('pluck','Dm-Bb-C-Am',108))[ITEM]
 WD='.'; total=J['TOT']; spec=dict(out='pop-'+ITEM,music_style=MUS[0],music_prog=MUS[1],music_bpm=MUS[2])
 i0=next(i for i,l in enumerate(src) if l.startswith('dur = total')); i1=next(i for i,l in enumerate(src) if 'music.wav' in l and 'wave.open' in l)
 exec('\n'.join(src[i0:i1+1]))
@@ -38,6 +38,8 @@ for t in FX.get('click',[]): click(t,.45); boom(t+.05,.25)
 for t in FX.get('tick',[]): click(t,.12,1700)
 for t in FX.get('wind',[]): wind(t,2.0,.22)
 for t in FX.get('warm',[]): whoosh(t,.9,.18); boom(t+.3,.3)
+for t,d in FX.get('noise',[]):
+    n=int(d*sr); x=np.linspace(0,1,n); z=np.convolve(R.standard_normal(n),np.ones(6)/6,'same')*(.6+.4*np.sin(x*50)); s=int(t*sr); mix[s:s+n]+=(z*np.clip(np.minimum(x/.1,(1-x)/.06),0,1)*.07)[:,None]
 for t in FX.get('thud',[]): boom(t,.6); click(t,.3,900); whoosh(t,.5,.2)
 for t in FX.get('shut',[]): click(t,.4,3200); click(t+.07,.5,1900); click(t+.12,.3,2600)
 for t,d in FX.get('hum',[]):
@@ -45,4 +47,4 @@ for t,d in FX.get('hum',[]):
 pop(S[1],560,.2); whoosh(J['TB']-.05,.7,.2,False); pop(S[2],640,.25); pop(J['TE'],560,.2)
 for s,v in vs: mix[s:s+len(v)]+=v
 mix=np.tanh(mix*1.15)*.86; k=int(.4*sr); mix[-k:]*=np.linspace(1,0,k)[:,None]
-with wave.open(ITEM+'_mix.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix*32767).astype('<i2').tobytes())
+with wave.open(OUT+'_mix.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix*32767).astype('<i2').tobytes())

@@ -18,11 +18,18 @@ CFG=dict(
  mag=dict(d='mag',b=PH,t1=['שימו לב','לטלפון'],t2=['נצמד, מסתובב','ומתקפל'],w='ביבר',wf='biver',lab=[('נצמד במגנט',540,1540),('מסתובב 360°',540,1540),('הטלפון והמצלמה לא כלולים',540,1540)]),
  bag=dict(d='bag',b=BK,t1=['הכול על הגב?','יש מקום טוב יותר'],t2=['הכול','בהישג יד'],w='אננס',wf='ananas',lab=[('התכולה לא כלולה',540,1540),('פסים מחזירי אור',540,1540)]),
  mtool=dict(d='bk',b=BK,t1=['בורג השתחרר?','לא חוזרים ברגל'],t2=['16 ב-1','בכיס אחד'],w='ינשוף',wf='yanshuf',lab=[('',0,0)]),
+ lens=dict(d='lens',b=PH,t1=['אותו טלפון.','אותה תמונה.'],t2=['מחליפים עדשה,','הכול משתנה'],w='אלמוג',wf='almog',lab=[('עין דג',540,1560),('מאקרו',540,1560),('קליידוסקופ',540,1560),('10 עדשות בנרתיק',540,1560)]),
+ rem=dict(d='rem',b=PH,t1=['המצלמה שם.','ואתם פה.'],t2=['לוחצים בשלט,','והיא מצלמת'],w='',wf='',url='myripo.com/photo-store',lab=[('עד 10 מטרים',540,1600),('למצלמות סוני, לפי הרשימה בדף',540,1600)]),
+ mic=dict(d='mic',b=PH,t1=['לא שומעים','מרוב רעש?'],t2=['קטן על הבגד,','ישר לטלפון'],w='מדוזה',wf='meduza',lab=[('5 גרם, לפי היצרן',540,1600),('סינון רעשים (להמחשה)',540,1600),('USB-C או Lightning',540,1600)]),
+ clip=dict(d='clip',b=PH,t1=['איפה המצלמה','כשמטפסים?'],t2=['על רצועת','התרמיל'],w='תנין',wf='tanin',lab=[('ננעלת בקליק',540,1600),('לחיצה, והיא ביד',540,1600),('המצלמה לא כלולה',540,1600)]),
+ kbag=dict(d='kbag',b=PH,t1=['כמה ציוד','נכנס לתיק אחד?'],t2=['הכול מסודר','במחיצות'],w='צפרדע',wf='tsfardea',lab=[('הציוד לא כלול',540,1640),('10 ליטר, על הכתף',540,1640)]),
  selfie=dict(d='selfie',b=PH,t1=['מי תמיד מצלם','ולא בתמונה?'],t2=['נוגעים ברצפה','והוא נפתח'],w='',wf='',url='myripo.com/photo-store',lab=[('עד 180 ס״מ',540,1640),('שלט אלחוטי',540,1640)]),
  vestc=dict(d='vestc',b=dict(acc=(255,140,50),ink=(12,38,30),bg=(50,80,55)),t1=['לילה קר','בשטח?'],t2=['5 משטחי חימום','לחיצה אחת'],w='תמר',wf='tamar',lab=[('3 עוצמות חום',790,1560),('סוללה ניידת USB',330,1560)]),
  vest=dict(d='vest',b=BK,t1=['קר בחוץ?','חמים בפנים'],t2=['5 משטחי חימום','3 עוצמות חום'],w='ערמון',wf='armon',lab=[('לחיצה אחת',790,1560),('סוללה ניידת USB',330,1560)]))
-c=CFG[ITEM]; ACC,INK=c['b']['acc'],c['b']['ink']; D=c['d']
-NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; WF='reel-bike-hot-word-'+c['wf'] if c['w'] else 'reel-bike-hot-site'
+c=CFG[ITEM]; import os; SITE=os.environ.get('SITE','')
+if SITE: c.update(w='',wf='',url=SITE)
+OUT=ITEM+('_tt' if SITE else ''); ACC,INK=c['b']['acc'],c['b']['ink']; D=c['d']
+NP='reel-photo-hot-' if ITEM in('strap','grip','mag','selfie','kbag','lens','rem','mic','clip') else 'reel-camp-hot-' if ITEM=='vestc' else 'reel-bike-hot-'; WF='reel-bike-hot-word-'+c['wf'] if c['w'] else 'reel-bike-hot-site'
 v1,v2,v3,v4=dur(NP+f'{ITEM}-1'),dur(NP+f'{ITEM}-2'),dur(WF),dur('reel-bike-hot-follow')
 S1=.1; S2=max(4.2,S1+v1+.2); S3=S2+v2+.35; S4=S3+v3+.12; TOT=S4+v4+.1; TP,TB,TR,TE=1.12,S3-.75,S3-.05,S4-.05
 if MD=='times': print(json.dumps(dict(S=[S1,S2,S3,S4],TOT=TOT,w=WF,TB=TB,TE=TE))); sys.exit()
@@ -51,7 +58,7 @@ def tilt(img,pg,k,t,dim):
 def pop(img,l,t,a,b,x,y,s=1):
     if a<t<b+.15: over(img,l,pose(l,x,y,s*mixf(.5,1,back(seg(t,a,a+.35)))),seg(t,a,a+.12)*(1-seg(t,b,b+.15)))
 def labels(img,t,first=.7):
-    n=len(LAB); st=(TB-S2-first-.5)/n; LT=dict(rat=[.35,1.25,2.45],mag=[.35,1.65,3.2],bag=[.35,2.95],selfie=[1.6,3.25],mtool=[99]).get(ITEM)
+    n=len(LAB); st=(TB-S2-first-.5)/n; LT=dict(rat=[.35,1.25,2.45],mag=[.35,1.65,3.2],bag=[.35,2.95],selfie=[1.6,3.25],mtool=[99],kbag=[.3,4.25],lens=[.2,1.1,1.85,2.95],rem=[.8,2.95],mic=[.35,2.0,3.2],clip=[1.75,3.1,4.2]).get(ITEM)
     if LT:
         for i,(l,(tx,x,y)) in enumerate(zip(LAB,c['lab'])): pop(img,l,t,S2+LT[i],S2+LT[i+1]-.12 if i<n-1 else TB-.1,x,y)
         return
@@ -268,14 +275,100 @@ if ITEM=='selfie':
             if f>.02: img+=(255-img)*.85*f
         snap(img,t,FO_); snap(img,t,TA)
     FXD=dict(click=[FO_],shut=[CK],thud=[TA])
-main_=M_; SS=dict(bell=.62,light=.56,sensor=.5,strap=.8,vest=.64,vestc=.64,rat=.72,pump=.6,cage=.7,saddle=.6,grip=.58,mag=.8,bag=.74,mtool=.9,selfie=.7)[ITEM]
+
+if ITEM=='kbag':
+    q=960/1500; M_=prep('b2/kmain.png',1); C0=(60+(80+655)*q,479+(190+387)*q,q); OP=prep('b2/kopen2.png',1); SM=S2+4.2; OT=2.35
+    SEQ=[('blow',1.3),('b1',1.5),('b2',1.5),('cab',1.4),('pow',1.4),('bud',1.5),('fil',1.2),('wal',1.2)]; t0_=2.55; dt_=(S2-.15-t0_-.4)/7; SEQ=[(n,k,t0_+i*dt_) for i,(n,k) in enumerate(SEQ)]+[('cam',1.7,S2+.15),('l1',1.6,S2+.75),('l2',1.6,S2+1.2),('tab',1.25,S2+1.9)]
+    IT=[(prep(f'b2/k_{n}.png',2),k/2,x) for n,k,x in SEQ]; NM=[lines([(str(i+1),head(200),ACC)],w=500,h=300,gap=100) for i in range(12)]
+    def fx(img,t):
+        over(img,shadow,pose(shadow,540,1480,1.4),.8)
+        if t<OT: flt(img,M_,t,540,1000,.72,20)
+        elif t<SM:
+            e=back(cl((t-OT)/.3)); land=[x+.5 for _,_,x in IT]; bp=sum(math.exp(-(t-x)*14) for x in land if t>=x); over(img,OP,pose(OP,540,1190+10*bp,.98*mixf(.75,1,e)*(1+.02*bp),0,5*math.sin(t*1.2)))
+            for i,(l,k,x) in enumerate(IT):
+                u=(t-x)/.5
+                if 0<u<1:
+                    sx=[-160,1240,-140,1220][i%4]; sy=[820,780,900,860][i%4]; z=u; X=mixf(sx,540+[-90,90,0][i%3],z); Y=mixf(sy,1170,z)-330*math.sin(math.pi*z)*(1-z*.5); over(img,l,pose(l,X,Y,k*mixf(1.25,.55,z*z),(1-z)*[-60,60][i%2]),1-seg(u,.88,1))
+            n=sum(t>=x for x in land)
+            if n: b=max(0,1-(t-land[n-1])/.18); over(img,NM[n-1],pose(NM[n-1],540,720,1+.35*b))
+        else: e=back(cl((t-SM)/.3)); flt(img,M_,t,540,1000,.72*mixf(1.15,1,e),20)
+        snap(img,t,OT); snap(img,t,SM)
+    FXD=dict(tick=[x+.5 for _,_,x in IT],click=[OT,SM])
+
+if ITEM=='lens':
+    q=960/1000; M_=prep('b2/lensmain.png',1.2); C0=(60+500*q,479+555*q,q/1.2); CS_=prep('b2/lenscase.png',1.3); LN=[prep(f'b2/ln{i}.png',1.8) for i in range(10)]
+    fm=np.zeros((560,940),np.uint8); cv2.rectangle(fm,(30,0),(909,559),255,-1); cv2.rectangle(fm,(0,30),(939,529),255,-1); [cv2.circle(fm,p,30,255,-1,cv2.LINE_AA) for p in((30,30),(909,30),(30,529),(909,529))]
+    def cardp(n): z=np.full((560,940,3),255,np.uint8); z[40:520,40:900]=cv2.imread(f'b2/pp_{n}.png'); return z
+    PH_=[('w',3.35,S2+.02),('f',S2+.1,S2+1.02),('m',S2+1.02,S2+1.82),('k',S2+1.82,S2+2.95)]; PP={n:(cardp(n+'b'),cardp(n+'a')) for n,_,_ in PH_}; LI={n:prep(f'b2/li_{n}.png',2.6) for n,_,_ in PH_}; T0=2.45
+    def fx(img,t):
+        if t<T0: over(img,shadow,pose(shadow,540,1480,1.3),.7); flt(img,M_,t,540,1000,.80,14); return
+        if t>=S2+2.95:
+            u=t-S2-2.95; e=back(cl(u/.35)); over(img,shadow,pose(shadow,540,1420,1.2),.7); flt(img,CS_,t,540,1010,.72*mixf(.6,1,e),10)
+            for i,l in enumerate(LN): a=math.radians(36*i+t*40-90); r=mixf(120,1,1); v=eo(cl((u-.03*i)/.4)); over(img,l,pose(l,540+415*v*math.cos(a),1010+400*v*math.sin(a),.66*v,0,0))
+            snap(img,t,S2+2.95); return
+        n,a,b=[p for p in PH_ if t<p[2]][0]; W0=a+(.35 if n=='w' else .08); w=eio(cl((t-W0)/(.85 if n=='w' else .42))); B_,A_2=PP[n]; x=int(w*940); z=B_.copy(); z[:,:x]=A_2[:,:x]; l=np.dstack([z.astype(np.float32),fm.astype(np.float32)]); l[...,:3]*=l[...,3:]/255
+        e=back(cl((t-(T0 if n=='w' else a))/.3)); M=pose(l,540,1000,1.0*mixf(.8,1,e),1.5*math.sin(t*1.5),7*math.sin(t*1.3)); over(img,l,M)
+        px=cv2.perspectiveTransform(np.float32([[[x,280]]]),M)[0,0]; li=LI[n]; f=1 if w<1 else 0; X=mixf(-120,px[0],cl((t-W0+.12)/.12)) if w<=0 else px[0]
+        if t>W0-.12: over(img,li,pose(li,X if w<1 else mixf(px[0],880,eo(cl((t-W0-.42)/.2))),1000 if w<1 else mixf(1000,1240,eo(cl((t-W0-.42)/.2))),1.05 if w<1 else .75,0,0))
+        if n!='w': snap(img,t,a)
+    FXD=dict(warm=[3.6],tick=[S2+.1,S2+1.02,S2+1.82],click=[S2+2.95])
+if ITEM=='rem':
+    q=960/1000; M_=prep('b2/remote2.png',1.4); C0=(60+(348+151)*q,479+(75+401)*q,q/1.4); CM=prep('b2/sony.png',1.7); IN2=1.95; SH=[S2+.45,S2+1.6,S2+2.75]; NMR=[lines([(str(i+1),head(190),ACC)],w=400,h=280,gap=100) for i in range(3)]
+    def fx(img,t):
+        e=eo(cl((t-IN2)/.45)); rx,ry,rs=mixf(540,300,e),mixf(960,1210,e),mixf(.80,.66,e); pr=max([max(0,1-abs(t-x+.12)/.1) for x in SH]+[0]); fl=max([math.exp(-(t-x)*6) for x in SH if t>=x]+[0])
+        over(img,shadow,pose(shadow,rx,ry+440,.6),.6)
+        if t>IN2: over(img,shadow,pose(shadow,745,1080,.7),.7); over(img,CM,pose(CM,mixf(1500,730,back(cl((t-IN2)/.45))),850+8*math.sin(t*1.7),.72*(1+.04*fl),-3*fl,-8+8*math.sin(t*1.1)))
+        for x in SH:
+            for j in range(3):
+                p=(t-x+.32-j*.06)/.4
+                if 0<p<1: o=img.copy(); c_=(int(mixf(rx,700,p)),int(mixf(1050,880,p))); cv2.ellipse(o,c_,(int(60+60*p),int(60+60*p)),-32,-50,50,ACC[::-1],12,cv2.LINE_AA); img[:]=img*.25+o*.75
+        over(img,M_,pose(M_,rx+(4*math.sin(t*2)),ry+10*math.sin(t*2)+8*pr,rs*(1-.03*pr),mixf(4*math.sin(t*1.5),10,e),mixf(30*math.sin((t-1.62)*3),8*math.sin(t),e)))
+        if fl>.02:
+            g_=glow(700,860,260); img+=g_*np.array([255,250,240],np.float32)*1.2*fl+(255-img)*.45*fl
+        k_=sum(t>=x for x in SH)
+        if k_ and t>=S2: b=max(0,1-(t-SH[k_-1])/.2); over(img,NMR[k_-1],pose(NMR[k_-1],770,1310,1+.3*b))
+        if t>=S2:
+            for sx in(-1,1):
+                for sy in(-1,1): X,Y=735+sx*265,850+sy*215; cv2.line(img,(X,Y),(X-sx*70,Y),(255,255,255),6,cv2.LINE_AA); cv2.line(img,(X,Y),(X,Y-sy*70),(255,255,255),6,cv2.LINE_AA)
+    FXD=dict(shut=SH,click=[IN2+.3])
+if ITEM=='mic':
+    q=960/1500; M_=prep('b2/micmain.png',1); C0=(60+(127+584)*q,479+(204+613)*q,q); MM_=prep('b2/mic_m2.png',2); CC=prep('b2/mic_c1.png',2); X_=np.arange(0,1081,9); RN=np.random.default_rng(6); PHS=RN.random((7,2)); QU=S2+1.95; CX=S2+3.1; A0=2.35
+    def wave(img,t,y,noi,co,al=1):
+        yv=0
+        for j,(a,b) in enumerate(PHS): yv=yv+np.sin(X_*(.012+.019*j)+t*(7+5*j)*(1 if a>.5 else -1)+b*6)*(60/(1+.35*j))*noi
+        yv=yv+34*np.sin(X_*.0125-t*5)*(1-noi); env_=np.sin(np.pi*X_/1080)**.5; p=np.int32(np.stack([X_,y+yv*env_],1)); o=img.copy(); cv2.polylines(o,[p],False,co,30,cv2.LINE_AA); img[:]=img*(1-.3*al)+o*.3*al; o=img.copy(); cv2.polylines(o,[p],False,co,11,cv2.LINE_AA); img[:]=img*(1-al)+o*al
+    def fx(img,t):
+        no=1 if t<QU else 1-eio(cl((t-QU)/.55)); RD=np.array([50,60,245.]); co=tuple(float(v) for v in RD*no+np.array(ACC[::-1],float)*(1-no)); 
+        if t<S2:
+            for dy,a in((-300,.35),(320,.45)): wave(img,t+dy,960+dy,1,(50,60,245),a)
+            j=5 if t>A0 else 0; over(img,shadow,pose(shadow,540,1480,1.2),.8); over(img,M_,pose(M_,540+j*math.sin(t*61),970+10*math.sin(t*2)+j*math.cos(t*53),.72,1.2*j*math.sin(t*37)*.4,14*math.sin(t*1.3))); wave(img,t,1290,1,(50,60,245),.9*cl((t-1.8)/.3))
+        elif t<CX:
+            u=t-S2; e=back(cl(u/.4)); wave(img,t,1010,no,co,.95); over(img,shadow,pose(shadow,540,1450,.9),.7); flt(img,MM_,t,540,960,.86*mixf(.35,1,e),18,5)
+        else:
+            u=t-CX; e=back(cl(u/.35)); wave(img,t,1010,0,co,.8); flt(img,MM_,t,mixf(540,305,eo(cl(u/.35))),960,mixf(.86,.60,eo(cl(u/.35))),14,4); flt(img,CC,t+1,mixf(1400,775,e),1000,.66,14,4)
+        snap(img,t,S2); snap(img,t,QU+.3)
+    FXD=dict(noise=[[1.6,S2-1.6+1.95]],click=[S2+.05],warm=[QU],tick=[CX])
+if ITEM=='clip':
+    q=960/800; M_=prep('b2/clipmain.png',1.5); C0=(60+(72+327)*q,479+(96+269)*q,q/1.5); CM=prep('b2/sony.png',1.7); PA=prep('b2/cpA.png',1); PB=prep('b2/cpB.png',1); SW=2.1; LK=S2+1.7; RL=S2+3.05
+    def fx(img,t):
+        if t<SW: over(img,shadow,pose(shadow,540,1420,1.2),.8); flt(img,M_,t,540,970,.98,22)
+        elif t<S2:
+            u=t-SW; a=math.radians(30*math.cos(u*4.6)); L_=760; px,py=540,250; X=px+L_*math.sin(a); Y=py+L_*math.cos(a)*1.0; e=eo(cl(u/.25))
+            for d in(-1,1): cv2.line(img,(px+d*30,-20),(int(X+d*150*math.cos(a)),int(Y-120-d*150*math.sin(a))),(38,34,30),20,cv2.LINE_AA)
+            over(img,CM,pose(CM,X,Y+40,.90*mixf(.6,1,e),-math.degrees(a)*.9))
+        elif t<LK: e=back(cl((t-S2)/.35)); u=cl((t-LK+.45)/.4); over(img,shadow,pose(shadow,540,1420,1.2),.8); flt(img,M_,t,540,1080,.92*mixf(.6,1,e),10,2); y=mixf(640,850,u*u) if t>LK-.45 else 640+12*math.sin(t*3); over(img,CM,pose(CM,mixf(1400,540,eo(cl((t-S2-.35)/.4))),y,.62,3*math.sin(t*2)*(1-u)))
+        elif t<RL: e=back(cl((t-LK)/.3)); over(img,PA,pose(PA,540,1000,.96*mixf(.8,1,e),-2,6*math.sin(t*1.4)))
+        else: e=back(cl((t-RL)/.3)); over(img,PB,pose(PB,540,1000,.96*mixf(.8,1,e),2,-6*math.sin(t*1.4)))
+        for x in(SW,LK,RL): snap(img,t,x)
+    FXD=dict(click=[LK,RL],thud=[LK],wind=[SW])
+main_=M_; SS=dict(bell=.62,light=.56,sensor=.5,strap=.8,vest=.64,vestc=.64,rat=.72,pump=.6,cage=.7,saddle=.6,grip=.58,mag=.8,bag=.74,mtool=.9,selfie=.7,kbag=.72,lens=.95,rem=1.0,mic=.72,clip=1.0)[ITEM]
 def scene(t):
     if t>=TE:
         u=t-TE; img=blurp.copy(); q=700/max(M_.shape[:2]); over(img,M_,pose(M_,540,560+14*math.sin(u*2.2),q*mixf(.5,1,back(cl(u/.45))),-3+3*math.sin(u*1.5),12*math.sin(u*1.7)),cl(u/.2)); over(img,T3,pose(T3,540,1240,mixf(.7,1,back(cl((u-.15)/.4)))),cl((u-.15)/.2)); return img
     k=K(t); pg=page(t); dk=k if ITEM=='light' else 0
     if k<.001: img=pg.copy()
     else:
-        img=BG.copy(); tilt(img,pg,k,t,mixf(1,.16 if ITEM in('cage','selfie') and t>(S2-.1 if ITEM=='cage' else 1.7) and t<TB else .42,k))
+        img=BG.copy(); tilt(img,pg,k,t,mixf(1,.16 if ITEM in('cage','selfie','kbag','lens','rem','mic','clip') and t>(S2-.1 if ITEM=='cage' else 1.7) and t<TB else .42,k))
         if ITEM=='light': fx.raw=img*(1/.42 if k>.99 else 1/mixf(1,.42,k)); img=img*mixf(1,.22,dk)
     ring(img,540,1000,seg(t,.86,1.3))
     if TP<=t<TR:
@@ -296,6 +389,6 @@ if MD=='test':
     ts=[.3,.95,1.35,1.8,2.1,2.8,3.6,S2+.3,S2+1.3,S2+2.4,TB-.3,TB+.3,TR+.5,TE+.8] if not ARG else [float(x) for x in ARG.split(',')]
     fs=[cv2.resize(frame(int(x*30)),(290,516),interpolation=cv2.INTER_AREA) for x in ts]; cv2.imwrite(f'sh_{ITEM}.jpg',np.vstack([np.hstack(fs[i:i+7]) for i in range(0,len(fs)-6,7)]))
 else:
-    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p {ITEM}_v.mp4',shell=True,stdin=subprocess.PIPE)
+    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p {OUT}_v.mp4',shell=True,stdin=subprocess.PIPE)
     for n in range(int(TOT*FPS)): p.stdin.write(frame(n)[...,::-1].tobytes())
-    p.stdin.close(); p.wait(); json.dump(dict(S=[S1,S2,S3,S4],TOT=int(TOT*FPS)/FPS,w=WF,TB=TB,TE=TE,FX=FXD),open(f'{ITEM}.json','w'))
+    p.stdin.close(); p.wait(); json.dump(dict(S=[S1,S2,S3,S4],TOT=int(TOT*FPS)/FPS,w=WF,TB=TB,TE=TE,FX=FXD),open(f'{OUT}.json','w'))
