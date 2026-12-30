@@ -55,7 +55,8 @@ if __name__=='__main__':
     k,mode=sys.argv[1:3]; r=R(k); c=r.c
     if mode=='sheet':
         ts=[0,c['st'][1]+.12,c['st'][3]+.5,c['st'][5]+.5,c['T']-1]; o=Image.new('RGB',(5*360,640)); [o.paste(r.frame(t).resize((360,640)),(n*360,0)) for n,t in enumerate(ts)]; o.save(f'sh-{k}.jpg')
+    elif mode=='still': r.frame(c['end']+1).save(f'story-{k}-button.jpg',quality=95)
     else:
-        T=c['T']; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-ss',str(c['mus'][1]),'-t',str(T),'-i',c['mus'][0],'-af',f'afade=t=in:d=0.04,loudnorm=I=-14:TP=-1.5:LRA=7,afade=t=out:st={T-1}:d=1','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-shortest','-movflags','+faststart',f'story-{k}-tmp.mp4'],stdin=subprocess.PIPE)
+        T=c['T'] if mode=='v' else c['end']+1.6; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-ss',str(c['mus'][1]),'-t',str(T),'-i',c['mus'][0],'-af',f'afade=t=in:d=0.04,loudnorm=I=-14:TP=-1.5:LRA=7,afade=t=out:st={T-1}:d=1','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-shortest','-movflags','+faststart',f'story-{k}-tmp.mp4'],stdin=subprocess.PIPE)
         for n in range(int(T*FPS)): p.stdin.write(r.frame(n/FPS).tobytes())
-        p.stdin.close(); assert p.wait()==0; import os; os.rename(f'story-{k}-tmp.mp4',f'story-{k}-music.mp4')
+        p.stdin.close(); assert p.wait()==0; import os; os.rename(f'story-{k}-tmp.mp4',f'story-{k}-'+('music' if mode=='v' else 'part1')+'.mp4')
