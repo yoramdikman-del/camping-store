@@ -17,7 +17,7 @@ FT=label('לפני שמזמינים',84,wh); F1=label('מודדים את מוט 
 Q1=label('רוצים את הקישור?' if MODE=='word' else 'רוצים כזה על האופניים?',98 if MODE=='word' else 88,wh); Q2=label('כתבו בתגובה' if MODE=='word' else 'הכתובת להקלדה',70,wh,w=700)
 Q3=label(WORD,170,INK,LIME+(255,),pad=(80,26),r=54) if MODE=='word' else label('myripo.com/bike-store',78,INK,LIME+(255,),pad=(44,28),r=44,ltr=True); Q4=label('ונשלח לכם בהודעה פרטית',62,wh,w=700)
 E1=[label('אהבתם?',140,wh),label('תעקבו אחרינו',104,LIME),label('לעוד תוכן מעניין',98,LIME)]
-Yv=np.linspace(0,1,H,dtype=np.float32)[:,None,None]; TOPD=1-.66*np.clip((.42-Yv)/.30,0,1)**.8; BOTD=1-.62*np.clip((Yv-.52)/.2,0,1)
+Yv=np.linspace(0,1,H,dtype=np.float32)[:,None,None]; TOPD=1-.66*np.clip((.42-Yv)/.30,0,1)**.8; BOTD=1-.62*np.clip((Yv-.36)/.2,0,1)
 def cap2(img,pr,t,a,b,y,gap=140):
     e=back(seg(t,a,a+.24)); o=1-seg(t,b-.1,b); put(img,pr[0],540,y,max(.03,.6+.4*e),min(1,seg(t,a,a+.1))*o); e2=eo(seg(t,a+.16,a+.42)); put(img,pr[1],540,y+gap+int(34*(1-e2)),1,e2*o)
 # מצלמה לכל סצנה: (תמונה, מרכז ורוחב בהתחלה, בסוף)
@@ -43,10 +43,10 @@ def scene(t):
             q=eio(seg(t,T[1],T[1]+.55)); a=SH[0][2]; b=[p+(z-p)*seg(t,T[1],T[2]) for p,z in zip(SH[1][1],SH[1][2])]; img=cam('rider',*[p+(z-p)*q for p,z in zip(a,b)],960)
         if i<2:
             img*=BOTD
-            if t<.12: put(img,H1[0],540,1290)
-            elif t<T[1]: cap2(img,H1,t,.0,T[1]+9,1290)
-            else: put(img,H1[0],540,1290,1,1-seg(t,T[2]-.1,T[2])); put(img,H1[1],540,1430,1+.05*max(0,math.sin((t-T[1])*math.pi/B)),1-seg(t,T[2]-.1,T[2]))
-        elif i<6: img*=TOPD; cap2(img,CAPS[SH[i][0]],t,T[i]+.1,T[i+1],270)
+            if t<.12: put(img,H1[0],540,1000)
+            elif t<T[1]: cap2(img,H1,t,.0,T[1]+9,1000)
+            else: put(img,H1[0],540,1000,1,1-seg(t,T[2]-.1,T[2])); put(img,H1[1],540,1140,1+.05*max(0,math.sin((t-T[1])*math.pi/B)),1-seg(t,T[2]-.1,T[2]))
+        elif i<6: img*=TOPD; cap2(img,CAPS[SH[i][0]],t,T[i]+.1,T[i+1],325)
         else:
             img=img*.42; a=T[6]; put(img,FT,540,560,1,eo(seg(t,a+.1,a+.35))); 
             for n,(l,y) in enumerate(((F1,740),(F2,900),(F3,1080))): put(img,l,540,y,max(.03,back(seg(t,a+.35+.45*n,a+.63+.45*n))),1)
