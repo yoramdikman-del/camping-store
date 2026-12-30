@@ -1,6 +1,6 @@
 import sys
 src=open('/home/claude/camping-store/engine/kit_reel/reel.py').read().split('# --- ערכה')[0]
-src=src.replace("beats=[4,4,3,3,3,3,2,4,6,4]","beats=[5,5,4,4,4,3,6,6,4]"); exec(src)
+src=src.replace("BPM=112","BPM=120").replace("beats=[4,4,3,3,3,3,2,4,6,4]","beats=[5,5,4,4,4,3,6,6,4]"); exec(src)
 R=np.random.default_rng(1); U='/mnt/user-data/uploads/'; WORD='חבצלת'
 def L(f,box=None,ink=None):
     a=cv2.imread(U+f+'-image.jpg')
