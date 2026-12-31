@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מדריך מקלות הליכה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&family=Rubik:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0e1f1a;--fire:#ff8a1f;--ink:#14231d;--paper:#f5f1e8;--line:#d9d0bd;--deep:#a34a00;--c:4px}
+*{box-sizing:border-box;margin:0}body{font:400 19px/1.6 Heebo,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.big{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.12;text-wrap:balance}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+.top{background:var(--night) url(bg.webp) center/cover;color:#fff;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background:linear-gradient(#0e1f1ae0,#0e1f1a80 45%,#0e1f1ab0)}
+.top .w{position:relative;padding-block:34px 0}
+h1{font-size:clamp(35px,6.4vw,62px);font-weight:900}.top p.l{font-size:21px;margin-top:10px;max-width:32em}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-top:22px;align-items:end}
+.ctl{padding-bottom:44px;position:relative;z-index:2;align-self:center}
+.q{font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.st{display:flex;align-items:center;gap:8px;direction:ltr}.st button{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:#0e1f1a99;color:#fff;font:700 28px/1 Heebo;cursor:pointer}
+.st output{font:900 34px/1 Rubik;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=range]{direction:ltr;width:100%;height:44px;accent-color:var(--fire);cursor:pointer;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 18px}.tabs button{min-height:54px;border-radius:14px;border:2px solid #ffffffb0;background:#0e1f1a99;color:#fff;font:700 20px Heebo;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--night)}
+.res{background:#fff;color:var(--ink);border-radius:20px;padding:20px 22px}.res .big{font-size:46px;font-weight:900;color:var(--deep)}.res .big small{font-size:23px}
+.res p+p{margin-top:8px}.res b{font-weight:700}
+.scene{position:relative;height:calc(var(--c)*158);--L:112}
+.gr{position:absolute;left:50%;width:260vw;margin-left:-130vw;bottom:0;height:calc(var(--c)*34);background:url(ground.webp) center/auto 100%;filter:brightness(.62);transition:clip-path .6s}
+.scene[data-t=flat] .gr{clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%)}.scene[data-t=up] .gr{clip-path:polygon(0 100%,31% 100%,69% 0,100% 0,100% 100%)}.scene[data-t=down] .gr{clip-path:polygon(0 0,31% 0,69% 100%,0 100%)}
+.pole{position:absolute;left:50%;bottom:calc(var(--c)*13);height:calc(var(--c)*145);width:calc(var(--c)*24.25);transform:translateX(-60%)}
+.pole img{position:absolute;left:0;width:100%;height:auto;filter:drop-shadow(0 6px 10px #0008)}
+.low{bottom:0}.up{bottom:calc(var(--c)*(var(--L) - 56.5));transition:bottom .6s cubic-bezier(.3,1.3,.5,1)}
+.rul{position:absolute;right:calc(var(--c)*-9);bottom:0;height:calc(var(--c)*var(--L));width:calc(var(--c)*3);border:3px solid var(--fire);border-right:3px solid var(--fire);border-left:0;transition:height .6s cubic-bezier(.3,1.3,.5,1)}
+.rul span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--fire);color:var(--night);font:900 26px/1 Rubik;padding:9px 12px;border-radius:12px;white-space:nowrap}
+section{padding-block:52px}section h2{font-size:clamp(29px,4.6vw,44px);font-weight:900}.sub{max-width:36em;margin-top:10px;font-size:20px}
+.dk{background:var(--night);color:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:26px}
+.two h3{font-size:30px;color:var(--fire)}.two div{border-top:3px solid var(--fire);padding-top:16px}.two ul,.chk{padding-inline-start:1.2em;margin-top:10px}.two li,.chk li{margin-top:8px}
+.ph{width:100%;height:300px;object-fit:cover;object-position:50% 35%;border-radius:20px;margin-top:26px;display:block}
+.src{font-size:16px;opacity:.85;margin-top:22px;max-width:48em}.src a{color:inherit}
+ol.st4{list-style:none;padding:0;display:grid;gap:26px 20px;margin-top:26px;counter-reset:n}.n4{grid-template-columns:repeat(4,1fr)}.n3{grid-template-columns:repeat(3,1fr)}
+.st4 li{counter-increment:n}.st4 img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:#fff}.st4 li:not(.x) b:before{content:counter(n) ". "}.st4 b{display:block;font:700 22px/1.25 Rubik;margin:12px 0 4px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.side img{width:100%;border-radius:20px;display:block}
+.buy{border-top:1px solid var(--line);margin-top:22px}.buy div{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}.buy dt{font:700 22px/1.3 Rubik}.buy dd{margin:0}
+.warn{background:#fff;border:2px solid var(--deep);border-radius:20px;padding:20px 24px;margin-top:28px}
+.cta{display:inline-block;background:var(--fire);color:var(--night);font:900 23px/1.2 Rubik;padding:18px 28px;border-radius:16px;text-decoration:none;margin-top:24px}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--ink)}
+@media(max-width:760px){:root{--c:2.15px}.top .w{padding-top:22px}.tool{grid-template-columns:1fr;gap:0;margin-top:0}.scene{order:-1;height:calc(var(--c)*152)}.ctl{padding:14px 0 26px;position:relative}.top:after{content:"";position:absolute;inset:auto 0 0;height:0}.two,.side{grid-template-columns:1fr;gap:28px}.n4{grid-template-columns:1fr 1fr}.n3{grid-template-columns:1fr}.n3 li{display:grid;grid-template-columns:130px 1fr;gap:0 16px;align-items:center}.n3 li img{grid-row:1/3}.n3 b{align-self:end;margin-top:0}.n3 span{align-self:start}.buy div{grid-template-columns:1fr}.ph{height:220px}section{padding-block:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="w"><h1>איך מתאימים מקלות הליכה?</h1><p class="l">בוחרים גובה ומשקל, ורואים איזו מידה לקנות ולאיזה אורך לפתוח.</p>
+<div class="tool"><div class="ctl">
+<div class="q"><label for="h">גובה (ס״מ)</label><span class="st"><button data-f="h" data-d="-1" aria-label="פחות גובה">−</button><output id="ho">165</output><button data-f="h" data-d="1" aria-label="יותר גובה">+</button></span></div><input type="range" id="h" min="140" max="200" value="165">
+<div class="q"><label for="k">משקל עם התיק (ק״ג)</label><span class="st"><button data-f="k" data-d="-1" aria-label="פחות משקל">−</button><output id="ko">75</output><button data-f="k" data-d="1" aria-label="יותר משקל">+</button></span></div><input type="range" id="k" min="40" max="130" value="75">
+<div class="tabs" role="group" aria-label="סוג השטח"><button data-t="flat" aria-pressed="true">מישור</button><button data-t="up" aria-pressed="false">עלייה</button><button data-t="down" aria-pressed="false">ירידה</button></div>
+<div class="res" aria-live="polite"><p class="big" id="len"></p><p id="why"></p><p id="size"></p><p id="kg"></p></div></div>
+<div class="scene" data-t="flat" aria-hidden="true"><div class="gr"></div><div class="pole"><img class="up" src="up.webp" alt=""><img class="low" src="low.webp" alt=""><div class="rul"><span></span></div></div></div></div></div></header>
+
+<section><div class="w side"><div><h2>הבדיקה שקובעת: המרפק</h2><p class="sub">המספר למעלה הוא נקודת פתיחה. את האורך המדויק קובעים בבית, עם נעלי ההליכה.</p><ol class="chk"><li>עומדים זקוף, והמקל נוגע ברצפה ליד כף הרגל.</li><li>אוחזים בידית.</li><li>המרפק כפוף בזווית ישרה? זה האורך שלכם.</li><li>היד גבוהה מדי? מקצרים. נמוכה מדי? מאריכים.</li></ol></div><img src="elbow.webp" alt="איור של היצרן: אמה ישרה ומרפק בזווית 90 מעלות"></div></section>
+
+<section class="dk"><div class="w"><h2>איפה המקלות עוזרים יותר, בעלייה או בירידה?</h2><p class="sub"><b>בשתיהן, אבל לברכיים הם עוזרים בעיקר בירידה.</b> שם כל צעד נוחת חזק יותר, והמקלות לוקחים חלק מהעומס.</p><img class="ph" src="hike.webp" alt="שני מטיילים עולים בשביל סלעי עם מקלות הליכה">
+<div class="two"><div><h3>בירידה: בולמים</h3><ul><li>מאריכים כל מקל ב-5 עד 10 ס״מ.</li><li>מניחים את המקל לפני הרגל, ואז יורדים אליו.</li><li>צעדים קטנים, ברכיים מעט כפופות.</li></ul></div><div><h3>בעלייה: דוחפים</h3><ul><li>מקצרים כל מקל ב-5 עד 10 ס״מ.</li><li>נועצים ליד הגוף ודוחפים לאחור.</li><li>הכתפיים עולות? המקל עדיין ארוך מדי.</li></ul></div></div>
+<p class="sub"><b>הולכים לרוחב מדרון?</b> המקל בצד הגבוה קצר יותר, והמקל בצד הנמוך ארוך יותר.</p>
+<p class="src">מהמחקר: <a href="https://pubmed.ncbi.nlm.nih.gov/10622357/">בירידה תלולה נמדדו בברך עומסים נמוכים ב-12% עד 25%</a>, אצל שמונה גברים בלבד. <a href="https://pubmed.ncbi.nlm.nih.gov/20473229/">בעלייה להר המאמץ הורגש קטן יותר</a>. ויש גם מחיר: <a href="https://pubmed.ncbi.nlm.nih.gov/32980249/">הלב עובד קצת יותר</a>, כי גם הידיים עובדות.</p></div></section>
+
+<section><div class="w"><h2>פותחים ונועלים</h2><ol class="st4 n4"><li><img src="s1.webp" alt=""><b>מחברים</b><span>מכניסים את החלקים התחתונים זה לזה.</span></li><li><img src="s2.webp" alt=""><b>מושכים עד הקליק</b><span>הכפתור הכסוף חייב לבלוט החוצה.</span></li><li><img src="s3.webp" alt=""><b>מכוונים אורך</b><span>פותחים את התפס ומזיזים לפי הסימון על המקל.</span></li><li><img src="s4.webp" alt=""><b>נועלים</b><span>סוגרים את התפס עד הסוף.</span></li></ol><p class="sub"><b>לפני שיוצאים:</b> נשענים על המקל בעדינות. הוא מתקצר? פותחים את התפס, מהדקים את הבורג מעט ונועלים שוב.</p></div></section>
+
+<section style="padding-top:0"><div class="w"><h2>הרצועה: מלמטה למעלה</h2><p class="sub">כך היד נשענת על הרצועה, ולא צריך לאחוז חזק.</p><ol class="st4 n3"><li><img src="b1.webp" alt=""><b>מכניסים יד מלמטה</b><span>דרך הלולאה, כלפי מעלה.</span></li><li><img src="b2.webp" alt=""><b>מניחים על הידית</b><span>הרצועה עוברת בין היד לידית.</span></li><li><img src="b3.webp" alt=""><b>מכוונים אורך</b><span>צמוד ונוח, בלי ללחוץ.</span></li></ol></div></section>
+
+<section class="dk"><div class="w side"><img src="tip.webp" alt="קצה המקל עם כיסוי גומי וצלחת"><div><h2>מה שמים בקצה?</h2><ul class="chk"><li><b>מדרכה, בטון וסלע:</b> כיסוי הגומי.</li><li><b>אדמה ושביל עפר:</b> מורידים את הגומי, וקצה המתכת ננעץ.</li><li><b>בוץ וחצץ:</b> מוסיפים את הצלחת, כדי שהמקל לא ישקע.</li></ul></div></div></section>
+
+<section><div class="w"><h2>מה לבחור כשקונים?</h2><p class="sub">לפי הדגם שבתמונות, Naturehike Long Wind.</p><dl class="buy">
+<div><dt>מידה</dt><dd><b>103 עד 120 ס״מ</b> לגובה 150 עד 175. <b>115 עד 135 ס״מ</b> לגובה 170 עד 190.</dd></div>
+<div><dt>זוג או אחד</dt><dd>לרוב כדאי זוג. בדף המוצר בוחרים <b><bdi dir="ltr">2pcs</bdi></b>. האפשרות <b><bdi dir="ltr">1 piece</bdi></b> היא מקל אחד בלבד.</dd></div>
+<div><dt>חומר</dt><dd><b>UL</b> עשוי קרבון ואלומיניום, 190 גרם. <b>PRO</b> עשוי אלומיניום, 197 גרם. ההבדל קטן, אז אפשר לבחור לפי המחיר.</dd></div>
+<div><dt>עומס</dt><dd>היצרן כותב במקום אחד 100 ק״ג ובמקום אחר כ-90. אנחנו הולכים לפי הנמוך.</dd></div></dl>
+<div class="warn"><b>חשוב לדעת:</b> מקל הליכה לטיולים הוא לא הליכון ולא מקל רפואי. היו לכם נפילות, סחרחורות או ניתוח? שאלו רופא או פיזיותרפיסט לפני שקונים.</div>
+<a class="cta" href="https://s.click.aliexpress.com/e/_c3kJkVnA" target="_blank" rel="noopener sponsored">למקלות שבמדריך</a><p class="src">קישור שותפים: אם תקנו דרכו נקבל עמלה קטנה, בלי עלות נוספת לכם.</p></div></section>
+<script>
+const $=q=>document.querySelector(q),h=$('#h'),k=$('#k'),sc=$('.scene');let t='flat';
+function go(){const H=+h.value,K=+k.value,f=Math.round(H*.68);$('#ho').value=H;$('#ko').value=K;
+const big=H>172,min=big?115:103,max=big?135:120,cl=x=>Math.min(max,Math.max(min,x));
+let a=f,b=f;if(t=='up'){a=f-10;b=f-5}if(t=='down'){a=f+5;b=f+10}
+const A=cl(a),B=cl(b),m=Math.round((A+B)/2);sc.dataset.t=t;sc.style.setProperty('--L',m);$('.rul span').textContent=m+' ס״מ';
+$('#len').innerHTML='<small>פותחים לכ-</small>'+(A==B?A:A+' עד '+B)+'<small> ס״מ</small>';
+let w={flat:'זו נקודת הפתיחה שלכם. בודקים שהמרפק בזווית ישרה.',up:'בעלייה מקצרים, כדי לדחוף בלי להרים כתפיים.',down:'בירידה מאריכים, כדי לבלום לפני שהרגל נוחתת.'}[t];
+if(H>=150&&H<=190){if(a<min)w+=' '+min+' הוא האורך הקצר ביותר במידה הזו.';if(b>max)w+=' '+max+' הוא האורך הארוך ביותר במידה הזו.'}
+$('#why').textContent=w;
+$('#size').innerHTML=H<150?'<b>המידה:</b> הדגם הזה מיועד לגובה 150 ומעלה. חפשו מקל שמתקצר יותר.':H>190?'<b>המידה:</b> הדגם הזה מיועד עד גובה 190. חפשו מקל שנפתח יותר מ-135.':H>=170&&H<=175?'<b>המידה:</b> אתם בין שתי המידות. הרבה ירידות? 115 עד 135. הרבה עליות? 103 עד 120.':'<b>המידה לקנייה:</b> '+min+' עד '+max+' ס״מ.';
+$('#kg').innerHTML=K<=90?'<b>המשקל:</b> בתוך העומס שהיצרן מציין.':K<=100?'<b>המשקל:</b> על הגבול. היצרן מציין פעם 90 ופעם 100 ק״ג, אז עדיף דגם חזק יותר.':'<b>המשקל:</b> מעל העומס שהיצרן מציין. חפשו דגם חזק יותר.'}
+h.oninput=k.oninput=go;document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const e=$('#'+b.dataset.f);e.value=+e.value+ +b.dataset.d;go()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{t=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));go()});go();
+</script></body></html>
