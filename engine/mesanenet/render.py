@@ -40,7 +40,7 @@ json.dump(sorted(l['t'] for l in Lt if l['t']<50),open('cues.json','w'))
 Y0,Y1=640,1740
 LAY=[(0,60,6),(B[16]-.02,32,5),(B[24],18,4),(B[30],14,3),(B[39],5,2)]
 def layout(after,cols):
-    q=[l for l in Lt if l['t']>after]; q.sort(key=lambda l:l['slot']); g=grid(len(q),cols,40,1040,Y0-(0 if cols>2 else -10),Y1+(80 if cols<4 else 0)); return {id(l):p for l,p in zip(q,g)}
+    q=[l for l in Lt if l['t']>after]; q.sort(key=lambda l:l['slot']); g=grid(len(q),cols,58,1022,Y0-(0 if cols>2 else -10),Y1+(12 if cols<4 else 0)); return {id(l):p for l,p in zip(q,g)}
 P=[(0.,layout(-1,7)),(B[16],layout(B[15]+.25,5)),(B[24],layout(B[23]+.2,4)),(B[30],layout(B[29]+.1,3)),(B[39],layout(B[38]+.1,2))]
 def pos(l,t):
     p=P[0][1][id(l)]
@@ -98,6 +98,12 @@ def heroimg():
     
     o=np.zeros((1240,1240,4),np.float32); o[...,:3]=a; m=np.minimum(np.minimum(np.arange(1240),np.arange(1240)[::-1])/260,1); m=m*m*(3-2*m); o[...,3]=255*m[:,None]*np.minimum(1,m[None]*1.6+.25); yq,xq=np.mgrid[:1240,:1240]; kk=np.clip((np.hypot(np.maximum(0,xq-60)/480.,np.maximum(0,yq-30)/290.)-.8)/.5,0,1); o[...,3]*=kk*kk*(3-2*kk); o[...,:3]*=o[...,3:]/255; return o
 HI=heroimg()
+def _h():
+    s=1240/800; a=cv2.resize(hp,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC); b=cv2.GaussianBlur(a,(0,0),2.2); a=np.clip(a*1.5-b*.5,0,255); al=cv2.resize(np.array(Image.open('hero_full.png'))[...,3].astype(np.float32),(1240,1240),interpolation=cv2.INTER_CUBIC); al=np.clip((al-70)/150,0,1)*255
+    al[:300,:560]=0
+    bk=a.copy(); bk[:330,:520]=cv2.GaussianBlur(a[330:660,:520][::-1],(0,0),14); w_=np.clip((np.hypot(np.maximum(0,xx[:1240,:1080].max()*0+np.mgrid[:1240,:1240][1]-400)/140.,np.maximum(0,np.mgrid[:1240,:1240][0]-240)/100.)),0,1)[...,None]; bk=bk*(1-w_)+a*w_
+    A=np.zeros((1240,1240,4),np.float32); A[...,:3]=bk; A[...,3]=255; C_=np.zeros_like(A); C_[...,:3]=a*al[...,None]/255; C_[...,3]=al; return A,C_
+HB,HC=_h()
 H1=tx([('פנס זנב חכם של ROCKBROS',C,Y-6,head(72),w_,'ma'),('הדירוג הגבוה מבין החמישה: 98.1% חיובי',C,Y+94,body(50),am,'ma'),('מעל 6,800 רכישות',C,Y+160,body(50),am,'ma')])
 def cta():
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); he=dict(direction='rtl',language='he')
@@ -107,28 +113,66 @@ def cta():
 WORD='גחלת'; CT=cta()
 vg=1-.38*np.clip((np.hypot((xx-W/2)/W*1.05,(yy-H/2)/H)-.36)/.5,0,1)[...,None]; top=(1-.55*np.clip(1-np.arange(H)/640,0,1))[:,None,None].astype(np.float32)
 beat_env=lambda t:max([0]+[np.exp(-(t-b)*9) for b in B+B2 if 0<=t-b<.5])
-def wall(t):
-    fr=base.copy(); G=np.zeros((H//6,W//6,3),np.float32); be=beat_env(t); alive=0; dr=[]
+GROUP=False
+FX0,FX1,FY1=34,1046,1800
+def fy0(t): return 606 if t<REV else L(L(606,556,O((t-REV)/.3)),712,E((t-CTA+.1)/.45)) if not GROUP else 606
+def rr(y0,pad=0):
+    m=np.zeros((H,W),np.uint8); a,b,c,d,r=FX0+pad,int(y0)+pad,FX1-pad,FY1-pad,46-pad
+    cv2.rectangle(m,(a+r,b),(c-r,d),255,-1); cv2.rectangle(m,(a,b+r),(c,d-r),255,-1)
+    for x,y in((a+r,b+r),(c-r,b+r),(a+r,d-r),(c-r,d-r)): cv2.circle(m,(x,y),r,255,-1,cv2.LINE_AA)
+    return m
+_fc={}
+def fmask(y0):
+    k=int(round(y0))
+    if k not in _fc:
+        if len(_fc)>6: _fc.clear()
+        o=rr(k).astype(np.float32)/255; i=rr(k,9).astype(np.float32)/255; hl=np.clip(cv2.GaussianBlur(i,(0,0),1.2)-cv2.GaussianBlur(rr(k,13).astype(np.float32)/255,(0,0),1.2),0,1); gl=cv2.GaussianBlur(o,(0,0),26)*(1-o); _fc[k]=(o[...,None],i[...,None],hl[...,None],gl[...,None])
+    return _fc[k]
+def framed(inside,t,be):
+    o,i,hl,gl=fmask(fy0(t)); out=base*.55+gl*np.array([120,24,16])*(.45+.5*be)
+    bez=np.array([44,46,54.]); fr=out*(1-o)+bez*(o-i)+inside*i; return fr+hl*np.array([255,120,90])*(.35+.4*be)
+def shadow(fr,sp,x,y,size,rot,k):   # צל שנופל על המסך ועל המסגרת
+    if k<.03: return
+    s=sp.copy(); s[...,:3]=0; q=np.zeros((H//4,W//4,4),np.float32); h,w=sp.shape[:2]; z=size/420/4; r=rot*np.pi/180; c,sn=np.cos(r)*z,np.sin(r)*z; ox,oy=(x+90*k)/4,(y+150*k)/4
+    m=cv2.warpAffine(sp[...,3],np.float32([[c,-sn,ox-(c*w/2-sn*h/2)],[sn,c,oy-(sn*w/2+c*h/2)]]),(W//4,H//4),flags=cv2.INTER_AREA); m=cv2.GaussianBlur(m,(0,0),2+6*min(1,k)); fr*=1-cv2.resize(m,(W,H))[...,None]/255*.62*min(1,k*2)
+def wall(t,shade=1.):
+    fr=base.copy()*1.5; G=np.zeros((H//6,W//6,3),np.float32); G2=np.zeros_like(G); be=beat_env(t); alive=0; dr=[]; out=[]
     for l in Lt:
-        x,y,w=pos(l,min(t,l['t'])); size=min(w,350); a=t-l['t']; k=l['k']; gx,gy,gr=GL[k]; col=WH if k[:5]=='front' else RED
-        fl=1.; rot=l['rot']*(.5 if size>250 else 1)+1.6*np.sin(t*1.7+l['ph']); z=0
-        if l['s']==9 and B[39]<t<REV: # הזרקור קופץ בין החמישה
-            i=int(np.searchsorted(B,t)-1); act=[q for q in fin if q['t']>t]; fl=.45+.75*(act[i%len(act)] is l)
         if t<l['on']: continue
+        x,y,w=pos(l,min(t,l['t'])); size=min(w,340); a=t-l['t']; k=l['k']; gx,gy,gr=GL[k]; col=WH if k[:5]=='front' else RED
         ap=t-l['on']; size*=1+.55*np.exp(-ap*14)*(l['on']>0)
-        if a<0: alive+=1; on=min(1,O((t+.35+.0)/.2)) if t<.0 else 1.; vy=0
+        fl=1.; rot=l['rot']*(.5 if size>250 else 1)+1.6*np.sin(t*1.7+l['ph']); z=0.; bl=0; on=1.
+        if a<0:
+            alive+=1
+            for p0 in l.get('pop',()):          # יציאה מהמסך וחזרה למקום
+                u=(t-p0)/l['pd']
+                if 0<u<1: z=max(z,np.sin(np.pi*u)**.8*l['pz'])
+            if z>0: x=L(x,W/2+(x-W/2)*1.06,z); y-=30*z; rot+=10*z*np.sin(l['ph']*3); size*=1+z; fl=1+.35*z
         else:
-            on=(1. if int(a*28)%2==0 else .15) if a<.10 else 0.; b_=max(0,a-.07); y=y-90*b_+.5*4300*b_**2; vy=max(0,-90+4300*b_); x+=np.sin(l['ph']*9)*170*b_; rot+=np.sin(l['ph']*5)*330*b_; size*=1+1.1*b_
-            if y>H+400: continue
-        dr.append((a>=0,x,y,size,rot,on,vy/30*.55,k,col,gx,gy,gr,fl))
-    dr.sort(key=lambda d:d[0])
-    for (_,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl) in dr:
-        r=rot*np.pi/180; X=x+(gx*np.cos(r)-gy*np.sin(r))*size; YY=y+(gx*np.sin(r)+gy*np.cos(r))*size
-        if on>0: glow_acc(G,X,YY,size*.78*gr,col,on*fl*(.42+.16*be)); glow_acc(G,X,2*FL+60-YY,size*1.0*gr,col,on*fl*.10)
-    g=cv2.resize(G,(W,H),interpolation=cv2.INTER_LINEAR)
-    fr+=g*.62
-    for (_,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl) in dr: comp(fr,SP[k],x,y,size,rot,min(1,on*(.35+.65*min(1,fl))),bl)
-    fr+=g*.26; return fr,alive
+            on=(1. if int(a*28)%2==0 else .2) if a<.09 else .34; b_=max(0,a-.05); q=b_/.60
+            if q>=1.02: continue
+            if l['fly']: s_=1/(1-.86*min(1,q)**1.25); dx,dy=l['dir']; x+=dx*(s_-1)*150; y+=dy*(s_-1)*150+900*b_**2; size*=s_; bl=(s_-1)*7; z=min(1.6,(s_-1)*.5)
+            else: x+=np.sin(l['ph']*9)*260*b_; y+=-520*b_+.5*6800*b_**2; size*=1+1.5*b_; z=.25+1.3*b_; bl=max(0,-520+6800*b_)/30*.5
+            rot+=np.sin(l['ph']*5)*300*b_
+        (out if z>.02 else dr).append((z,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl))
+    out.sort(key=lambda d:d[0])
+    def lit(GG,D):
+        for (z,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl) in D:
+            r=rot*np.pi/180; X=x+(gx*np.cos(r)-gy*np.sin(r))*size; YY=y+(gx*np.sin(r)+gy*np.cos(r))*size; glow_acc(GG,X,YY,size*.78*gr,col,on*fl*(.42+.16*be)*(1 if z<.02 else .8))
+    lit(G,dr); g=cv2.resize(G,(W,H),interpolation=cv2.INTER_LINEAR); fr+=g*.62
+    for (z,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl) in dr: comp(fr,SP[k],x,y,size,rot,min(1,on*(.35+.65*min(1,fl))),bl)
+    fr+=g*.26; fr=framed(fr*shade,t,be)
+    for d in out:
+        (z,x,y,size,rot,on,bl,k,col,gx,gy,gr,fl)=d
+        shadow(fr,SP[k],x,y,size,rot,min(1.2,z)); comp(fr,SP[k],x,y,size,rot,on if on<.9 else 1,bl)
+    lit(G2,out); fr+=cv2.resize(G2,(W,H),interpolation=cv2.INTER_LINEAR)*.30
+    return fr,alive
+
+_z=np.random.default_rng(21)
+for n_,l_ in enumerate(sorted(Lt,key=lambda q:q['t'])):
+    x_,y_,_w=(P[0][1] if 1 else 0)[id(l_)]; l_['fly']=(n_%4!=3) or l_['s']==9; d_=np.array([(x_-W/2)/420+_z.uniform(-.35,.35),(y_-1150)/620+_z.uniform(-.3,.2)]); l_['dir']=d_/max(.55,np.hypot(*d_))*1.25; l_['pop']=[]; l_['pd']=.46; l_['pz']=.62
+
+for n_,l_ in enumerate(fin): l_['pop']=[float(np.interp(39.6+n_*.62,np.arange(48),B))]; l_['pz']=.72
 def frame(t):
     TXT=[]; add=lambda *a:TXT.append(a)
     if t<REV:
@@ -141,16 +185,19 @@ def frame(t):
             for a,b,l in RULE:
                 if a<=t<b: add(l,E((t-a)/.09)*(1-E((t-b+.08)/.08)),1+.10*(1-O((t-a)/.18)))
             last=max([-9]+[l['t'] for l in Lt if l['t']<=t]); add(num(n),1,1+.13*np.exp(-(t-last)*13),Y+200)
-        if B[39]<t: fr*=1-.35*E((t-B[42])/(REV-B[42]))
+        
         if t>REV-.09: fr*=.05; TXT=[]
     else:
-        q=t-REV; fr=base.copy()*.8; s=1.16-.10*O(q/3.2)+.02*beat_env(t); cy=1140+95*E((t-CTA+.1)/.5)
-        M=np.float32([[s,0,W/2+20-620*s],[0,s,cy-620*s]]); h=cv2.warpAffine(HI,M,(W,H)); fr=fr*(1-h[...,3:]/255)+h[...,:3]*(1+.10*beat_env(t))
-        G=np.zeros((H//6,W//6,3),np.float32); glow_acc(G,W/2+20-330*s,cy+45*s,430,RED,.55+.25*beat_env(t)+1.8*np.exp(-q*5)); fr+=cv2.resize(G,(W,H))*.6
+        q=t-REV; be=beat_env(t); cy=1150+95*E((t-CTA+.1)/.5); s=1.10+.06*np.exp(-q*4); po=O(q/.42); bo=1+.10*np.sin(np.pi*cl(q/.55))
+        aff=lambda im,z,dx=0,dy=0: cv2.warpAffine(im,np.float32([[z,0,W/2+12+dx-620*z],[0,z,cy+dy-620*z]]),(W,H))
+        h=aff(HB,s); ins=base*1.2*(1-h[...,3:]/255)+h[...,:3]*(.62+.08*be); fr=framed(ins,t,be)
+        z=s*(1+.075*po)*bo; m=aff(HC[...,3],z,70*po,95*po); m=cv2.GaussianBlur(cv2.resize(m,(W//4,H//4)),(0,0),9); fr*=1-cv2.resize(m,(W,H))[...,None]/255*.6*po
+        c=aff(HC,z); fr=fr*(1-c[...,3:]/255)+c[...,:3]*(1.04+.10*be)
+        G=np.zeros((H//6,W//6,3),np.float32); glow_acc(G,W/2+12-330*z,cy+45*z,430,RED,.5+.25*be+1.8*np.exp(-q*5)); fr+=cv2.resize(G,(W,H))*.55
         if t<CTA: add(H1,E((q-.12)/.12)*(1-E((t-CTA+.1)/.1)),1+.12*(1-O((q-.12)/.25)))
         else: add(CT,E((t-CTA)/.12),1+.08*(1-O((t-CTA)/.22)))
         fr+=np.array([255,190,170])*np.exp(-q*11)
-    fr=np.clip(fr,0,255)*vg*top
+    fr=np.clip(fr,0,255)*(.72+.28*vg)*(.6+.4*top)
     for a in TXT: put(fr,*a)
     return np.clip(fr,0,255).astype(np.uint8)
 if __name__=='__main__':

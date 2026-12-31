@@ -96,6 +96,10 @@ if __name__=='__main__':
     C=json.load(open('/home/claude/filter/cues.json')) if os.path.exists('/home/claude/filter/cues.json') else []
     for j,t in enumerate(C):
         k=int(.09*sr);u=np.arange(k)/sr;f=[1450,1830,2210,1640][j%4];z=(np.sin(2*np.pi*f*u)+.5*np.sin(2*np.pi*f*2.76*u))*np.exp(-u*60);put(np.stack([z,z],1),t,.028,((j*37)%10-5)/9,True)
+    zz=np.random.default_rng(8)
+    for j,t in enumerate(C):
+        if j%2==0:
+            k=int(.42*sr);n_=zz.normal(0,1,k);n_=sosfilt(butter(2,[500,3600],'band',fs=sr,output='sos'),n_);u=np.linspace(0,1,k);n_*=u**2*(1-u)**.7;n_/=np.abs(n_).max();put(np.stack([n_,n_],1),t+.03,.05,((j*53)%10-5)/6,True)
     Y=Y[:int(END*sr)]+D[:int(END*sr)]
     env=np.interp(np.arange(len(Y))/sr,[0,B[16],B[32],REV,END-.35,END],[1.5,1.35,1.12,1.,1.,0]);Y*=env[:,None]
     Y=np.tanh(Y/np.percentile(np.abs(Y),99.7)*.95)*.9;wavfile.write('/home/claude/filter/m.wav',sr,(Y*32767).astype(np.int16))
