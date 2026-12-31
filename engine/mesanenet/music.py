@@ -38,10 +38,10 @@ def seg(a,b,n,t):
     o=[]
     for i in range(n): o.append(t);t+=60/(a+(b-a)*i/n)
     return o,t
-T=0.;B=[]
+IN,T=seg(166,172,12,0.);B=[]
 for a,b,n in((172,186,16),(186,214,16),(214,252,16)): o,T=seg(a,b,n,T);B+=o
-REV=T; CTA=REV+1.62; o,T=seg(226,226,16,CTA); B2=o; FIN=T; END=FIN+1.25
-json.dump(dict(B=B,REV=REV,CTA=CTA,B2=B2,FIN=FIN,END=END),open('/home/claude/filter/beats.json','w')); print('rev',REV,'cta',CTA,'end',END)
+REV=T; CTA=REV+1.62; o,T=seg(222,222,12,CTA); B2=o; FIN=T; END=FIN+1.25
+json.dump(dict(IN=IN,B=B,REV=REV,CTA=CTA,B2=B2,FIN=FIN,END=END),open('/home/claude/filter/beats.json','w')); print('rev',REV,'cta',CTA,'end',END)
 MEL=[(0,1),(2,1),(3,1),(5,1),(7,1),(3,1),(7,2),(6,1),(2,1),(6,2),(5,1),(1,1),(5,2),(0,1),(2,1),(3,1),(5,1),(7,1),(3,1),(7,1),(12,1),(10,1),(7,1),(3,1),(7,1),(10,4)]
 M2=[(0,1),(2,1),(4,1),(5,1),(7,1),(4,1),(7,2),(8,1),(4,1),(8,2),(7,1),(4,1),(7,2),(0,1),(2,1),(4,1),(5,1),(7,1),(4,1),(7,2),(8,1),(4,1),(8,2),(7,4)]
 if __name__=='__main__':
@@ -67,7 +67,9 @@ if __name__=='__main__':
             if bass and i%2==0: put(bass.note(ch[0]-12+(7 if i%4==2 else 0),.25),b[i],bv)
             if i%2==1:
                 for c in ch[1:]: put(ins.note(c,.16),b[i],v,pan)
-    B47=47
+    off(IN,[47,54,59],CP,.20,.3,CP,.75)
+    for i,b in enumerate(IN):
+        if i%4==0: put(tim[0],b,.10)
     mel(MEL,B[:16],47,[(CP,0,.95,.15),(CP,-12,.5,.2),(BN,0,.42,-.25)]); off(B[:16],[47,54,59],CP,.16,.3)
     mel(M2,B[16:32],54,[(VP,12,.62,-.35),(CP,0,.8,.2),(BN,0,.45,-.2),(CS,0,.3,.1)]); off(B[16:32],[42,58,61,66],HN,.17,.35,CP,.5)
     mel(MEL,B[32:48],59,[(VS,12,.75,-.4),(VS,0,.6,-.3),(CS,-12,.7,.3),(TP,0,.34,.1),(TB,-12,.34,.25)]); off(B[32:48],[47,59,62,66],HN,.26,.3,TU,.55)
@@ -83,7 +85,7 @@ if __name__=='__main__':
     tutti(REV,[47,59,62,66,71],1.15,.7);put(cr,REV,.55)
     q=(CTA-REV)/4
     tutti(REV+q*2.5,[42,58,61,66],.8,.18);tutti(REV+q*3.25,[42,58,61,66],.95,.18)
-    mel(MEL,B2,59,[(VS,12,.85,-.4),(VS,0,.7,-.3),(CS,-12,.8,.3),(TP,0,.5,.1),(TP,12,.22,-.1),(TB,-12,.5,.25)]);off(B2,[47,59,62,66],HN,.32,.3,TU,.65);put(cr,CTA,.42)
+    mel(MEL[:13]+MEL[21:],B2,59,[(VS,12,.85,-.4),(VS,0,.7,-.3),(CS,-12,.8,.3),(TP,0,.5,.1),(TP,12,.22,-.1),(TB,-12,.5,.25)]);off(B2,[47,59,62,66],HN,.32,.3,TU,.65);put(cr,CTA,.42)
     for i,b in enumerate(B2): put(bd,b,.45 if i%2==0 else .16);put(cm,b,.10 if i%2 else .04,.2);put(tim[i%2],b,.32)
     tutti(FIN,[47,59,62,66,71],1.2,.8);put(cr,FIN,.6)
     # אולם

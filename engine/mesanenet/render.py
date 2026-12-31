@@ -77,13 +77,17 @@ RULE=[(B[4]-.12,B[8],tx([('פנס קדמי? לא בשבילנו',C,Y,head(82),w_
 (B[31],B[39],tx([('ומי מהם כבר אצלנו בחנות?',C,Y,head(74),w_,'ma')])),
 (B[39],B[42]+.1,tx([('נשארו חמישה',C,Y,head(110),w_,'ma')])),
 (B[42]+.1,REV-.02,tx([('ומי האחרון?',C,Y,head(110),w_,'ma')]))]
-OPEN=tx([('60 תוצאות לפנס אחורי',C,Y-10,head(88),w_,'ma'),('רק אחד עובר את המסננת',C,Y+100,head(82),am,'ma')])
+OP=[(0.,J['IN'][4],tx([('נכנסתם לחנות',C,Y-14,head(104),w_,'ma'),('וראיתם המון מוצרים?',C,Y+112,head(88),w_,'ma')])),
+(J['IN'][4],J['IN'][8],tx([('איך תבחרו',C,Y-14,head(104),am,'ma'),('מה הכי מתאים לכם?',C,Y+112,head(94),am,'ma')])),
+(J['IN'][8],B[4]-.12,tx([('בדיוק בשביל זה',C,Y-20,body(62),w_,'ma'),('יצרנו את המסננת',C,Y+56,head(104),am,'ma'),('מה טוב, ומה הכי נרכש',C,Y+186,body(60),w_,'ma')]))]
+_r=np.random.default_rng(5); _o=_r.permutation(60)
+for n_,i_ in enumerate(_o): Lt[i_]['on']=-1. if n_<20 else .12+(J['IN'][8]-.2)*(n_-20)/40
 SIG=tx([('המסננת',C,Y+250,body(44),(255,255,255,255),'ma')])
 NUM={}
 def num(n):
     if n not in NUM: NUM[n]=tx([(str(n),C,Y+100,head(190),am if n<=5 else w_,'ma')])
     return NUM[n]
-DISC=tx([('הבדיקה: העמוד הראשון בחיפוש, 29.12.26. תמונות הקיר להמחשה.',C,Y+222,body(33),(225,225,225),'ma')])
+DISC=tx([('הבדיקה: העמוד הראשון בחיפוש, 29.12.26. תמונות הקיר להמחשה.',C,Y+276,body(32),(225,225,225),'ma')])
 def put(fr,l,k,s=1.,cy=Y+90):
     if k<=0: return
     if abs(s-1)>.003: l=cv2.warpAffine(l,np.float32([[s,0,W/2*(1-s)],[0,s,cy*(1-s)]]),(W,H))
@@ -110,6 +114,8 @@ def wall(t):
         fl=1.; rot=l['rot']*(.5 if size>250 else 1)+1.6*np.sin(t*1.7+l['ph']); z=0
         if l['s']==9 and B[39]<t<REV: # הזרקור קופץ בין החמישה
             i=int(np.searchsorted(B,t)-1); act=[q for q in fin if q['t']>t]; fl=.45+.75*(act[i%len(act)] is l)
+        if t<l['on']: continue
+        ap=t-l['on']; size*=1+.55*np.exp(-ap*14)*(l['on']>0)
         if a<0: alive+=1; on=min(1,O((t+.35+.0)/.2)) if t<.0 else 1.; vy=0
         else:
             on=(1. if int(a*28)%2==0 else .15) if a<.10 else 0.; b_=max(0,a-.07); y=y-90*b_+.5*4300*b_**2; vy=max(0,-90+4300*b_); x+=np.sin(l['ph']*9)*170*b_; rot+=np.sin(l['ph']*5)*330*b_; size*=1+1.1*b_
@@ -127,7 +133,10 @@ def frame(t):
     TXT=[]; add=lambda *a:TXT.append(a)
     if t<REV:
         fr,n=wall(t)
-        if t<B[4]-.12: k=1-E((t-B[4]+.24)/.12); add(OPEN,k,1+.06*np.exp(-t*7)); add(DISC,k*.95,1)
+        if t<B[4]-.12: 
+            for a_,b_,l_ in OP:
+                if a_<=t<b_: add(l_,(1 if a_==0 else E((t-a_)/.09))*(1-E((t-b_+.09)/.09)),1+.09*(1-O((t-a_)/.2))*(a_>0))
+            if t>=B[4]-1.9: add(DISC,E((t-B[4]+1.9)/.15)*(1-E((t-B[4]+.24)/.12))*.95,1)
         else:
             for a,b,l in RULE:
                 if a<=t<b: add(l,E((t-a)/.09)*(1-E((t-b+.08)/.08)),1+.10*(1-O((t-a)/.18)))
